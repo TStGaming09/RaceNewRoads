@@ -154,11 +154,11 @@
   #tabSettings .stitle { font-weight: 600; }
   #tabSettings .si { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex: none; }
   .si.c1 { background: #dbeafe; } .si.c2 { background: #dcfce7; } .si.c3 { background: #ffedd5; } .si.c4 { background: #ede9fe; } .si.c5 { background: #fee2e2; }
-  #tabSettings .switch input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 50px; height: 30px; border-radius: 15px; background: #9aa1ad; position: relative; flex: none; margin: 0; cursor: pointer; transition: background .2s; }
-  #tabSettings .switch input[type=checkbox]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); transition: transform .2s; }
-  #tabSettings .switch input[type=checkbox]:checked { background: #2563eb; }
-  #tabSettings .switch input[type=checkbox]:checked::after { transform: translateX(20px); }
-  #tabSettings .switch input[type=checkbox]:focus-visible { outline: 3px solid rgba(37, 99, 235, .45); outline-offset: 2px; }
+  #tabSettings .switch input[type=checkbox], #tabAdmin .switch input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 50px; height: 30px; border-radius: 15px; background: #9aa1ad; position: relative; flex: none; margin: 0; cursor: pointer; transition: background .2s; }
+  #tabSettings .switch input[type=checkbox]::after, #tabAdmin .switch input[type=checkbox]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); transition: transform .2s; }
+  #tabSettings .switch input[type=checkbox]:checked, #tabAdmin .switch input[type=checkbox]:checked { background: #2563eb; }
+  #tabSettings .switch input[type=checkbox]:checked::after, #tabAdmin .switch input[type=checkbox]:checked::after { transform: translateX(20px); }
+  #tabSettings .switch input[type=checkbox]:focus-visible, #tabAdmin .switch input[type=checkbox]:focus-visible { outline: 3px solid rgba(37, 99, 235, .45); outline-offset: 2px; }
   #tabSettings .setgrp > .hint { margin: 8px 6px 0; }
   .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: rgba(128, 128, 128, .2); border-radius: 12px; padding: 4px; margin-top: 8px; }
   .seg button { margin: 0; padding: 9px 4px; border-radius: 9px; background: transparent; color: var(--ink); font-weight: 600; font-size: .92rem; box-shadow: none; }
@@ -330,7 +330,8 @@
   .modetabs b { font-size: .95rem; font-variant-numeric: tabular-nums; }
   .modetabs small { font-size: .7rem; opacity: .8; }
   .rcsum { margin-top: 10px; font-weight: 700; font-size: 1.05rem; }
-  #navSetup.hasdest #nvDiscover, #navSetup.hasdest #nvDest, #navSetup.hasdest #nvModeSel { display: none; }
+  #navSetup.hasdest #nvDiscover, #navSetup.hasdest #nvDest { display: none; }
+  #tabNavi #nvModeSel { display: none !important; }
   details.more { margin-top: 12px; }
   details.more summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
   #hudEnd { margin: 0 0 0 auto; padding: 4px 12px; font-size: 12px; border-radius: 8px; background: rgba(255, 255, 255, .14); color: #fff; }
@@ -492,8 +493,8 @@
   /* ===== Design: Einstellungen, Nachrichten, Freunde, Zielsuche ===== */
   :root { --h-bg: #f4f4f5; --h-ink: #111111; --h-seg: #ffffff; --h-sw-off: #c4c4cc; }
   :root[data-theme="dark"] { --h-bg: #0b0c10; --h-ink: #f3f4f6; --h-seg: #2e323a; --h-sw-off: #3a3e47; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi):not(.hidden)) { background: var(--h-bg); color: var(--h-ink); border-radius: 28px 28px 0 0; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi):not(.hidden)) .screenhead { background: var(--h-bg); }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin):not(.hidden)) { background: var(--h-bg); color: var(--h-ink); border-radius: 28px 28px 0 0; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin):not(.hidden)) .screenhead { background: var(--h-bg); }
   /* Kopfzeile: Zurück-Pfeil + Titel im Design-Stil */
   #screenHead #backBtn { width: 44px; height: 44px; padding: 0; margin: 0; font-size: 0; border-radius: 14px; background: transparent; color: var(--h-ink); box-shadow: none; display: flex; align-items: center; justify-content: center; flex: none; }
   #screenHead #backBtn::before { content: ''; width: 22px; height: 22px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -514,11 +515,11 @@
   #tabSettings .setrow.col { padding: 14px; gap: 10px; }
   #tabSettings .stitle { font-weight: 500; font-size: 15px; }
   #tabSettings .si, #tabSettings .si.c1, #tabSettings .si.c2, #tabSettings .si.c3, #tabSettings .si.c4, #tabSettings .si.c5 { background: var(--h-bg); color: var(--h-ink); }
-  #tabSettings .switch input[type=checkbox] { width: 52px; height: 32px; border-radius: 16px; background: var(--h-sw-off); }
-  #tabSettings .switch input[type=checkbox]::after { top: 3px; left: 3px; width: 26px; height: 26px; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
-  #tabSettings .switch input[type=checkbox]:checked { background: #ff8601; }
-  #tabSettings .switch input[type=checkbox]:checked::after { transform: translateX(20px); }
-  #tabSettings .switch input[type=checkbox]:focus-visible { outline-color: rgba(255, 134, 1, .5); }
+  #tabSettings .switch input[type=checkbox], #tabAdmin .switch input[type=checkbox] { width: 52px; height: 32px; border-radius: 16px; background: var(--h-sw-off); }
+  #tabSettings .switch input[type=checkbox]::after, #tabAdmin .switch input[type=checkbox]::after { top: 3px; left: 3px; width: 26px; height: 26px; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+  #tabSettings .switch input[type=checkbox]:checked, #tabAdmin .switch input[type=checkbox]:checked { background: #ff8601; }
+  #tabSettings .switch input[type=checkbox]:checked::after, #tabAdmin .switch input[type=checkbox]:checked::after { transform: translateX(20px); }
+  #tabSettings .switch input[type=checkbox]:focus-visible, #tabAdmin .switch input[type=checkbox]:focus-visible { outline-color: rgba(255, 134, 1, .5); }
   #tabSettings .seg { background: var(--h-bg); border-radius: 14px; margin-top: 0; }
   #tabSettings .seg button { height: 40px; padding: 0; border-radius: 10px; font-weight: 500; font-size: 14px; color: var(--h-ink); }
   #tabSettings .seg button.on { background: var(--h-seg); font-weight: 600; box-shadow: 0 1px 4px rgba(17, 24, 39, .14); }
@@ -588,17 +589,17 @@
   #tabFriends h3, #tabNavi h4.nvsec, #tabNavi .nvfriends { border: 0; }
   #tabNavi .nvfriends li:has(.empty) .empty { color: var(--h-mut); font-size: .85rem; }
   /* ===== Vollbild wie im Designplan ===== */
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications):not(.hidden)) {
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin):not(.hidden)) {
     position: fixed; inset: 0; left: 0; right: 0; bottom: 0; max-width: none; max-height: none; margin: 0; width: auto;
     border-radius: 0; box-shadow: none; z-index: 1250; overflow-y: auto; -webkit-overflow-scrolling: touch;
     background: var(--h-bg); color: var(--h-ink);
     padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
   }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications):not(.hidden)) > .status { margin-bottom: 4px; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications):not(.hidden)) .screenhead { top: calc(-14px - env(safe-area-inset-top, 0px)); padding-top: calc(14px + env(safe-area-inset-top, 0px)); margin-top: 0; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin):not(.hidden)) > .status { margin-bottom: 4px; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin):not(.hidden)) .screenhead { top: calc(-14px - env(safe-area-inset-top, 0px)); padding-top: calc(14px + env(safe-area-inset-top, 0px)); margin-top: 0; }
   #tabChats #chThread:not(.hidden) { display: flex; flex-direction: column; }
   #tabChats .hidden { display: none !important; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications):not(.hidden)) > .status #collapseBtn { display: none !important; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin):not(.hidden)) > .status #collapseBtn { display: none !important; }
   body:not(.hudon) .panel:has(#mainView:not(.hidden) #tabNotifications:not(.hidden)) .screenhead { background: var(--h-bg); }
   /* Benachrichtigungen im Nachrichten-Stil */
   #tabNotifications { color: var(--h-ink); }
@@ -899,6 +900,150 @@
   .dlg-acts button { width: 100%; height: 52px; margin: 0; border-radius: 16px; font-size: 16px; font-weight: 700; box-shadow: none; }
   .dlg-del { background: #dc2626; color: #ffffff; border: 0; }
   .dlg-cancel { background: transparent; color: var(--h-ink); border: 1px solid var(--h-line); }
+  /* ===== Administration (Designplan) ===== */
+  #tabAdmin { color: var(--h-ink); }
+  #tabAdmin #adList { display: flex; flex-direction: column; gap: 16px; padding-top: 6px; }
+  #tabAdmin .adcard { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  #tabAdmin .adcard.hidden { display: none; }
+  #tabAdmin .adh { display: flex; align-items: center; gap: 12px; }
+  #tabAdmin .adh h3 { flex: 1; margin: 0; font-size: 18px; font-weight: 700; border: 0; color: var(--h-ink); }
+  #tabAdmin .adic { width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 134, 1, .16); color: #ff8601; display: flex; align-items: center; justify-content: center; flex: none; }
+  #tabAdmin .adtag { font-size: 12px; font-weight: 600; color: var(--h-mut); background: var(--h-bg); padding: 4px 10px; border-radius: 10px; flex: none; }
+  #tabAdmin .adcard .switch { margin: 0; justify-content: space-between; flex-direction: row-reverse; gap: 12px; font-size: 15px; font-weight: 600; line-height: 1.35; }
+  #tabAdmin .adcard .switch span { flex: 1; }
+  #tabAdmin .adnote { display: flex; gap: 10px; align-items: flex-start; color: var(--h-mut); }
+  #tabAdmin .adnote svg { flex: none; margin-top: 1px; }
+  #tabAdmin .adnote span { font-size: 13px; line-height: 1.5; }
+  #tabAdmin .adprim { width: 100%; height: 52px; margin: 0; border-radius: 16px; background: #ff8601; color: #111111; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: none; }
+  #tabAdmin .adpts { margin: 0; padding: 0; background: transparent; border: 1px solid var(--h-line); border-radius: 18px; overflow: hidden; }
+  #tabAdmin .adpts li { padding: 12px 14px; border-bottom: 1px solid var(--h-line); }
+  #tabAdmin .adpts li:last-child { border-bottom: 0; }
+  #tabAdmin .adpts.isempty { border: 2px dashed var(--h-line); padding: 18px 12px; text-align: center; }
+  #tabAdmin .adpts.isempty li { border: 0; padding: 0; justify-content: center; }
+  #tabAdmin .adpts.isempty .empty { color: var(--h-mut); font-size: 13px; line-height: 1.5; }
+  #tabAdmin .adlist { margin: 0; padding: 0; background: transparent; border: 1px solid var(--h-line); border-radius: 18px; overflow: hidden; }
+  #tabAdmin .adlist li { padding: 10px 14px; gap: 12px; align-items: center; border-bottom: 1px solid var(--h-line); }
+  #tabAdmin .adlist li:last-child { border-bottom: 0; }
+  #tabAdmin .adlist li > .avatar { flex: none; }
+  #tabAdmin .adnm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  #tabAdmin .adnm .nm { font-size: 15px; font-weight: 700; }
+  #tabAdmin .adsub { font-size: 12px; color: var(--h-mut); }
+  #tabAdmin .adowner { font-size: 12px; font-weight: 700; color: #111111; background: #ff8601; padding: 4px 10px; border-radius: 10px; flex: none; }
+  #tabAdmin .adrm { width: auto; margin: 0; height: 40px; padding: 0 14px; border-radius: 12px; background: transparent; color: #f87171; border: 1px solid var(--h-line); font-size: 14px; font-weight: 700; box-shadow: none; }
+  #tabAdmin .adlab { font-size: 14px; font-weight: 600; color: var(--h-ink); margin: 0; }
+  #tabAdmin .adadd { gap: 8px; margin: 0; }
+  #tabAdmin .adadd input { height: 52px; border-radius: 16px; background: var(--h-bg); border: 1px solid var(--h-line); padding: 0 14px; font-size: 15px; color: var(--h-ink); }
+  #tabAdmin .adadd button { height: 52px; width: auto; margin: 0; padding: 0 18px; border-radius: 16px; background: #ff8601; color: #111111; font-size: 15px; font-weight: 700; box-shadow: none; }
+  #tabAdmin #adForm { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; }
+  #tabAdmin #adForm.hidden { display: none; }
+  #tabAdmin #adForm :is(input, select, textarea) { border-radius: 14px; background: var(--h-card); color: var(--h-ink); border: 1px solid var(--h-line); }
+  #tabAdmin #adForm #afSave { background: #ff8601; color: #111111; border-radius: 16px; height: 52px; font-weight: 700; }
+  /* ===== Garage (Designplan): Hauptkarte, Filter, Zusammenfassung ===== */
+  :is(#tabProfile, #userModal, #tabFriendGarage) .garscroll { display: block; overflow: visible; padding: 0 16px; }
+  :is(#tabProfile, #userModal, #tabFriendGarage) .garcards, #fgList { display: block; margin: 0; padding: 0; border: 0; background: transparent; }
+  :is(#tabProfile, #userModal, #tabFriendGarage) li.gxli { display: block; padding: 0; border: 0; background: transparent; min-height: 0; width: 100%; }
+  .gx { display: flex; flex-direction: column; gap: 12px; color: var(--h-ink); }
+  .gxhead { display: flex; justify-content: flex-end; padding: 0 4px; }
+  .gxcnt { font-size: 13px; color: var(--h-mut); }
+  .gxchips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .gx .gxchip { width: auto; height: 36px; margin: 0; padding: 0 14px; border-radius: 18px; background: transparent; color: var(--h-ink); border: 1px solid var(--h-line); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; box-shadow: none; }
+  .gx .gxchip span { opacity: .7; }
+  .gx .gxchip.on { background: var(--h-ink); color: var(--h-bg); border-color: var(--h-ink); }
+  .gxcard { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 28px; overflow: hidden; }
+  .gxhero { position: relative; height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .gxhero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .gxemoji { font-size: 84px; line-height: 1; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+  .gxbadge { position: absolute; top: 14px; height: 30px; padding: 0 12px; border-radius: 15px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; z-index: 1; }
+  .gxbadge.act { left: 14px; background: #ff8601; color: #111111; }
+  .gxbadge.kind { right: 14px; background: rgba(0, 0, 0, .55); color: #ffffff; font-weight: 600; }
+  .gxcap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(to top, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0)); color: #ffffff; z-index: 1; }
+  .gxmk { font-size: 13px; font-weight: 600; opacity: .85; }
+  .gxnm { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 30px; line-height: 1.05; overflow-wrap: anywhere; }
+  .gxbody { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .gxpower { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; background: rgba(255, 134, 1, .14); }
+  .gxpic { width: 48px; height: 48px; flex: none; border-radius: 14px; background: #ff8601; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .gxpx { display: flex; flex-direction: column; gap: 2px; }
+  .gxpl { font-size: 12px; font-weight: 600; color: #ff8601; }
+  .gxpv { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 30px; line-height: 1; }
+  .gxpv small { font-size: 16px; margin-left: 4px; }
+  .gxpv em { font-family: inherit; font-style: normal; font-weight: 500; font-size: 14px; color: var(--h-mut); margin-left: 8px; }
+  .gxtiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gxtile { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 16px; background: var(--h-bg); min-width: 0; }
+  .gxl { font-size: 12px; color: var(--h-mut); }
+  .gxv { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 22px; line-height: 1; }
+  .gxv small { font-size: 13px; margin-left: 3px; }
+  .gxnotes { margin: 0; font-size: 14px; line-height: 1.5; color: var(--h-mut); }
+  .gxbtns { display: flex; gap: 8px; }
+  .gx .gxbtns button { flex: 1; width: auto; margin: 0; height: 46px; border-radius: 14px; font-size: 14px; font-weight: 700; box-shadow: none; }
+  .gx .gxbtns button:not(.ghost) { background: #ff8601; color: #111111; }
+  .gxsum { display: flex; background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; }
+  .gxsum > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; }
+  .gxsum > div + div { border-left: 1px solid var(--h-line); }
+  .gxsum b { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 22px; line-height: 1; }
+  .gxsum span { font-size: 12px; color: var(--h-mut); }
+  .gx .gxmore { margin: 6px 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  .gxmorelist { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 22px; overflow: hidden; }
+  .gx .gxrow { width: 100%; margin: 0; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--h-line); border-radius: 0; background: transparent; color: var(--h-ink); text-align: left; box-shadow: none; }
+  .gx .gxrow:last-child { border-bottom: 0; }
+  .gxthumb { position: relative; width: 76px; height: 76px; flex: none; border-radius: 18px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .gxthumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .gxthumb .gxemoji { font-size: 34px; }
+  .gxrt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .gxrn { font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gxrs { font-size: 13px; color: var(--h-mut); }
+  .gxrp { display: flex; flex-direction: column; align-items: flex-end; }
+  .gxrp b { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; }
+  .gxrp span { font-size: 11px; color: var(--h-mut); }
+  :is(#tabProfile, #userModal) .garaddcard:not(.hidden) { width: calc(100% - 0px); height: 52px; margin: 12px 0 0; flex-direction: row; border-radius: 16px; }
+  /* ===== Navigation (Designplan): Abbiegehinweis, Tempo, Leiste unten; Querformat ===== */
+  body.hudon #navHud { background: transparent; box-shadow: none; padding: 0; border-radius: 0; display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
+  body.hudon #navHud.hidden { display: none; }
+  body.hudon #navHud .hudmain { background: #2a2d34; color: #fff; border-radius: 24px; padding: 14px 16px; gap: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .5); }
+  body.hudon #hudArrow { width: 60px; height: 60px; border-radius: 18px; background: #ff8601; color: #111111; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; flex: none; }
+  body.hudon #hudDist { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 34px; line-height: 1; }
+  body.hudon #hudText { font-size: 17px; font-weight: 600; }
+  body.hudon #hudThen { align-self: flex-start; margin: 0; padding: 8px 12px; border: 0; border-radius: 14px; background: #2a2d34; color: #fff; font-size: 14px; font-weight: 600; display: flex; }
+  body.hudon #hudThen.hidden { display: none; }
+  body.hudon:not(.navclean) #navHud { left: 56px; }
+  body.hudon.navclean #navHud { left: 12px; }
+  body.hudon #navBar { left: 0; right: 0; bottom: 0; max-width: none; margin: 0; background: #050507; color: #f3f4f6; border-radius: 28px 28px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .5); padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px; }
+  body.hudon #navBar.hidden { display: none; }
+  body.hudon #navBar::before { content: ''; position: absolute; top: 8px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: #2e323a; }
+  body.hudon #navBar .nbmain { gap: 12px; margin-top: 4px; }
+  body.hudon .nbround { width: 52px; height: 52px; background: #22252c; color: #f3f4f6; box-shadow: none; }
+  body.hudon .nbround.red { background: #3b1215; color: #f87171; }
+  body.hudon .nbeta { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 30px; line-height: 1; color: #ff8601; }
+  body.hudon .nbsub { font-size: 14px; color: #a1a1aa; }
+  body.hudon #navBar .nbbtns { margin: 0; gap: 8px; }
+  body.hudon #navBar .nbbtns button { height: 44px; padding: 0 8px; border-radius: 14px; background: transparent; color: #f3f4f6; border: 1px solid #2e323a; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: none; }
+  /* Tempo links: rundes Schild + Kachel */
+  body.hudon .limitbox, body.hudon.navclean:not(.is3d) .limitbox { top: auto !important; left: 14px !important; bottom: calc(210px + env(safe-area-inset-bottom, 0px)) !important; gap: 10px; }
+  body.hudon .limitsign { width: 58px; height: 58px; border-width: 6px; font-size: 20px; }
+  body.hudon .limitspeed { width: 58px; min-width: 58px; height: 58px; padding: 0; border-radius: 18px; background: #16181d; color: #f3f4f6; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 22px; line-height: 1; }
+  body.hudon .limitspeed small { font-family: inherit; font-style: normal; font-size: 11px; font-weight: 500; color: #a1a1aa; opacity: 1; }
+  body.hudon .limitspeed.over { background: #d11; }
+  /* Kartenknöpfe rechts: 3D, Übersicht, Zentrieren als Stapel */
+  #navOverview { display: none; }
+  body.hudon .locbtn, body.hudon #view3dBtn { position: absolute; left: auto !important; right: 14px !important; bottom: auto !important; width: 52px; height: 52px; border-radius: 0; background: #16181d; color: #f3f4f6; border: 0; border-bottom: 1px solid #2e323a; box-shadow: none; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  body.hudon #navOverview { display: flex; }
+  body.hudon .locbtn.hidden, body.hudon #view3dBtn.hidden { display: none; }
+  body.hudon #view3dBtn { top: calc(50% - 90px) !important; border-radius: 16px 16px 0 0; }
+  body.hudon #navOverview { top: calc(50% - 38px) !important; }
+  body.hudon #locBtn { top: calc(50% + 14px) !important; border-radius: 0 0 16px 16px; border-bottom: 0; }
+  body.hudon #view3dBtn[aria-pressed="true"] { color: #ff8601; }
+  @media (orientation: landscape) and (max-height: 520px) {
+    body.hudon #navHud, body.hudon.navclean #navHud, body.hudon:not(.navclean) #navHud { left: 16px; right: auto; width: 330px; top: calc(16px + env(safe-area-inset-top, 0px)); max-width: 330px; }
+    body.hudon #navBar { left: 16px; right: auto; bottom: 16px; width: 330px; max-width: 330px; border-radius: 24px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+    body.hudon #navBar::before { display: none; }
+    body.hudon #navBar .nbmain { margin-top: 0; }
+    body.hudon #navBar .nbbtns { position: fixed; right: 16px; bottom: 16px; z-index: 1001; gap: 8px; }
+    body.hudon #navBar .nbbtns button { background: #16181d; border: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); padding: 0 14px; flex: none; }
+    body.hudon #navBar .nbbtns #nbFuel { display: none; }
+    body.hudon .limitbox, body.hudon.navclean:not(.is3d) .limitbox { left: 362px !important; bottom: 16px !important; flex-direction: column; align-items: center; }
+    body.hudon #view3dBtn { top: 16px !important; }
+    body.hudon #navOverview { top: 68px !important; }
+    body.hudon #locBtn { top: 120px !important; }
+  }
 </style>
 </head>
 <body>
@@ -918,7 +1063,7 @@
     <div class="nbinfo"><div class="nbeta" id="nbEta">–</div><div class="nbsub" id="nbSub">–</div></div>
     <button id="nbMore" class="nbround" type="button" aria-label="Mehr Optionen">&#8942;</button>
   </div>
-  <div class="nbbtns"><button id="nbStop" class="ghost" type="button">Stopp hinzufügen</button><button id="nbShare" class="ghost" type="button">Ankunft teilen</button></div>
+  <div class="nbbtns"><button id="nbStop" class="ghost" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Stopp</span></button><button id="nbFuel" class="ghost" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h4"/></svg><span>Tanken</span></button><button id="nbShare" class="ghost" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg><span>Teilen</span></button></div>
 </div>
 <div id="mapWrap">
   <div id="map" role="application" aria-label="Karte"></div>
@@ -978,6 +1123,7 @@
   <button id="zin3d" class="mapbtn" type="button" aria-label="Vergrößern">+</button>
   <button id="zout3d" class="mapbtn" type="button" aria-label="Verkleinern">&minus;</button>
 </div>
+<button id="navOverview" class="locbtn" type="button" aria-label="Routenübersicht"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM10 7h4a3 3 0 0 1 3 3v4"/></svg></button>
 <button id="locBtn" class="locbtn hidden" type="button" aria-label="Auf meinen Standort zentrieren">&#9678;</button>
 <div id="limitBox" class="limitbox hidden" aria-label="Tempolimit und aktuelles Tempo">
   <div id="limitSign" class="limitsign unknown"><span id="limitVal">–</span></div>
@@ -1413,22 +1559,26 @@
     <!-- Administration -->
     <div id="tabAdmin" class="hidden">
       <div id="adList">
-        <h3 style="margin-top:12px">Rennen</h3>
-        <label class="switch" for="adHidePlayers"><input type="checkbox" id="adHidePlayers"><span>Spieler im laufenden Rennen auf der Karte ausblenden</span></label>
-        <p class="hint">Gilt für alle. Solange ein Rennen läuft (ab dem Countdown bis zum Ende), sehen sich die Teilnehmer dieses Rennens nicht auf der Karte. In der Lobby und nach dem Rennen ist alles wie sonst. Freunde, die nicht mitfahren, bleiben sichtbar.</p>
-        <h3>Treffen und Events</h3>
-        <button id="adNew" type="button">Neuen Punkt hinzufügen</button>
-        <ul id="adPoints" class="list" style="margin-top:12px"></ul>
-        <p class="hint">Punkte erscheinen für alle auf der Karte, bis sie abgelaufen sind. Du kannst nur deine eigenen Punkte ändern, der Inhaber alle.</p>
-        <div id="adOwnerBox" class="hidden">
-          <h3>Administratoren</h3>
-          <ul id="adAdmins" class="list"></ul>
-          <label for="adName">Neuen Administrator hinzufügen (Spielername)</label>
-          <div class="row">
-            <input id="adName" type="text" maxlength="20" autocomplete="off">
+        <section class="adcard">
+          <div class="adh"><span class="adic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></span><h3>Rennen</h3><span class="adtag">Gilt für alle</span></div>
+          <label class="switch" for="adHidePlayers"><input type="checkbox" id="adHidePlayers"><span>Teilnehmer im laufenden Rennen auf der Karte ausblenden</span></label>
+          <div class="adnote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Ab dem Countdown bis zum Ende sehen sich die Teilnehmer nicht auf der Karte. In der Lobby und danach ist alles wie sonst. Freunde, die nicht mitfahren, bleiben sichtbar.</span></div>
+        </section>
+        <section class="adcard">
+          <div class="adh"><span class="adic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Treffen &amp; Events</h3><span id="adPtCount" class="adtag">0 Punkte</span></div>
+          <ul id="adPoints" class="list adpts"></ul>
+          <button id="adNew" class="adprim" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Neuen Punkt hinzufügen</button>
+          <div class="adnote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Punkte bleiben sichtbar, bis sie ablaufen. Du kannst nur deine eigenen Punkte ändern, der Inhaber alle.</span></div>
+        </section>
+        <section id="adOwnerBox" class="adcard hidden">
+          <div class="adh"><span class="adic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.5 2.4 3.5 5.5"/></svg></span><h3>Administratoren</h3><span id="adAdCount" class="adtag">0</span></div>
+          <ul id="adAdmins" class="list adlist"></ul>
+          <label for="adName" class="adlab">Neuen Administrator hinzufügen</label>
+          <div class="row adadd">
+            <input id="adName" type="text" maxlength="20" autocomplete="off" placeholder="Spielername">
             <button id="adAddBtn" type="button">Hinzufügen</button>
           </div>
-        </div>
+        </section>
       </div>
       <div id="adForm" class="hidden">
         <label for="afTitle">Titel</label>
@@ -1551,6 +1701,7 @@
         <h3>Rennen &amp; Freunde</h3>
         <div class="setcard">
   <label class="switch setrow" for="sShareLive"><span class="si c1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="stext">Live-Standort für Freunde</span><input type="checkbox" id="sShareLive"></label>
+  <label class="switch setrow" for="sKeepAwake"><span class="si c2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="stext">Bildschirm anlassen (Fahrt, Navigation, Rennen)</span><input type="checkbox" id="sKeepAwake"></label>
         </div>
       <p class="hint" id="shareHint"></p>
       </section>
@@ -2404,6 +2555,34 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   var shareLive = true, ownRowGone = false;
   try { shareLive = localStorage.getItem('rna-sharelive') !== '0'; } catch (e) {}
   $('sShareLive').checked = shareLive;
+  // ----- Bildschirm anlassen: Wake Lock, solange du fährst, navigierst oder ein Rennen läuft (und 90 s danach) -----
+  var keepAwake = true, wlSentinel = null, wlMoveAt = 0;
+  try { keepAwake = localStorage.getItem('rna-keepawake') !== '0'; } catch (e) {}
+  $('sKeepAwake').checked = keepAwake;
+  $('sKeepAwake').addEventListener('change', function () {
+    keepAwake = $('sKeepAwake').checked;
+    try { localStorage.setItem('rna-keepawake', keepAwake ? '1' : '0'); } catch (e) {}
+    wlTick();
+  });
+  function wlWanted() {
+    if (!keepAwake || document.visibilityState !== 'visible') return false;
+    return !!(nav || raceCur || Date.now() - wlMoveAt < 90000);
+  }
+  function wlTick() {
+    if (!('wakeLock' in navigator)) return;
+    var want = wlWanted();
+    if (want && !wlSentinel) {
+      wlSentinel = 'pending';
+      navigator.wakeLock.request('screen').then(function (l) {
+        wlSentinel = l; l.addEventListener('release', function () { if (wlSentinel === l) wlSentinel = null; });
+        if (!wlWanted()) { l.release(); wlSentinel = null; }
+      }).catch(function () { wlSentinel = null; });
+    } else if (!want && wlSentinel && wlSentinel !== 'pending') {
+      var l2 = wlSentinel; wlSentinel = null; try { l2.release(); } catch (e) {}
+    }
+  }
+  setInterval(wlTick, 4000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { wlSentinel = null; } wlTick(); });
   function sharingNow() { return shareLive || !!raceCur; }      // im Rennen sehen dich die Teilnehmer immer
   function shareHintText() {
     return shareLive
@@ -3323,6 +3502,13 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   $('nbEnd').addEventListener('click', function () { if (confirm('Navigation beenden?')) { stopover = null; stopNavigation(false); backToHome(); } });
   $('nbMore').addEventListener('click', function () { openNavPanel(); });
   $('nbStop').addEventListener('click', function () { openNavPanel('nvRoutePoiChips'); });
+  $('nbFuel').addEventListener('click', function () { openNavPanel('nvRoutePoiChips'); poiAlong(['["amenity"="fuel"]'], 'Tankstelle', 'Tankstelle'); });
+  $('navOverview').addEventListener('click', function () {
+    if (!nav || !nav.coords || nav.coords.length < 2) return;
+    follow = false;
+    var b = L.latLngBounds(nav.coords.map(function (c) { return [c[0], c[1]]; }));
+    map.fitBounds(b, { paddingTopLeft: [30, 180], paddingBottomRight: [80, 240], maxZoom: 17 });
+  });
   $('nbShare').addEventListener('click', function () { openNavPanel(); $('nvShareActive').click(); });
   $('nvPanelClose').addEventListener('click', function () { document.body.classList.remove('navpanel'); layout3D(); });
 
@@ -3674,6 +3860,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     else if (limit === 'none') { sign.classList.add('none'); val.textContent = 'frei'; val.style.fontSize = '.8rem'; }
     else { sign.classList.add('unknown'); val.textContent = '–'; val.style.fontSize = '1.3rem'; }
     $('curSpeed').textContent = Math.round(kmh);
+    if (kmh > 5) wlMoveAt = Date.now();
     var over = warnOn && typeof limit === 'number' && kmh > limit + 3;
     sign.classList.toggle('over', over);
     $('limitSpeed').classList.toggle('over', over);
@@ -3826,13 +4013,23 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   var TL_SVG = '<svg viewBox="0 0 18 34" width="18" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
     '<rect x="1" y="1" width="16" height="32" rx="5" fill="#1a1a1a" stroke="#ffffff" stroke-width="2"/>' +
     '<circle cx="9" cy="8.5" r="4" fill="#ff2d2d"/><circle cx="9" cy="17" r="4" fill="#ffc400"/><circle cx="9" cy="25.5" r="4" fill="#22c55e"/></svg>';
+  // Eine Ampel je Kreuzung: Ampelpunkte, die höchstens SIG_MERGE_M auseinanderliegen, werden zu einem Symbol in der Mitte zusammengefasst
+  var SIG_MERGE_M = 35;
   function renderSignals(elements, layer) {
+    var cl = [];
     elements.forEach(function (e) {
       if (e.lat == null || e.lon == null) return;
+      for (var i = 0; i < cl.length; i++) {
+        var c = cl[i];
+        if (dist(c.lat / c.n, c.lng / c.n, e.lat, e.lon) <= SIG_MERGE_M) { c.lat += e.lat; c.lng += e.lon; c.n += 1; return; }
+      }
+      cl.push({ lat: e.lat, lng: e.lon, n: 1 });
+    });
+    cl.forEach(function (c) {
       var box = el('div', 'tl');
       box.innerHTML = TL_SVG;   // feste Zeichenkette, keine Daten von außen
       var icon = L.divIcon({ html: box, className: '', iconSize: [18, 34], iconAnchor: [9, 17] });
-      L.marker([e.lat, e.lon], { icon: icon, interactive: false, keyboard: false, zIndexOffset: -600 }).addTo(layer);
+      L.marker([c.lat / c.n, c.lng / c.n], { icon: icon, interactive: false, keyboard: false, zIndexOffset: -600 }).addTo(layer);
     });
   }
   function renderSurface(elements, layer) {
@@ -4615,32 +4812,100 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   }
   $('nvMode').addEventListener('change', function () { navModeTouched = true; });
 
+  var KIND_PLURAL = { auto: 'Autos', motorrad: 'Motorräder', fahrrad: 'Fahrräder', ebike: 'E-Bikes', roller: 'Roller', sonstiges: 'Sonstiges' };
+  var KIND_EMOJI = { auto: '🚗', motorrad: '🏍️', fahrrad: '🚲', ebike: '🚲', roller: '🛴', sonstiges: '🚙' };
+  var KIND_GRAD = { auto: ['#1D4ED8', '#172554'], motorrad: ['#0891B2', '#164E63'], fahrrad: ['#16A34A', '#14532D'], ebike: ['#16A34A', '#14532D'], roller: ['#7C3AED', '#4C1D95'], sonstiges: ['#DC2626', '#7F1D1D'] };
+  function kindLabel(v) { return v.kind === 'auto' && v.car_category && CARS[v.car_category] ? CARS[v.car_category] : (KINDS[v.kind] || 'Fahrzeug'); }
+  function gxArt(v, cls) {
+    var d = el('div', cls), g = KIND_GRAD[v.kind] || KIND_GRAD.sonstiges, safe = safeGarage(v.photo_url);
+    d.style.background = 'linear-gradient(135deg,' + g[0] + ',' + g[1] + ')';
+    if (safe) { var im = document.createElement('img'); im.src = safe; im.alt = ''; im.loading = 'lazy'; d.appendChild(im); }
+    else d.appendChild(el('span', 'gxemoji', KIND_EMOJI[v.kind] || '🚗'));
+    return d;
+  }
+  function gxTile(label, val, unit) {
+    var t = el('div', 'gxtile'); t.appendChild(el('span', 'gxl', label));
+    var v = el('span', 'gxv', String(val)); if (unit) v.appendChild(el('small', '', unit)); t.appendChild(v); return t;
+  }
   function renderGarage(list, mine, target) {
+    var ul = target || (mine ? $('garList') : $('fgList'));
     if (mine) $('garAdd').classList.remove('hidden');
-    fillList(target || (mine ? $('garList') : $('fgList')), list.map(function (v) {
-      var li = el('li', 'vcard');
-      li.appendChild(thumbNode(v.photo_url));
-      var info = el('div', 'vinfo'), head = el('div');
-      head.appendChild(el('strong', '', vehicleTitle(v)));
-      if (mine && v.id === myActiveVehicle) head.appendChild(el('span', 'pill on', 'Aktiv'));
-      info.appendChild(head);
-      info.appendChild(el('div', 'sub', vehicleSub(v)));
-      var specs = vehicleSpecs(v);
-      if (specs) info.appendChild(el('div', 'sub', specs));
-      if (v.notes) info.appendChild(el('div', 'sub', v.notes));
-      li.appendChild(info);
-      if (mine) {
-        var btns = el('div', 'vbtns');
-        var e = el('button', 'ghost', 'Bearbeiten'); e.type = 'button'; e.addEventListener('click', function () { garEdit(v); });
-        btns.appendChild(e);
-        if (v.id !== myActiveVehicle) {
-          var a = el('button', '', 'Aktiv'); a.type = 'button'; a.addEventListener('click', function () { setActiveVehicle(v.id); });
-          btns.appendChild(a);
-        }
-        li.appendChild(btns);
+    var st = ul._gx || (ul._gx = { sel: null, f: 'all' });
+    function draw() {
+      var vs = list.slice();
+      if (!vs.length) { fillList(ul, [], mine ? 'Noch kein Fahrzeug. Tippe unten auf „Fahrzeug hinzufügen“.' : 'Keine Fahrzeuge eingetragen.'); return; }
+      var kinds = []; vs.forEach(function (v) { if (kinds.indexOf(v.kind) < 0) kinds.push(v.kind); });
+      if (st.f !== 'all' && kinds.indexOf(st.f) < 0) st.f = 'all';
+      var shown = vs.filter(function (v) { return st.f === 'all' || v.kind === st.f; });
+      var feat = shown.filter(function (v) { return v.id === st.sel; })[0]
+        || shown.filter(function (v) { return mine && v.id === myActiveVehicle; })[0] || shown[0];
+      st.sel = feat.id;
+      var li = el('li', 'gxli'), box = el('div', 'gx');
+      var head = el('div', 'gxhead'); head.appendChild(el('span', 'gxcnt', vs.length + (vs.length === 1 ? ' Fahrzeug' : ' Fahrzeuge'))); box.appendChild(head);
+      if (kinds.length > 1) {
+        var chips = el('div', 'gxchips');
+        [['all', 'Alle', vs.length]].concat(kinds.map(function (k) { return [k, KIND_PLURAL[k] || k, vs.filter(function (v) { return v.kind === k; }).length]; })).forEach(function (c) {
+          var b = el('button', 'gxchip' + (st.f === c[0] ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', st.f === c[0] ? 'true' : 'false');
+          b.appendChild(document.createTextNode(c[1])); b.appendChild(el('span', '', String(c[2])));
+          b.addEventListener('click', function () { st.f = c[0]; st.sel = null; draw(); });
+          chips.appendChild(b);
+        });
+        box.appendChild(chips);
       }
-      return li;
-    }), mine ? 'Noch kein Fahrzeug. Tippe oben auf „Fahrzeug hinzufügen“.' : 'Keine Fahrzeuge eingetragen.');
+      // Hauptkarte
+      var card = el('article', 'gxcard'), hero = gxArt(feat, 'gxhero');
+      if (mine && feat.id === myActiveVehicle) { var ab = el('span', 'gxbadge act'); ab.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'; ab.appendChild(document.createTextNode('Aktiv')); hero.appendChild(ab); }
+      hero.appendChild(el('span', 'gxbadge kind', kindLabel(feat)));
+      var cap = el('div', 'gxcap'), mk = [feat.make, feat.year].filter(Boolean).join(' · ');
+      if (mk) cap.appendChild(el('div', 'gxmk', mk));
+      cap.appendChild(el('div', 'gxnm', feat.nickname || feat.model || feat.make || KINDS[feat.kind] || 'Fahrzeug'));
+      if (feat.nickname && (feat.make || feat.model)) cap.appendChild(el('div', 'gxmk', [feat.make, feat.model].filter(Boolean).join(' ')));
+      hero.appendChild(cap); card.appendChild(hero);
+      var body = el('div', 'gxbody');
+      if (feat.power_ps) {
+        var pw = el('div', 'gxpower'); pw.appendChild(el('span', 'gxpic', '⚡'));
+        var px = el('div', 'gxpx'); px.appendChild(el('span', 'gxpl', 'Leistung'));
+        var pv = el('span', 'gxpv', String(feat.power_ps)); pv.appendChild(el('small', '', 'PS'));
+        pv.appendChild(el('em', '', Math.round(feat.power_ps * 0.7355) + ' kW')); px.appendChild(pv); pw.appendChild(px); body.appendChild(pw);
+      }
+      var tiles = el('div', 'gxtiles');
+      if (feat.displacement_cc) tiles.appendChild(gxTile('Hubraum', feat.displacement_cc, 'cm³'));
+      if (feat.weight_kg) tiles.appendChild(gxTile('Gewicht', feat.weight_kg, 'kg'));
+      if (feat.power_ps && feat.weight_kg) tiles.appendChild(gxTile('Leistungsgewicht', (feat.weight_kg / feat.power_ps).toFixed(1).replace('.', ','), 'kg/PS'));
+      if (feat.fuel && FUELS[feat.fuel]) tiles.appendChild(gxTile('Antrieb', FUELS[feat.fuel]));
+      if (tiles.childNodes.length) body.appendChild(tiles);
+      if (feat.notes) body.appendChild(el('p', 'gxnotes', feat.notes));
+      if (mine) {
+        var bt = el('div', 'gxbtns'), e = el('button', 'ghost', 'Bearbeiten'); e.type = 'button'; e.addEventListener('click', function () { garEdit(feat); }); bt.appendChild(e);
+        if (feat.id !== myActiveVehicle) { var a = el('button', '', 'Als aktiv setzen'); a.type = 'button'; a.addEventListener('click', function () { setActiveVehicle(feat.id); }); bt.appendChild(a); }
+        body.appendChild(bt);
+      }
+      card.appendChild(body); box.appendChild(card);
+      // Zusammenfassung
+      if (shown.length > 1) {
+        var ps = shown.map(function (v) { return v.power_ps || 0; }), yrs = shown.filter(function (v) { return v.year; }).map(function (v) { return v.year; });
+        var sum = el('div', 'gxsum');
+        [[ps.reduce(function (x, y) { return x + y; }, 0), 'PS gesamt'], [Math.max.apply(null, ps), 'Stärkstes'], [yrs.length ? Math.round(yrs.reduce(function (x, y) { return x + y; }, 0) / yrs.length) : '–', 'Ø Baujahr']].forEach(function (c) {
+          var d = el('div'); d.appendChild(el('b', '', String(c[0]))); d.appendChild(el('span', '', c[1])); sum.appendChild(d);
+        });
+        box.appendChild(sum);
+        box.appendChild(el('h4', 'gxmore', 'Weitere Fahrzeuge'));
+        var more = el('div', 'gxmorelist');
+        shown.filter(function (v) { return v.id !== feat.id; }).forEach(function (v) {
+          var r = el('button', 'gxrow'); r.type = 'button';
+          r.appendChild(gxArt(v, 'gxthumb'));
+          var tx = el('span', 'gxrt'); tx.appendChild(el('span', 'gxrn', vehicleTitle(v)));
+          tx.appendChild(el('span', 'gxrs', [kindLabel(v), v.year, v.fuel && FUELS[v.fuel]].filter(Boolean).join(' · ') + (mine && v.id === myActiveVehicle ? ' · Aktiv' : '')));
+          r.appendChild(tx);
+          if (v.power_ps) { var pp = el('span', 'gxrp'); pp.appendChild(el('b', '', String(v.power_ps))); pp.appendChild(el('span', '', 'PS')); r.appendChild(pp); }
+          r.addEventListener('click', function () { st.sel = v.id; draw(); });
+          more.appendChild(r);
+        });
+        box.appendChild(more);
+      }
+      li.appendChild(box); fillList(ul, [li], '');
+    }
+    draw();
   }
 
   function loadMyGarage() {
@@ -6057,7 +6322,9 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       li.appendChild(el('div', 'sub', (pointIsCurrent(p, now) ? '' : 'abgelaufen · ') + (when || 'ohne Zeitangabe')));
       li.addEventListener('click', function () { adEdit(p); });
       return li;
-    }), 'Noch keine Punkte. Tippe oben auf „Neuen Punkt hinzufügen“.');
+    }), 'Noch keine Punkte. Lege Treffpunkte oder Events an – sie erscheinen für alle auf der Karte.');
+    $('adPtCount').textContent = mine.length + (mine.length === 1 ? ' Punkt' : ' Punkte');
+    $('adPoints').classList.toggle('isempty', !mine.length);
   }
 
   function setAdLoc(ll) {
@@ -6124,11 +6391,13 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       return getProfiles(rows.map(function (r) { return r.user_id; })).then(function () {
         fillList($('adAdmins'), rows.map(function (r) {
           var info = pInfo(r.user_id), li = el('li');
-          li.appendChild(avatarNode(info.avatar, info.name, info.color, 28));
-          li.appendChild(el('span', 'nm', info.name + (r.user_id === myId ? ' (du)' : '')));
-          if (r.role === 'owner') li.appendChild(el('span', 'pill', 'Inhaber'));
+          li.appendChild(avatarNode(info.avatar, info.name, info.color, 48));
+          var nx = el('span', 'adnm'); nx.appendChild(el('span', 'nm', info.name + (r.user_id === myId ? ' (du)' : '')));
+          if (r.role !== 'owner') nx.appendChild(el('span', 'adsub', 'Administrator'));
+          li.appendChild(nx);
+          if (r.role === 'owner') li.appendChild(el('span', 'adowner', 'Inhaber'));
           else {
-            var b = el('button', 'ghost', 'Entfernen'); b.type = 'button';
+            var b = el('button', 'ghost adrm', 'Entfernen'); b.type = 'button';
             b.addEventListener('click', function () {
               if (!confirm(info.name + ' die Administrator-Rechte entziehen?')) return;
               db.rpc('set_admin', { p_user: r.user_id, p_admin: false }).then(function (r2) {
@@ -6140,6 +6409,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
           }
           return li;
         }), 'Keine Administratoren.');
+        $('adAdCount').textContent = rows.length;
       });
     });
   }
@@ -6874,7 +7144,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-11-22-3';
+  var APP_VERSION = '2026-11-26-3';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
