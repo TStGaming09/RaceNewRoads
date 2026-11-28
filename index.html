@@ -720,8 +720,8 @@
   :is(#tabProfile, #userModal) .pfrow2 button { flex: 1; margin: 0; border-radius: 14px; background: var(--h-bg); color: var(--h-ink); }
   :is(#tabProfile, #userModal) .pfcard button:not(.ghost):not(.pfsw1) { border-radius: 14px; background: #ff8601; color: #111111; font-weight: 700; }
   :is(#tabProfile, #userModal) .pfsw { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; justify-items: center; }
-  :is(#tabProfile, #userModal) .pfsw1 { width: 100%; max-width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 50%; background: transparent; border: 3px solid transparent; box-shadow: none; display: flex; align-items: center; justify-content: center; }
-  :is(#tabProfile, #userModal) .pfsw1 span { width: 30px; height: 30px; border-radius: 50%; display: block; }
+  :is(#tabProfile, #userModal) .pfsw1 { width: 100%; max-width: 44px; height: auto; aspect-ratio: 1 / 1; box-sizing: border-box; flex: none; margin: 0; padding: 0; border-radius: 50%; background: transparent; border: 3px solid transparent; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+  :is(#tabProfile, #userModal) .pfsw1 span { width: 72%; aspect-ratio: 1 / 1; height: auto; border-radius: 50%; display: block; }
   :is(#tabProfile, #userModal) .pfsw1.on { border-color: var(--h-ink); }
   :is(#tabProfile, #userModal) .pfnote { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--h-line); font-size: 13px; line-height: 1.4; color: var(--h-mut); }
   :is(#tabProfile, #userModal) .pfsechead { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; }
@@ -949,8 +949,8 @@
   .gx .gxchip { width: auto; height: 36px; margin: 0; padding: 0 14px; border-radius: 18px; background: transparent; color: var(--h-ink); border: 1px solid var(--h-line); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; box-shadow: none; }
   .gx .gxchip span { opacity: .7; }
   .gx .gxchip.on { background: var(--h-ink); color: var(--h-bg); border-color: var(--h-ink); }
-  .gxcard { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 28px; overflow: hidden; }
-  .gxhero { position: relative; height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .gx .gxcard { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 28px !important; overflow: hidden; isolation: isolate; clip-path: inset(0 round 28px); }
+  .gx .gxhero { border-radius: 0 !important; position: relative; height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .gxhero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .gxemoji { font-size: 84px; line-height: 1; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
   .gxbadge { position: absolute; top: 14px; height: 30px; padding: 0 12px; border-radius: 15px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; z-index: 1; }
@@ -961,7 +961,7 @@
   .gxnm { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 30px; line-height: 1.05; overflow-wrap: anywhere; }
   .gxbody { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
   .gxpower { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; background: rgba(255, 134, 1, .14); }
-  .gxpic { width: 48px; height: 48px; flex: none; border-radius: 14px; background: #ff8601; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .gxpic { color: #111111; width: 48px; height: 48px; flex: none; border-radius: 14px; background: #ff8601; display: flex; align-items: center; justify-content: center; font-size: 22px; }
   .gxpx { display: flex; flex-direction: column; gap: 2px; }
   .gxpl { font-size: 12px; font-weight: 600; color: #ff8601; }
   .gxpv { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 30px; line-height: 1; }
@@ -976,13 +976,13 @@
   .gxbtns { display: flex; gap: 8px; }
   .gx .gxbtns button { flex: 1; width: auto; margin: 0; height: 46px; border-radius: 14px; font-size: 14px; font-weight: 700; box-shadow: none; }
   .gx .gxbtns button:not(.ghost) { background: #ff8601; color: #111111; }
-  .gxsum { display: flex; background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; }
+  .gx .gxsum { display: flex; background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px !important; }
   .gxsum > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; }
   .gxsum > div + div { border-left: 1px solid var(--h-line); }
   .gxsum b { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 22px; line-height: 1; }
   .gxsum span { font-size: 12px; color: var(--h-mut); }
   .gx .gxmore { margin: 6px 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
-  .gxmorelist { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 22px; overflow: hidden; }
+  .gx .gxmorelist { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 22px !important; overflow: hidden; }
   .gx .gxrow { width: 100%; margin: 0; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--h-line); border-radius: 0; background: transparent; color: var(--h-ink); text-align: left; box-shadow: none; }
   .gx .gxrow:last-child { border-bottom: 0; }
   .gxthumb { position: relative; width: 76px; height: 76px; flex: none; border-radius: 18px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
@@ -1004,8 +1004,12 @@
   body.hudon #hudText { font-size: 17px; font-weight: 600; }
   body.hudon #hudThen { align-self: flex-start; margin: 0; padding: 8px 12px; border: 0; border-radius: 14px; background: #2a2d34; color: #fff; font-size: 14px; font-weight: 600; display: flex; }
   body.hudon #hudThen.hidden { display: none; }
-  body.hudon:not(.navclean) #navHud { left: 56px; }
-  body.hudon.navclean #navHud { left: 12px; }
+  body.hudon #navHud, body.hudon:not(.navclean) #navHud, body.hudon.navclean #navHud { left: 12px; right: 92px; }
+  body.hudon .leaflet-control-zoom { display: none; }
+  body.hudon #navHud .hudmain { display: grid; grid-template-columns: 60px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 4px; align-items: center; }
+  body.hudon #hudArrow { grid-row: 1 / span 2; grid-column: 1; align-self: center; }
+  body.hudon #hudDist { grid-row: 1; grid-column: 2; align-self: end; }
+  body.hudon #hudText { grid-row: 2; grid-column: 2; align-self: start; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
   body.hudon #navBar { left: 0; right: 0; bottom: 0; max-width: none; margin: 0; background: #050507; color: #f3f4f6; border-radius: 28px 28px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .5); padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px; }
   body.hudon #navBar.hidden { display: none; }
   body.hudon #navBar::before { content: ''; position: absolute; top: 8px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: #2e323a; }
@@ -1040,9 +1044,10 @@
     body.hudon #navBar .nbbtns button { background: #16181d; border: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); padding: 0 14px; flex: none; }
     body.hudon #navBar .nbbtns #nbFuel { display: none; }
     body.hudon .limitbox, body.hudon.navclean:not(.is3d) .limitbox { left: 362px !important; bottom: 16px !important; flex-direction: column; align-items: center; }
-    body.hudon #view3dBtn { top: 16px !important; }
-    body.hudon #navOverview { top: 68px !important; }
-    body.hudon #locBtn { top: 120px !important; }
+    body.hudon #navHud, body.hudon.navclean #navHud, body.hudon:not(.navclean) #navHud { right: auto; }
+    body.hudon #view3dBtn { top: 104px !important; }
+    body.hudon #navOverview { top: 156px !important; }
+    body.hudon #locBtn { top: 208px !important; }
   }
 </style>
 </head>
@@ -1853,6 +1858,16 @@
   var me = null, accuracy = null, myPos = null;
   var trail = L.polyline([], { color: '#1d4ed8', weight: 4, opacity: 0.7 }).addTo(map);
   var watchId = null, follow = true, sentCount = 0, lastSent = 0;
+  // Querformat in der Navigation: links liegen Hinweis und Leiste, die eigene Position gehört in die Mitte des freien Bereichs rechts davon
+  function landscapeNav() { return document.body.classList.contains('hudon') && window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches; }
+  function navOffsetX() { if (!landscapeNav()) return 0; var W = window.innerWidth; return Math.round((362 + W - 84) / 2 - W / 2); }
+  function panFollow(ll, z) {
+    var dx = navOffsetX();
+    if (!dx || mode3d) { if (z) map.setView(ll, z); else map.panTo(ll); return; }
+    var zz = z || map.getZoom(), c = map.unproject(map.project(ll, zz).subtract([dx, 0]), zz);
+    map.setView(c, zz, { animate: true });
+  }
+  window.addEventListener('resize', function () { if (follow && myPos && !mode3d) panFollow(L.latLng(myPos.lat, myPos.lng)); });
   var others = {};
   var channel = null, tick = null, pollTimer = null;
   var mode = 'login';
@@ -2498,7 +2513,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       me.setLatLng(ll); accuracy.setLatLng(ll).setRadius(c.accuracy);
     }
     trail.addLatLng(ll);
-    if (follow || mode3d) map.panTo(ll);
+    if (follow || mode3d) panFollow(ll);
     speedEl.textContent = (c.speed != null && !isNaN(c.speed)) ? (c.speed * 3.6).toFixed(1) : '–';
     accEl.textContent = Math.round(c.accuracy);
     if (c.accuracy <= 20) setStatus('Live als „' + myName + '“', 'ok', true);
@@ -3473,7 +3488,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       applyRoute(route); addRecent(nav.dest);
       $('navSetup').classList.add('hidden'); $('navActive').classList.remove('hidden');
       navModeChanged(); document.body.classList.remove('navpanel');
-      follow = true; map.setView([myPos.lat, myPos.lng], 17);
+      follow = true; panFollow(L.latLng(myPos.lat, myPos.lng), 17);
       setStatus('Navigation läuft', 'ok');
       navOnPosition({ latitude: myPos.lat, longitude: myPos.lng, accuracy: myPos.acc });
     }).catch(function (err) {
@@ -3507,7 +3522,8 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (!nav || !nav.coords || nav.coords.length < 2) return;
     follow = false;
     var b = L.latLngBounds(nav.coords.map(function (c) { return [c[0], c[1]]; }));
-    map.fitBounds(b, { paddingTopLeft: [30, 180], paddingBottomRight: [80, 240], maxZoom: 17 });
+    if (landscapeNav()) map.fitBounds(b, { paddingTopLeft: [380, 30], paddingBottomRight: [90, 30], maxZoom: 17 });
+    else map.fitBounds(b, { paddingTopLeft: [30, 180], paddingBottomRight: [80, 240], maxZoom: 17 });
   });
   $('nbShare').addEventListener('click', function () { openNavPanel(); $('nvShareActive').click(); });
   $('nvPanelClose').addEventListener('click', function () { document.body.classList.remove('navpanel'); layout3D(); });
@@ -3712,7 +3728,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     $('collapseBtn').innerHTML = c ? '&#9652;' : '&#9662;';
   });
   $('locBtn').addEventListener('click', function () {
-    if (myPos) { follow = true; map.setView([myPos.lat, myPos.lng], Math.max(map.getZoom(), 16)); }
+    if (myPos) { follow = true; panFollow(L.latLng(myPos.lat, myPos.lng), Math.max(map.getZoom(), 16)); }
     else if (watchId === null) start();
     else setStatus('Noch keine GPS-Position.', 'warn');
   });
@@ -4863,7 +4879,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       hero.appendChild(cap); card.appendChild(hero);
       var body = el('div', 'gxbody');
       if (feat.power_ps) {
-        var pw = el('div', 'gxpower'); pw.appendChild(el('span', 'gxpic', '⚡'));
+        var pw = el('div', 'gxpower'); var pic = el('span', 'gxpic'); pic.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>'; pw.appendChild(pic);
         var px = el('div', 'gxpx'); px.appendChild(el('span', 'gxpl', 'Leistung'));
         var pv = el('span', 'gxpv', String(feat.power_ps)); pv.appendChild(el('small', '', 'PS'));
         pv.appendChild(el('em', '', Math.round(feat.power_ps * 0.7355) + ' kW')); px.appendChild(pv); pw.appendChild(px); body.appendChild(pw);
@@ -7144,7 +7160,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-11-26-3';
+  var APP_VERSION = '2026-11-28-3';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
