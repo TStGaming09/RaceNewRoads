@@ -269,8 +269,8 @@
   #fog3d, #attr3d { display: none; position: absolute; pointer-events: none; }
   #attr3d { z-index: 500; top: calc(6px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, .8); font-size: 11px; white-space: nowrap; pointer-events: auto; }
   #attr3d a { color: #14213d; }
-  #mapWrap.mode3d { overflow: hidden; perspective: 900px; perspective-origin: 50% var(--fy, 70%); background: linear-gradient(var(--sky), var(--sky)); }
-  #mapWrap.mode3d #map { inset: auto; width: 2000px; height: 2000px; left: calc(50% - 1000px); top: calc(var(--fy, 70%) - 1000px);
+  #mapWrap.mode3d { overflow: hidden; perspective: 900px; perspective-origin: calc(50% + var(--fx, 0px)) var(--fy, 70%); background: linear-gradient(var(--sky), var(--sky)); }
+  #mapWrap.mode3d #map { inset: auto; width: 2000px; height: 2000px; left: calc(50% + var(--fx, 0px) - 1000px); top: calc(var(--fy, 70%) - 1000px);
     transform-origin: 50% 50%; transform: rotateX(40deg) rotateZ(var(--nb, 0deg)); transition: transform .9s linear; }
   #mapWrap.mode3d #fog3d { display: block; z-index: 400; left: 0; right: 0; top: 0; height: max(0px, calc(var(--fy, 70%) - 300px)); background: linear-gradient(to bottom, var(--sky) 0%, transparent 100%); }
   #mapWrap.mode3d #attr3d { display: block; }
@@ -1005,7 +1005,7 @@
   body.hudon #hudThen { align-self: flex-start; margin: 0; padding: 8px 12px; border: 0; border-radius: 14px; background: #2a2d34; color: #fff; font-size: 14px; font-weight: 600; display: flex; }
   body.hudon #hudThen.hidden { display: none; }
   body.hudon #navHud, body.hudon:not(.navclean) #navHud, body.hudon.navclean #navHud { left: 12px; right: 92px; }
-  body.hudon .leaflet-control-zoom { display: none; }
+  body.hudon .leaflet-control-zoom, body.hudon #zoom3d { display: none; }
   body.hudon #navHud .hudmain { display: grid; grid-template-columns: 60px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 4px; align-items: center; }
   body.hudon #hudArrow { grid-row: 1 / span 2; grid-column: 1; align-self: center; }
   body.hudon #hudDist { grid-row: 1; grid-column: 2; align-self: end; }
@@ -1049,6 +1049,14 @@
     body.hudon #navOverview { top: 156px !important; }
     body.hudon #locBtn { top: 208px !important; }
   }
+  /* Tempo-Farben in der Rennhistorie */
+  #hsSpeedRow { margin: 14px 0 4px; }
+  #hsSpeedRow .hsseg { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--h-daysep, rgba(128, 128, 128, .18)); }
+  #hsSpeedRow .hsseg button { flex: 1; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--h-ink); font-size: 14px; font-weight: 500; box-shadow: none; }
+  #hsSpeedRow .hsseg button[aria-selected="true"] { background: var(--h-card, #fff); font-weight: 700; box-shadow: 0 1px 4px rgba(17, 24, 39, .14); }
+  #hsLegend { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--h-mut); }
+  #hsLegend.hidden { display: none; }
+  #hsLegend i { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(to right, hsl(120, 85%, 46%), hsl(60, 85%, 46%), hsl(0, 85%, 46%)); }
 </style>
 </head>
 <body>
@@ -1662,6 +1670,10 @@
             <div id="hsTiles" class="hstiles"></div>
           </div>
         </section>
+        <div id="hsSpeedRow" class="hidden">
+          <div id="hsMode" class="seg hsseg" role="tablist" aria-label="Streckenfarbe"><button type="button" role="tab" data-m="user" aria-selected="false">Fahrerfarben</button><button type="button" role="tab" data-m="speed" aria-selected="true">Tempo</button></div>
+          <div id="hsLegend"><span>0</span><i></i><span>130+ km/h</span></div>
+        </div>
         <h3 class="hscount">Teilnehmer</h3>
         <ul id="hsMembers" class="list"></ul>
         <p class="hint" id="hsHint"></p>
@@ -2424,6 +2436,26 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   }
 
   // ---------- Karte: andere Spieler ----------
+  // Positionen der Freunde kommen alle paar Sekunden: der Punkt gleitet zur neuen Position, statt zu springen
+  var glideRaf = 0;
+  function glideOther(o, to) {
+    var now = performance.now(), cur = o.marker.getLatLng(), d = dist(cur.lat, cur.lng, to.lat, to.lng);
+    if (d < 1) return;
+    if (d > 2000 || document.hidden) { o.glide = null; o.marker.setLatLng(to); return; }
+    o.glide = { from: cur, to: to, t0: now, dur: Math.max(800, Math.min(5000, o.lastMoveAt ? now - o.lastMoveAt + 200 : 2500)) };
+    o.lastMoveAt = now;
+    if (!glideRaf) glideRaf = requestAnimationFrame(stepGlide);
+  }
+  function stepGlide(now) {
+    var active = false;
+    Object.keys(others).forEach(function (id) {
+      var o = others[id], g = o.glide; if (!g) return;
+      var k = Math.min(1, (now - g.t0) / g.dur);
+      o.marker.setLatLng(L.latLng(g.from.lat + (g.to.lat - g.from.lat) * k, g.from.lng + (g.to.lng - g.from.lng) * k));
+      if (k >= 1) o.glide = null; else active = true;
+    });
+    glideRaf = active ? requestAnimationFrame(stepGlide) : 0;
+  }
   function upsertOther(row) {
     if (!row || !row.user_id || row.user_id === myId) return;
     if (competitorHidden(row.user_id)) { removeOther(row.user_id); return; }   // Rennen läuft und Admins haben das Ausblenden eingeschaltet
@@ -2435,13 +2467,13 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       marker.on('click', function () { openProfile(row.user_id); });
       o = others[row.user_id] = { name: row.username, marker: marker, color: color, avatar: row.avatar_url || null };
     } else {
-      o.marker.setLatLng(ll);
+      glideOther(o, L.latLng(ll));
       if ((row.avatar_url || null) !== o.avatar) { o.avatar = row.avatar_url || null; o.marker.setIcon(iconFor(o.color, o.avatar, !!racingIds[row.user_id])); }
     }
     o.updated = new Date(row.updated_at).getTime();
     renderPlayers();
   }
-  function removeOther(id) { var o = others[id]; if (!o) return; map.removeLayer(o.marker); delete others[id]; }
+  function removeOther(id) { var o = others[id]; if (!o) return; o.glide = null; map.removeLayer(o.marker); delete others[id]; }
   function renderPlayers() {
     var now = Date.now();
     var ids = Object.keys(others).sort(function (a, b) { return others[a].name.localeCompare(others[b].name); });
@@ -2501,6 +2533,30 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     });
   }
 
+  // Flüssige Bewegung: der Punkt (und die mitlaufende Karte) gleitet zwischen zwei GPS-Meldungen, statt zu springen
+  var meAnim = { from: null, to: null, t0: 0, dur: 1000, raf: 0 }, lastFixAt = 0;
+  function smoothMe(to) {
+    var now = performance.now(), cur = me.getLatLng(), d = dist(cur.lat, cur.lng, to.lat, to.lng);
+    me._smoothed = true;
+    if (d > 300 || document.hidden) {          // großer Sprung oder App im Hintergrund: nicht animieren
+      cancelAnimationFrame(meAnim.raf); meAnim.raf = 0; me.setLatLng(to); accuracy.setLatLng(to);
+      meAnim.from = meAnim.to = to; lastFixAt = now; panFollow(to); return;
+    }
+    meAnim.dur = Math.max(500, Math.min(1600, now - lastFixAt + 80));
+    meAnim.from = cur; meAnim.to = to; meAnim.t0 = now; lastFixAt = now;
+    if (!meAnim.raf) meAnim.raf = requestAnimationFrame(stepMe);
+  }
+  function stepMe(now) {
+    var k = Math.min(1, (now - meAnim.t0) / meAnim.dur), a = meAnim.from, b = meAnim.to;
+    var p = L.latLng(a.lat + (b.lat - a.lat) * k, a.lng + (b.lng - a.lng) * k);
+    me.setLatLng(p); accuracy.setLatLng(p);
+    if (follow || mode3d) {
+      var dx = navOffsetX(), z = map.getZoom();
+      var ctr = (!dx || mode3d) ? p : map.unproject(map.project(p, z).subtract([dx, 0]), z);
+      map.setView(ctr, z, { animate: false });
+    }
+    meAnim.raf = k < 1 ? requestAnimationFrame(stepMe) : 0;
+  }
   function onPosition(pos) {
     var c = pos.coords, ll = [c.latitude, c.longitude];
     var tDev = Math.abs(pos.timestamp - Date.now()) < 5000 ? pos.timestamp : Date.now();
@@ -2509,11 +2565,13 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       me = L.marker(ll, { icon: iconFor(myColor, myAvatar, !!racingIds[myId]), zIndexOffset: 1000, keyboard: false }).addTo(map);
       accuracy = L.circle(ll, { radius: c.accuracy, color: myColor, weight: 1, fillOpacity: 0.12 }).addTo(map);
       if (!raceCur) map.setView(ll, 17);
+      meAnim.from = meAnim.to = L.latLng(ll); lastFixAt = performance.now();
     } else {
-      me.setLatLng(ll); accuracy.setLatLng(ll).setRadius(c.accuracy);
+      accuracy.setRadius(c.accuracy);
+      smoothMe(L.latLng(ll));
     }
     trail.addLatLng(ll);
-    if (follow || mode3d) panFollow(ll);
+    if (!me._smoothed) panFollow(ll);
     speedEl.textContent = (c.speed != null && !isNaN(c.speed)) ? (c.speed * 3.6).toFixed(1) : '–';
     accEl.textContent = Math.round(c.accuracy);
     if (c.accuracy <= 20) setStatus('Live als „' + myName + '“', 'ok', true);
@@ -3747,7 +3805,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
             var mine = myMember();
             if (mine && mine.status === 'joined' && t + serverOffset >= new Date(raceCur.starts_at).getTime()) {
               raceDist += d;
-              recordRoutePoint(ride.lastLat, ride.lastLng, c.latitude, c.longitude);
+              recordRoutePoint(ride.lastLat, ride.lastLng, c.latitude, c.longitude, Math.round(v * 3.6));
             }
           }
         }
@@ -5103,10 +5161,10 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   }
 
   // ---------- Gefahrene Linie aufzeichnen ----------
-  function recordRoutePoint(prevLat, prevLng, lat, lng) {
+  function recordRoutePoint(prevLat, prevLng, lat, lng, kmh) {
     if (routePts.length >= 4000) return;
-    if (!routePts.length) { routePts.push([+prevLat.toFixed(5), +prevLng.toFixed(5)]); routeLast = [prevLat, prevLng]; }
-    if (dist(routeLast[0], routeLast[1], lat, lng) >= 10) { routePts.push([+lat.toFixed(5), +lng.toFixed(5)]); routeLast = [lat, lng]; }
+    if (!routePts.length) { routePts.push([+prevLat.toFixed(5), +prevLng.toFixed(5), Math.max(0, kmh || 0)]); routeLast = [prevLat, prevLng]; }
+    if (dist(routeLast[0], routeLast[1], lat, lng) >= 10) { routePts.push([+lat.toFixed(5), +lng.toFixed(5), Math.max(0, kmh || 0)]); routeLast = [lat, lng]; }
     if (routePts.length - routeStored >= 10) persistRoute();
   }
   function thinRoute(pts, max) {
@@ -5132,7 +5190,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   function saveRoute(raceId) {
     if (routeSaved[raceId] || routePts.length < 2) return Promise.resolve();
     routeSaved[raceId] = true;
-    return db.from('race_routes').upsert({ race_id: raceId, user_id: myId, points: thinRoute(routePts, 800) }).then(function (res) {
+    return db.from('race_routes').upsert({ race_id: raceId, user_id: myId, points: thinRoute(routePts, 800).map(function (q) { return [q[0], q[1], q.length > 2 ? q[2] : -1]; }) }).then(function (res) {
       if (res.error) { routeSaved[raceId] = false; setStatus('Gefahrene Linie konnte nicht gespeichert werden: ' + res.error.message, 'warn'); return; }
       clearStoredRoute(raceId);
     });
@@ -5206,11 +5264,47 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (myMember() && routePts.length >= 2 && !routeSaved[r.id]) saveRoute(r.id);
     showRaceRoutes(r.id);
   }
+  var histRoutes = [], histHasSpeed = false, histSpeedMode = true;
+  try { histSpeedMode = localStorage.getItem('rna-histspeed') !== '0'; } catch (e) {}
+  function speedColor(kmh) { var t = Math.max(0, Math.min(1, kmh / 130)); return 'hsl(' + Math.round(120 * (1 - t)) + ',85%,46%)'; }
+  function speedLayer(pts, weight) {
+    var g = L.layerGroup(), cur = null, curCol = null;
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], va = a.length > 2 ? a[2] : -1, vb = b.length > 2 ? b[2] : -1;
+      var v = (va >= 0 && vb >= 0) ? (va + vb) / 2 : (vb >= 0 ? vb : va);
+      var col = v >= 0 ? speedColor(Math.round(v / 6) * 6) : '#8b93a1';
+      if (col !== curCol) { cur = [[a[0], a[1]]]; curCol = col; L.polyline(cur, { color: col, weight: weight, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }).addTo(g); g._cur = cur; }
+      g.getLayers()[g.getLayers().length - 1].addLatLng([b[0], b[1]]);
+    }
+    return g;
+  }
+  function drawHistLines() {
+    Object.keys(histLines).forEach(function (u) { histLayer.removeLayer(histLines[u]); });
+    histLines = {};
+    histRoutes.forEach(function (r) {
+      var info = pInfo(r.user_id), mine = r.user_id === myId, line;
+      if (histSpeedMode && histHasSpeed && mine) line = speedLayer(r.points, 6);
+      else line = L.polyline(r.points.map(function (q) { return [q[0], q[1]]; }), { color: info.color, weight: mine ? 6 : 4, opacity: mine ? 0.95 : (histSpeedMode && histHasSpeed ? 0.45 : 0.75) });
+      line.addTo(histLayer);
+      if (line.bindTooltip) line.bindTooltip(info.name, { sticky: true });
+      histLines[r.user_id] = line;
+    });
+    Array.prototype.forEach.call($('hsMode').querySelectorAll('button'), function (b) { b.setAttribute('aria-selected', (b.getAttribute('data-m') === 'speed') === histSpeedMode ? 'true' : 'false'); });
+    $('hsLegend').classList.toggle('hidden', !(histSpeedMode && histHasSpeed));
+    Array.prototype.forEach.call($('hsMembers').querySelectorAll('.rcol'), function (c) { c.className = 'rcol'; });
+  }
+  $('hsMode').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[data-m]'); if (!b) return;
+    histSpeedMode = b.getAttribute('data-m') === 'speed';
+    try { localStorage.setItem('rna-histspeed', histSpeedMode ? '1' : '0'); } catch (e2) {}
+    drawHistLines();
+  });
   function histSwatch(uid) {
-    var line = histLines[uid], s = el('span', 'rcol');
+    var s = el('span', 'rcol');
     s.style.background = pInfo(uid).color; s.title = 'Linie ein- oder ausblenden';
     s.addEventListener('click', function (e) {
       e.stopPropagation();
+      var line = histLines[uid]; if (!line) return;
       if (histLayer.hasLayer(line)) { histLayer.removeLayer(line); s.className = 'rcol off'; } else { histLayer.addLayer(line); s.className = 'rcol'; }
     });
     return s;
@@ -5471,14 +5565,12 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
         if (hasStart) { bounds.extend([race.start_lat, race.start_lng]); addZone(histLayer, { lat: race.start_lat, lng: race.start_lng }, race.radius, '#15803d', 'Start'); }
         addZone(histLayer, { lat: race.finish_lat, lng: race.finish_lng }, race.radius, '#b91c1c', 'Ziel');
         histLines = {};
-        routes.forEach(function (r) {
-          if (!r.points || r.points.length < 2) return;
-          var info = pInfo(r.user_id), mine = r.user_id === myId;
-          var line = L.polyline(r.points, { color: info.color, weight: mine ? 6 : 4, opacity: mine ? 0.95 : 0.75 }).addTo(histLayer);
-          line.bindTooltip(info.name, { sticky: true });
-          histLines[r.user_id] = line;
-          bounds.extend(line.getBounds());
-        });
+        histRoutes = routes.filter(function (r) { return r.points && r.points.length >= 2; });
+        histRoutes.forEach(function (r) { bounds.extend(L.latLngBounds(r.points.map(function (q) { return [q[0], q[1]]; }))); });
+        var mineR = histRoutes.filter(function (r) { return r.user_id === myId; })[0];
+        histHasSpeed = !!(mineR && mineR.points.some(function (q) { return q.length > 2 && q[2] > 0; }));
+        $('hsSpeedRow').classList.toggle('hidden', !histHasSpeed);
+        drawHistLines();
         fitWithPanel(bounds);
         try { drawHistPreview(routes, race, ms, hasStart); } catch (e) {}
         var fin = ms.filter(function (m) { return m.status === 'finished'; }).sort(function (a, b) { return a.result_ms - b.result_ms; });
@@ -6731,6 +6823,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (!b.contains('modal-open') && !b.contains('picking') && pr.height > 0 && pr.top < H) y = Math.min(y, pr.top - 60);
     y = Math.max(H * 0.40, y);
     wrap3d.style.setProperty('--fy', Math.round(y) + 'px');
+    wrap3d.style.setProperty('--fx', navOffsetX() + 'px');
   }
   window.addEventListener('resize', layout3D);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(layout3D).observe($('panel'));
@@ -6980,6 +7073,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     trail.setStyle({ opacity: on ? 0 : 0.7 });                 // gefahrene Spur: während der Navigation immer ausgeblendet
     applyOverlays();
     if (on) syncHud();
+    layout3D();
     var panel = $('panel');
     if (clean && !panel.classList.contains('collapsed')) { panel.classList.add('collapsed'); $('collapseBtn').innerHTML = '&#9652;'; autoCollapsed = true; }
     if (!clean && autoCollapsed) { panel.classList.remove('collapsed'); $('collapseBtn').innerHTML = '&#9662;'; autoCollapsed = false; }
@@ -7090,7 +7184,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     var xr = vx * ca - vy * sa, yr = vx * sa + vy * ca;
     var th = TILT_3D * Math.PI / 180, den = Math.max(PERSP_3D - yr * Math.sin(th), 50), s = PERSP_3D / den;
     var fy = parseFloat(wrap3d.style.getPropertyValue('--fy')) || window.innerHeight * 0.7;
-    var sx = window.innerWidth / 2 + xr * s, sy = fy + yr * Math.cos(th) * s;
+    var sx = window.innerWidth / 2 + (parseFloat(wrap3d.style.getPropertyValue('--fx')) || 0) + xr * s, sy = fy + yr * Math.cos(th) * s;
     var inside = Math.abs(vx) <= size.x / 2 && Math.abs(vy) <= size.y / 2 && sx >= rect.l && sx <= rect.r && sy >= rect.t && sy <= rect.b;
     return { visible: inside, dx: xr, dy: yr * Math.cos(th) };   // Richtung ohne Perspektive, damit auch weit entfernte Ziele stimmen
   }
@@ -7160,7 +7254,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-11-28-3';
+  var APP_VERSION = '2026-11-28-7';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
