@@ -494,8 +494,8 @@
   /* ===== Design: Einstellungen, Nachrichten, Freunde, Zielsuche ===== */
   :root { --h-bg: #f4f4f5; --h-ink: #111111; --h-seg: #ffffff; --h-sw-off: #c4c4cc; }
   :root[data-theme="dark"] { --h-bg: #0b0c10; --h-ink: #f3f4f6; --h-seg: #2e323a; --h-sw-off: #3a3e47; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview):not(.hidden)) { background: var(--h-bg); color: var(--h-ink); border-radius: 28px 28px 0 0; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview):not(.hidden)) .screenhead { background: var(--h-bg); }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #raceCreate):not(.hidden)) { background: var(--h-bg); color: var(--h-ink); border-radius: 28px 28px 0 0; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #raceCreate):not(.hidden)) .screenhead { background: var(--h-bg); }
   /* Kopfzeile: Zurück-Pfeil + Titel im Design-Stil */
   #screenHead #backBtn { width: 44px; height: 44px; padding: 0; margin: 0; font-size: 0; border-radius: 14px; background: transparent; color: var(--h-ink); box-shadow: none; display: flex; align-items: center; justify-content: center; flex: none; }
   #screenHead #backBtn::before { content: ''; width: 22px; height: 22px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -570,7 +570,7 @@
   #tabNavi .modesel button { flex: 1; height: 48px; margin: 0; padding: 0; border-radius: 12px; background: transparent; color: var(--h-ink); box-shadow: none; display: flex; align-items: center; justify-content: center; }
   #tabNavi .modesel button[aria-checked="true"] { background: #ff8601; color: #111111; }
   #tabNavi #nvFavs .chip { height: 40px; padding: 0 14px; background: var(--h-card); color: var(--h-ink); border: 1px solid var(--h-line); font-size: 14px; font-weight: 500; }
-  #tabNavi #nvFavs { flex-wrap: nowrap; overflow-x: auto; }
+  #tabNavi #nvFavs { flex-wrap: wrap; overflow: visible; }
   #tabNavi #nvFavs .chip { flex: none; white-space: nowrap; }
   #tabNavi .nvfriends { display: flex; gap: 8px; overflow-x: auto; padding: 0; margin: 0; }
   #tabNavi .nvfriends li { flex-direction: column; align-items: center; gap: 6px; width: 64px; flex: none; padding: 0; border: 0; cursor: pointer; }
@@ -1309,6 +1309,52 @@
   #qrOv .qrframe { position: relative; width: 240px; height: 240px; border: 4px solid #ff8601; border-radius: 28px; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55); }
   #qrOv p { position: relative; margin: 0; color: #fff; font-size: 15px; font-weight: 600; text-align: center; padding: 0 24px; }
   #qrOv button { position: relative; width: auto; margin: 0; height: 48px; padding: 0 22px; border: 0; border-radius: 16px; background: #fff; color: #111; font-size: 15px; font-weight: 700; }
+  /* Vollbild-Bildschirme: keine eigene Statuszeile oben */
+  .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #raceCreate):not(.hidden)) > .status { display: none; }
+  /* ===== Neues Rennen (Design RennenNeu) ===== */
+  #raceCreate { display: flex; flex-direction: column; gap: 20px; padding: 4px 0 8px; }
+  #raceCreate.hidden { display: none; }
+  #raceCreate .rnsec { display: flex; flex-direction: column; gap: 8px; }
+  #raceCreate .rnl { display: block; margin: 0; padding: 0 4px; font-size: 14px; font-weight: 600; color: var(--h-ink); }
+  #raceCreate #rcName { width: 100%; height: 54px; margin: 0; padding: 0 16px; border-radius: 16px; border: 1px solid var(--h-line); background: var(--h-card); color: var(--h-ink); font-size: 16px; box-sizing: border-box; }
+  #raceCreate .rnradio { display: flex; gap: 8px; }
+  #raceCreate .rntr { flex: 1; width: auto; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; border: 1px solid var(--h-line); border-radius: 18px; background: var(--h-card); color: var(--h-ink); text-align: left; box-shadow: none; }
+  #raceCreate .rntr.on { border: 2px solid #ff8601; padding: 11px; background: var(--h-prof); }
+  #raceCreate .rntr svg { color: var(--h-mut); } #raceCreate .rntr.on svg { color: #ff8601; }
+  #raceCreate .rntr b { font-size: 14px; font-weight: 700; } #raceCreate .rntr small { font-size: 12px; color: var(--h-mut); line-height: 1.35; font-weight: 400; }
+  #raceCreate #rcTrack { width: 100%; height: 50px; margin: 0; border-radius: 14px; border: 1px solid var(--h-line); background: var(--h-card); color: var(--h-ink); font-size: 15px; padding: 0 12px; }
+  #raceCreate #rcTrack.hidden { display: none; }
+  #raceCreate .rncard { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 22px; overflow: hidden; }
+  #raceCreate .rnblk { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+  #raceCreate .rnsep { height: 1px; background: var(--h-line); margin: 0 14px; }
+  #raceCreate .rnrow { display: flex; align-items: center; gap: 12px; }
+  #raceCreate .rnrow.hidden { display: none; }
+  #raceCreate .rnic { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--h-seg-in, rgba(128, 128, 140, .16)); color: var(--h-mut); display: flex; align-items: center; justify-content: center; }
+  #raceCreate .rndot { width: 12px; height: 12px; border-radius: 50%; background: var(--h-mut); display: block; }
+  #raceCreate .rnt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  #raceCreate .rnt small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  #raceCreate .rnv { font-size: 15px; color: var(--h-mut); } #raceCreate .rnv.set { color: var(--h-ink); font-weight: 600; }
+  #raceCreate .rnbtn { width: auto; margin: 0; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--h-navi); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; box-shadow: none; }
+  #raceCreate .rnown { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--h-bg); }
+  #raceCreate .rnown .rnt b { font-size: 14px; font-weight: 600; } #raceCreate .rnown .rnt small { font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  #raceCreate .rnsw { flex: none; width: 52px; height: 32px; margin: 0; padding: 3px; border: 0; border-radius: 16px; background: var(--h-mut); display: flex; justify-content: flex-start; box-shadow: none; }
+  #raceCreate .rnsw i { width: 26px; height: 26px; border-radius: 50%; background: #fff; display: block; }
+  #raceCreate .rnsw[aria-checked="true"] { background: #ff8601; justify-content: flex-end; }
+  #raceCreate .rnfree { margin: 0; padding: 0 2px; font-size: 13px; color: var(--h-mut); line-height: 1.4; }
+  #raceCreate .rnfree.hidden { display: none; }
+  #raceCreate .rnseg { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--h-bg); border: 1px solid var(--h-line); }
+  #raceCreate .rnsb { flex: 1; width: auto; margin: 0; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--h-ink); font-size: 14px; font-weight: 500; box-shadow: none; }
+  #raceCreate .rnsb[aria-checked="true"] { background: var(--h-card); font-weight: 700; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+  #raceCreate .rnsb:disabled { opacity: .5; }
+  #raceCreate .rnhint { font-size: 12px; color: var(--h-mut); padding: 0 4px; }
+  #raceCreate .rncreate { width: 100%; height: 60px; margin: 0; border: 0; border-radius: 20px; background: var(--h-seg-in, rgba(128, 128, 140, .2)); color: var(--h-mut); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: none; }
+  #raceCreate .rncreate.ready { background: #ff8601; color: #111; }
+  #raceCreate .rnready { text-align: center; font-size: 13px; color: var(--h-mut); margin-top: -8px; }
+  #raceCreate .rnready.hidden { display: none; }
+  #raceCreate .rnrules { display: flex; gap: 12px; padding: 14px; border-radius: 18px; background: var(--h-prof); }
+  #raceCreate .rnrules svg { flex: none; color: #ff8601; }
+  #raceCreate .rnrules div { display: flex; flex-direction: column; gap: 4px; }
+  #raceCreate .rnrules b { font-size: 14px; font-weight: 700; color: var(--h-prof-sub); } #raceCreate .rnrules span { font-size: 13px; line-height: 1.45; color: var(--h-ink); }
 </style>
 </head>
 <body class="booting">
@@ -1509,32 +1555,34 @@
           <option value="fixed">Gemeinsamer Startpunkt</option>
           <option value="free">Jeder startet an seinem Standort</option>
         </select>
-        <div id="rcTrackBox">
-          <label for="rcTrack">Strecke</label>
-          <select id="rcTrack"><option value="">Neue Strecke (Start und Ziel selbst setzen)</option></select>
+        <div id="rcTrackBox" class="rnsec">
+          <span class="rnl">Strecke</span>
+          <div class="rnradio" role="radiogroup" aria-label="Strecke">
+            <button id="rcTrNew" class="rntr on" type="button" role="radio" aria-checked="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg><b>Neue Strecke</b><small>Start und Ziel selbst setzen</small></button>
+            <button id="rcTrSaved" class="rntr" type="button" role="radio" aria-checked="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><b>Gespeicherte</b><small>Aus deinen Strecken wählen</small></button>
+          </div>
+          <select id="rcTrack" class="hidden"><option value="">Neue Strecke (Start und Ziel selbst setzen)</option></select>
         </div>
-        <label for="rcName">Name des Rennens</label>
-        <input id="rcName" type="text" maxlength="40" placeholder="z. B. Feierabendrunde">
-        <label for="rcRadius" id="rcRadiusLabel">Größe von Start- und Zielkreis</label>
-        <select id="rcRadius">
-          <option value="20">20 m</option><option value="30" selected>30 m</option>
-          <option value="50">50 m</option><option value="100">100 m</option>
-        </select>
-        <div id="rcStartBox">
-          <p class="hint" id="rcStartInfo">Start: noch nicht gesetzt</p>
-          <div class="row">
-            <button id="rcPickStart" class="ghost" type="button">Start auf Karte</button>
-            <button id="rcMyStart" class="ghost" type="button">Ohne Startkreis: jeder am eigenen Standort</button>
+        <div class="rnsec"><label for="rcName" class="rnl">Name des Rennens</label>
+          <input id="rcName" type="text" maxlength="40" placeholder="z. B. Feierabendrunde"></div>
+        <div class="rnsec"><span class="rnl">Start &amp; Ziel</span>
+          <div class="rncard">
+            <div class="rnblk">
+              <div id="rcStartBox" class="rnrow"><span class="rnic"><i class="rndot"></i></span><span class="rnt"><small>Start</small><span id="rcStartInfo" class="rnv">Noch nicht gesetzt</span></span><button id="rcPickStart" class="rnbtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Auf Karte</span></button></div>
+              <div class="rnown"><span id="rcOwnL" class="rnt"><b>Ohne Startkreis</b><small>Jeder startet an seinem eigenen Standort</small></span><button id="rcMyStart" class="rnsw" type="button" role="switch" aria-checked="false" aria-labelledby="rcOwnL"><i></i></button></div>
+              <p id="rcFreeBox" class="rnfree hidden"><span id="rcModeHint"></span><button id="rcBackToStart" class="hidden" type="button"></button></p>
+            </div>
+            <div class="rnsep"></div>
+            <div class="rnblk"><div class="rnrow"><span class="rnic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></span><span class="rnt"><small>Ziel</small><span id="rcFinishInfo" class="rnv">Noch nicht gesetzt</span></span><button id="rcPickFinish" class="rnbtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Auf Karte</span></button></div></div>
           </div>
         </div>
-        <div id="rcFreeBox" class="hidden">
-          <p class="hint" id="rcModeHint"></p>
-          <div class="row"><button id="rcBackToStart" class="ghost" type="button">Doch einen gemeinsamen Startpunkt setzen</button></div>
-        </div>
-        <p class="hint" id="rcFinishInfo">Ziel: noch nicht gesetzt</p>
-        <div class="row"><button id="rcPickFinish" class="ghost" type="button">Ziel auf Karte</button></div>
-        <button id="rcCreate" type="button">Rennen erstellen</button>
-        <p class="hint">Tipp: Lange auf die Karte tippen setzt Start oder Ziel dort. Es gibt keine vorgegebene Route. Jeder sucht seinen eigenen Weg zum Ziel. Es gelten immer die Verkehrsregeln. Fahrt nur dort, wo es erlaubt und sicher ist.</p>
+        <div class="rnsec"><span id="rcRadiusLabel" class="rnl">Größe von Start- und Zielkreis</span>
+          <select id="rcRadius" class="hidden"><option value="15">15 m</option><option value="30" selected>30 m</option><option value="50">50 m</option><option value="100">100 m</option></select>
+          <div id="rcRadSeg" class="rnseg" role="radiogroup" aria-label="Kreisgröße"></div>
+          <span class="rnhint">Größer ist toleranter bei ungenauem GPS.</span></div>
+        <button id="rcCreate" class="rncreate" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg><span>Rennen erstellen</span></button>
+        <span id="rcReady" class="rnready">Setze noch Start und Ziel</span>
+        <div class="rnrules"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.01"/></svg><div><b>Es gelten immer die Verkehrsregeln</b><span>Es gibt keine vorgegebene Route – jeder sucht seinen eigenen Weg. Fahrt nur dort, wo es erlaubt und sicher ist.</span></div></div>
       </div>
 
       <div id="raceDetail" class="hidden">
@@ -3071,6 +3119,8 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     raceView = v;
     ['List', 'Create', 'Detail'].forEach(function (n) { $('race' + n).classList.toggle('hidden', n !== v); });
     $('tabRace').classList.toggle('listview', v === 'List'); updateLive();
+    if (currentScreen === 'Race') $('screenTitle').textContent = v === 'Create' ? 'Neues Rennen' : TITLES.Race;
+    if (v === 'Create') { rnSavedOpen = false; rnSync(); }
   }
 
   // Zielflagge: schwarz-weiß kariert, der Fußpunkt der Stange liegt auf dem Zielpunkt
@@ -3283,9 +3333,41 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     var rad = +$('rcRadius').value;
     if (draft.start) addZone(draftLayer, draft.start, rad, '#15803d', 'Start');
     if (draft.finish) addZone(draftLayer, draft.finish, rad, '#b91c1c', 'Ziel');
-    $('rcStartInfo').textContent = draft.start ? 'Start gesetzt ✓' : 'Start: noch nicht gesetzt';
-    $('rcFinishInfo').textContent = draft.finish ? 'Ziel gesetzt ✓' : 'Ziel: noch nicht gesetzt';
+    $('rcStartInfo').textContent = draft.start ? 'Gesetzt ✓' : 'Noch nicht gesetzt';
+    $('rcFinishInfo').textContent = draft.finish ? 'Gesetzt ✓' : 'Noch nicht gesetzt';
+    $('rcStartInfo').classList.toggle('set', !!draft.start); $('rcFinishInfo').classList.toggle('set', !!draft.finish);
+    $('rcPickStart').lastChild.textContent = draft.start ? 'Ändern' : 'Auf Karte';
+    $('rcPickFinish').lastChild.textContent = draft.finish ? 'Ändern' : 'Auf Karte';
+    rnSync();
   }
+  // Auswahlleiste Kreisgröße, Streckenkarten und Erstellen-Knopf folgen dem Zustand
+  function rnSync() {
+    var free = $('rcMode').value === 'free', rv = $('rcRadius').value;
+    Array.prototype.forEach.call($('rcRadSeg').children, function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-v') === rv)); b.disabled = $('rcRadius').disabled; });
+    var saved = !!$('rcTrack').value, showSel = rnSavedOpen || saved;
+    $('rcTrNew').setAttribute('aria-checked', String(!showSel)); $('rcTrNew').classList.toggle('on', !showSel);
+    $('rcTrSaved').setAttribute('aria-checked', String(showSel)); $('rcTrSaved').classList.toggle('on', showSel);
+    $('rcTrack').classList.toggle('hidden', !showSel);
+    $('rcMyStart').setAttribute('aria-checked', String(free));
+    var ok = free ? !!draft.finish : (!!draft.start && !!draft.finish);
+    $('rcCreate').classList.toggle('ready', ok);
+    $('rcReady').textContent = ok ? '' : (free ? 'Setze noch das Ziel' : 'Setze noch Start und Ziel');
+    $('rcReady').classList.toggle('hidden', ok);
+  }
+  var rnSavedOpen = false;
+  (function () {
+    var seg = $('rcRadSeg');
+    Array.prototype.forEach.call($('rcRadius').options, function (o) {
+      var b = el('button', 'rnsb', o.textContent); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('data-v', o.value);
+      b.addEventListener('click', function () { $('rcRadius').value = o.value; drawDraft(); });
+      seg.appendChild(b);
+    });
+    $('rcTrNew').addEventListener('click', function () {
+      rnSavedOpen = false;
+      if ($('rcTrack').value) { $('rcTrack').value = ''; onTrackChange(); } else rnSync();
+    });
+    $('rcTrSaved').addEventListener('click', function () { rnSavedOpen = true; rnSync(); if (!$('rcTrack').value && $('rcTrack').options.length < 2) setStatus('Du hast noch keine gespeicherten Strecken.', 'warn'); });
+  })();
   $('raceNew').addEventListener('click', function () { pendingShareConv = null; prepareCreate(null); });
   $('rcRadius').addEventListener('change', drawDraft);
   $('rcPickStart').addEventListener('click', function () {
@@ -3297,7 +3379,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // „Ohne Startkreis“: es gibt keinen Startpunkt, jeder startet beim Countdown dort, wo er steht
   function chooseFreeStart() { $('rcMode').value = 'free'; applyMode(); }
   function chooseFixedStart() { $('rcMode').value = 'fixed'; applyMode(); }
-  $('rcMyStart').addEventListener('click', chooseFreeStart);
+  $('rcMyStart').addEventListener('click', function () { if (rcFree()) chooseFixedStart(); else chooseFreeStart(); });
   $('rcBackToStart').addEventListener('click', chooseFixedStart);
   function rcFree() { return $('rcMode').value === 'free'; }
   // Bei freiem Start gibt es nur das gemeinsame Ziel; Strecken (mit Rangliste) brauchen einen festen Start
@@ -3307,6 +3389,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     $('rcFreeBox').classList.toggle('hidden', !free);
     $('rcTrackBox').classList.toggle('hidden', free);
     $('rcRadiusLabel').textContent = free ? 'Größe des Zielkreises' : 'Größe von Start- und Zielkreis';
+    $('rcTrackBox').classList.toggle('hidden', free);
     $('rcModeHint').textContent = free ? 'Kein Startkreis: Alle starten beim Countdown gleichzeitig dort, wo sie gerade stehen. Pflicht ist nur das gemeinsame Ziel. Wer weiter weg ist, hat einen längeren Weg.' : '';
     if (free) {
       draft.start = null; $('rcTrack').value = '';
@@ -8348,7 +8431,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-03-2';
+  var APP_VERSION = '2026-12-03-4';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
