@@ -1522,6 +1522,54 @@
   @keyframes fffade { to { opacity: 1; } }
   @keyframes ffup { to { transform: translateY(0); } }
   @keyframes ffpop { 0% { transform: scale(0) rotate(-40deg); } 100% { transform: scale(1) rotate(0); } }
+  /* ===== Rennverlauf (Design Rennverlauf) ===== */
+  body.rvon #panel, body.rvon .menubtn, body.rvon .menu, body.rvon .brandpill, body.rvon .legend, body.rvon .camchip, body.rvon .limitbox, body.rvon #view3dBtn, body.rvon #zoom3d, body.rvon .leaflet-control-zoom, body.rvon #menuScrim, body.rvon #pickBar, body.rvon #locBtn, body.rvon #statsModal, body.rvon #flagEdge { display: none !important; }
+  #rvUI { position: fixed; inset: 0; z-index: 1100; pointer-events: none; color: var(--h-ink); font-family: Inter, system-ui, sans-serif; }
+  #rvUI.hidden { display: none; }
+  #rvUI button { margin: 0; width: auto; }
+  #rvUI .rvtop { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 8px; border-radius: 22px; background: var(--h-card); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); pointer-events: auto; }
+  #rvUI .rvic { width: 44px; height: 44px; flex: none; border: 0; border-radius: 14px; background: var(--h-seg-in, rgba(128, 128, 140, .2)); color: var(--h-ink); display: flex; align-items: center; justify-content: center; box-shadow: none; padding: 0; }
+  #rvUI .rvic.plain { background: transparent; }
+  #rvUI .rvtt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  #rvUI .rvname { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 22px; line-height: 1.05; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #rvUI .rvsub { font-size: 12px; color: var(--h-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #rvUI .rvrank { height: 32px; padding: 0 10px; border-radius: 12px; background: #eab308; color: #111; display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+  #rvUI .rvrank.hidden { display: none; }
+  #rvUI .rvrank b { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 16px; line-height: 1; }
+  #rvUI .rvside { position: absolute; right: 12px; bottom: calc(var(--rvsh, 340px) + 16px); display: flex; flex-direction: column; border-radius: 16px; background: var(--h-card); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); overflow: hidden; pointer-events: auto; }
+  #rvUI .rvside button { width: 48px; height: 48px; border: 0; background: transparent; color: var(--h-ink); display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: none; }
+  #rvUI .rvsheet { position: absolute; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; background: var(--h-bg); border-radius: 28px 28px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .35); padding: 10px 16px calc(24px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; pointer-events: auto; max-height: 62vh; overflow: auto; scrollbar-width: none; }
+  #rvUI .rvgrab { width: 40px; height: 5px; border-radius: 3px; background: var(--h-line); align-self: center; flex: none; }
+  #rvUI .rvplay { display: flex; align-items: center; gap: 12px; }
+  #rvUI #rvPlay { width: 52px; height: 52px; flex: none; border: 0; border-radius: 50%; background: #ff8601; color: #111; display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: none; }
+  #rvUI .rvscrub { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  #rvUI .rvtrack { position: relative; height: 24px; display: flex; align-items: center; }
+  #rvUI .rvtrack::before { content: ""; position: absolute; left: 0; right: 0; height: 8px; border-radius: 4px; background: var(--h-seg-in, rgba(128, 128, 140, .2)); }
+  #rvUI #rvFill { position: absolute; left: 0; height: 8px; border-radius: 4px; background: #ff8601; width: 0; }
+  #rvUI .rvmeet { position: absolute; top: 3px; width: 2px; height: 18px; background: var(--h-ink); opacity: .4; }
+  #rvUI .rvmeet.hidden { display: none; }
+  #rvUI input[type=range] { position: absolute; left: 0; right: 0; width: 100%; height: 24px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; touch-action: none; }
+  #rvUI input[type=range]::-webkit-slider-runnable-track { height: 24px; background: transparent; }
+  #rvUI input[type=range]::-moz-range-track { height: 24px; background: transparent; }
+  #rvUI input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #fff; border: 3px solid #ff8601; box-sizing: border-box; }
+  #rvUI input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid #ff8601; box-sizing: border-box; }
+  #rvUI .rvtimes { display: flex; justify-content: space-between; font-size: 12px; color: var(--h-mut); font-variant-numeric: tabular-nums; }
+  #rvUI #rvSpeed { height: 40px; padding: 0 10px; border: 1px solid var(--h-line); border-radius: 12px; background: transparent; color: var(--h-ink); font-size: 13px; font-weight: 700; box-shadow: none; }
+  #rvUI .rvrows { list-style: none; margin: 0; padding: 0; background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; overflow: hidden; flex: none; }
+  #rvUI .rvrow { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 12px; border-bottom: 1px solid var(--h-line); }
+  #rvUI .rvrow:last-child { border-bottom: 0; }
+  #rvUI .rvbar { width: 6px; height: 36px; border-radius: 3px; flex: none; }
+  #rvUI .rvwho { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  #rvUI .rvwho b { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #rvUI .rvwho small { font-size: 12px; color: var(--h-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #rvUI .rvtm { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 20px; line-height: 1; }
+  #rvUI .rvtm.me { color: #ff8601; }
+  #rvUI .rveye { width: 40px; height: 40px; flex: none; border: 0; border-radius: 12px; background: var(--h-seg-in, rgba(128, 128, 140, .2)); color: var(--h-ink); display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: none; }
+  #rvUI .rveye[aria-pressed="false"] { opacity: .45; }
+  #rvUI .rvchips { display: flex; gap: 6px; flex-wrap: wrap; }
+  #rvUI .rvchips span { height: 30px; padding: 0 12px; border-radius: 15px; background: var(--h-seg-in, rgba(128, 128, 140, .2)); font-size: 12px; font-weight: 700; display: flex; align-items: center; }
+  .rvm { background: transparent; border: 0; }
+  .rvm span { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff; box-sizing: border-box; color: #fff; font: 800 11px Inter, system-ui, sans-serif; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); }
 </style>
 </head>
 <body class="booting">
@@ -2319,6 +2367,26 @@
   <input id="momFile" type="file" accept="image/*,video/*" multiple hidden>
 </div>
 
+<div id="rvUI" class="hidden">
+  <div class="rvtop">
+    <button id="rvBack" class="rvic plain" type="button" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="rvtt"><span id="rvTitle" class="rvname"></span><span id="rvSub" class="rvsub"></span></div>
+    <span id="rvRank" class="rvrank hidden"></span>
+    <button id="rvShare" class="rvic" type="button" aria-label="Rennen teilen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+  </div>
+  <div class="rvside"><button id="rvFit" type="button" aria-label="Ganze Strecke zeigen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div class="rvsheet" id="rvSheet">
+    <div class="rvgrab"></div>
+    <div class="rvplay">
+      <button id="rvPlay" type="button" aria-label="Rennen abspielen"></button>
+      <div class="rvscrub"><div class="rvtrack"><i id="rvFill"></i><span id="rvMeet" class="rvmeet hidden" title="Wege treffen sich"></span><input id="rvRange" type="range" min="0" max="1000" value="0" step="1" aria-label="Zeitpunkt im Rennen"></div>
+        <div class="rvtimes"><span id="rvCur">0:00,0</span><span id="rvTot"></span></div></div>
+      <button id="rvSpeed" type="button" aria-label="Wiedergabe-Tempo">4×</button>
+    </div>
+    <ul id="rvRows" class="rvrows"></ul>
+    <div id="rvChips" class="rvchips"></div>
+  </div>
+</div>
 <div id="finFx" class="hidden" role="dialog" aria-modal="true" aria-label="Zieleinfahrt">
   <div class="ffscrim"></div><div class="ffflash"></div><div class="ffring"></div><div class="ffring r2"></div><div class="ffband"></div>
   <canvas id="ffConf"></canvas>
@@ -3261,73 +3329,11 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     follow = !raceCur;
     loadAll().then(subscribe);
     tick = setInterval(function () { sweep(); try { cleanOwnRow(); } catch (e) {} reconcileTick++; if (reconcileTick % 3 === 0) loadAll(); }, 5000);   // alle 15 s mit der Datenbank abgleichen
-    if (nativeGps) { hint.textContent = 'Läuft – auch im Hintergrund und bei ausgeschaltetem Bildschirm.'; startNativeGps(); }
-    else watchId = navigator.geolocation.watchPosition(onPosition, onError, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
-  }
-
-  // ----- Android-App (Capacitor): native Plugins -----
-  // Im normalen Browser liefert capPlugin immer null, dann bleibt alles wie bisher.
-  function capPlugin(name) {
-    try {
-      var C = window.Capacitor;
-      if (!C || !C.isNativePlatform || !C.isNativePlatform()) return null;
-      if (C.isPluginAvailable && !C.isPluginAvailable(name)) return null;
-      if (C.registerPlugin) return C.registerPlugin(name);
-      return (C.Plugins && C.Plugins[name]) || null;
-    } catch (e) { return null; }
-  }
-  // Benachrichtigung mit Vibration, z. B. bei Zieleinfahrt, wenn die App im Hintergrund ist
-  var notifReady = null;
-  function nativeNotify(title, body) {
-    var N = capPlugin('LocalNotifications');
-    if (!N) return;
-    try {
-      if (!notifReady) notifReady = Promise.resolve(N.createChannel({ id: 'race', name: 'Rennen', description: 'Zieleinfahrt und Rennereignisse', importance: 5, vibration: true, visibility: 1 })).catch(function () {});
-      notifReady.then(function () {
-        return N.schedule({ notifications: [{ id: Math.floor(Date.now() % 2000000000), title: title, body: body, channelId: 'race' }] });
-      }).catch(function () {});
-    } catch (e) {}
-  }
-
-  // ----- GPS läuft über einen Vordergrunddienst auch im Hintergrund weiter -----
-  var nativeGps = capPlugin('BackgroundGeolocation');
-  var nativeWatcherId = null, nativeGen = 0;
-  function startNativeGps() {
-    var gen = ++nativeGen;
-    watchId = 'nativ';
-    try { var N = capPlugin('LocalNotifications'); if (N) Promise.resolve(N.requestPermissions()).catch(function () {}); } catch (e) {}
-    function browserFallback() {
-      if (gen !== nativeGen || watchId !== 'nativ') return;
-      nativeGps = null;
-      watchId = navigator.geolocation.watchPosition(onPosition, onError, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
-    }
-    try {
-      Promise.resolve(nativeGps.addWatcher({
-        backgroundTitle: 'RaceNewRoads läuft',
-        backgroundMessage: 'Dein Standort wird für Rennen und Freunde geteilt.',
-        requestPermissions: true, stale: false, distanceFilter: 0
-      }, function (loc, err) {
-        if (gen !== nativeGen) return;
-        if (err) { onError({ code: err.code === 'NOT_AUTHORIZED' ? 1 : 2 }); return; }
-        if (!loc) return;
-        onPosition({ timestamp: loc.time || Date.now(), coords: {
-          latitude: loc.latitude, longitude: loc.longitude, accuracy: loc.accuracy,
-          altitude: loc.altitude, altitudeAccuracy: loc.altitudeAccuracy, heading: loc.bearing, speed: loc.speed } });
-      })).then(function (id) {
-        if (gen === nativeGen && watchId === 'nativ') nativeWatcherId = id;
-        else { try { nativeGps.removeWatcher({ id: id }); } catch (e) {} }
-      }).catch(browserFallback);
-    } catch (e) { browserFallback(); }
-  }
-  function stopNativeGps() {
-    nativeGen++;
-    if (nativeWatcherId !== null && nativeGps) { try { nativeGps.removeWatcher({ id: nativeWatcherId }); } catch (e) {} }
-    nativeWatcherId = null;
+    watchId = navigator.geolocation.watchPosition(onPosition, onError, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
   }
 
   function stop() {
-    if (watchId === 'nativ') stopNativeGps();
-    else if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
     flushRide(); watchId = null; myPos = null; ride.lastT = 0; resetLimit();
     if (tick) clearInterval(tick);
     tick = null;
@@ -3416,15 +3422,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   var raceCur = null, raceMembers = [], racePoll = null, raceLayerFor = null, myRaces = [];
   var seenOutside = false, lastFix = null, goFired = false, raceFinishing = false, finishTries = 0, nearFired = false, tickSec = -1;
-  // Vibration: in der Android-App nativ (funktioniert auch im Hintergrund), im Browser wie bisher
-  function vib(p) {
-    var H = capPlugin('Haptics');
-    if (H) {
-      var on = Array.isArray(p) ? p.filter(function (_, i) { return i % 2 === 0; }).reduce(function (a, b) { return a + b; }, 0) : p;
-      try { Promise.resolve(H.vibrate({ duration: Math.min(on || 300, 1500) })).catch(function () {}); return; } catch (e) {}
-    }
-    try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {}
-  }
+  function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
   var actionSig = '', inviteSig = '';
   var raceLayer = L.layerGroup().addTo(map), draftLayer = L.layerGroup().addTo(map);
   var draft = { start: null, finish: null };
@@ -4030,6 +4028,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     }
     if (mine && mine.status === 'joined' && r.status === 'running') add('Aufgeben', 'danger', giveUp);
     if (isCreator && r.status === 'running') add('Rennen für alle beenden', 'ghost wide', endRace);
+    if (r.status === 'finished') add('Rennverlauf ansehen', '', rvFromRace);
     if (r.status === 'finished') add(isCreator ? 'Rennen löschen' : 'Aus meiner Liste entfernen', 'ghost wide', isCreator ? deleteRace : leaveRace);
   }
 
@@ -4167,7 +4166,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     var R = raceCur.radius, d = dist(c.latitude, c.longitude, raceCur.finish_lat, raceCur.finish_lng);
     if (d > R) {
       seenOutside = true; lastFix = { d: d, t: t };
-      if (!nearFired && d <= R + 250) { nearFired = true; vib([120, 80, 120]); if (document.visibilityState !== 'visible') nativeNotify('Gleich im Ziel!', 'Noch etwa ' + Math.round(d - R) + ' m bis zum Ziel.'); }   // kurz vor dem Ziel
+      if (!nearFired && d <= R + 250) { nearFired = true; vib([120, 80, 120]); }   // kurz vor dem Ziel
       return;
     }
     if (!seenOutside || finishTries >= 3) return;
@@ -4189,12 +4188,157 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       saveRoute(raceCur.id);
       setStatus('Im Ziel! Zeit: ' + fmtMs(ms), 'ok');
       vib([400, 120, 200, 120, 200, 120, 700]);   // Zieleinfahrt
-      if (document.visibilityState !== 'visible') nativeNotify('🏁 Im Ziel!', (raceCur.name ? raceCur.name + ' · ' : '') + 'Zeit: ' + fmtMs(ms));
       try { showFinish(ms, raceCur.id, raceCur.name, raceDist); } catch (e) {}
       refreshRace(); loadMyRaces(false);
     });
   }
 
+
+
+  // =====================================================
+  //  RENNVERLAUF (Karte mit Wiedergabe nach dem Rennen)
+  // =====================================================
+  var rv = { on: false, layer: L.layerGroup(), riders: [], t: 0, total: 0, playing: false, speed: 4, raf: 0, last: 0, data: null, bounds: null };
+  var RV_PLAY = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', RV_PAUSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>', RV_EYE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', RV_SPEEDS = [1, 2, 4, 8];
+  function rvClock(ms) { return fmtMs(ms).replace('.', ','); }
+  function rvGap(ms) { var s = Math.max(0, ms) / 1000; return s < 60 ? s.toFixed(1).replace('.', ',') + ' s' : Math.floor(s / 60) + ':' + pad(Math.floor(s % 60)); }
+  // Zeit je Punkt aus Abstand und Tempo schätzen und auf die echte Fahrzeit skalieren (Punkte haben keinen Zeitstempel)
+  function rvTimes(pts, targetMs) {
+    var T = [0], acc = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], d = dist(a[0], a[1], b[0], b[1]);
+      var va = a.length > 2 ? a[2] : 0, vb = b.length > 2 ? b[2] : 0, v = (va > 0 && vb > 0) ? (va + vb) / 2 : Math.max(va, vb);
+      acc += d / Math.max(v / 3.6, 2) * 1000; T.push(acc);
+    }
+    if (targetMs > 0 && acc > 0) { var k = targetMs / acc; T = T.map(function (x) { return x * k; }); }
+    return T;
+  }
+  function rvPos(r, t) {
+    var T = r.T, n = T.length - 1; if (t <= 0) return r.pts[0]; if (t >= T[n]) return r.pts[n];
+    var lo = 0, hi = n; while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (T[mid] <= t) lo = mid; else hi = mid; }
+    var f = (t - T[lo]) / ((T[hi] - T[lo]) || 1), a = r.pts[lo], b = r.pts[hi];
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  }
+  function rvOpen(d) {
+    if (!d || !d.race || !d.routes || !d.routes.length) { setStatus('Für dieses Rennen ist kein Verlauf gespeichert.', 'warn'); return false; }
+    rvStop(); rv.layer.clearLayers(); rv.data = d; var race = d.race, ms = d.ms || [];
+    var fin = ms.filter(function (m) { return m.status === 'finished'; }).sort(function (a, b) { return a.result_ms - b.result_ms; });
+    var dnf = ms.filter(function (m) { return m.status === 'dnf'; });
+    var hasStart = race.start_lat != null, bounds = L.latLngBounds([[race.finish_lat, race.finish_lng]]);
+    if (hasStart) { bounds.extend([race.start_lat, race.start_lng]); addZone(rv.layer, { lat: race.start_lat, lng: race.start_lng }, race.radius, '#15803d', 'Start'); }
+    addZone(rv.layer, { lat: race.finish_lat, lng: race.finish_lng }, race.radius, '#b91c1c', 'Ziel');
+    rv.riders = [];
+    fin.concat(dnf).forEach(function (m) {
+      var rt = d.routes.filter(function (x) { return x.user_id === m.user_id; })[0];
+      var info = pInfo(m.user_id), r = { uid: m.user_id, m: m, info: info, hidden: false, pts: null, T: null, line: null, mk: null };
+      if (rt && rt.points && rt.points.length >= 2) {
+        r.pts = rt.points; r.T = rvTimes(rt.points, m.status === 'finished' ? m.result_ms : 0);
+        bounds.extend(L.latLngBounds(r.pts.map(function (q) { return [q[0], q[1]]; })));
+        var ll = r.pts.map(function (q) { return [q[0], q[1]]; }), mine = m.user_id === myId;
+        r.line = L.layerGroup([L.polyline(ll, { color: '#050507', weight: mine ? 12 : 10, opacity: .85, interactive: false }), L.polyline(ll, { color: info.color, weight: mine ? 6 : 5, opacity: 1, interactive: false })]).addTo(rv.layer);
+        r.mk = L.marker(r.pts[0], { icon: L.divIcon({ className: 'rvm', html: '<span style="background:' + info.color + '">' + String(info.name || '?').charAt(0).toUpperCase() + '</span>', iconSize: [26, 26], iconAnchor: [13, 13] }), interactive: false, keyboard: false, zIndexOffset: mine ? 800 : 600 }).addTo(rv.layer);
+      }
+      rv.riders.push(r);
+    });
+    var drawn = rv.riders.filter(function (r) { return r.T; });
+    rv.total = Math.max.apply(null, drawn.map(function (r) { return r.T[r.T.length - 1]; }).concat([1000]));
+    rv.bounds = bounds; rv.t = 0;
+    // Kopfzeile
+    $('rvTitle').textContent = race.name || 'Rennen';
+    $('rvSub').textContent = [new Date(race.created_at).toLocaleDateString('de-DE'), hasStart ? fmtDist(dist(race.start_lat, race.start_lng, race.finish_lat, race.finish_lng)) + ' Luftlinie' : 'Freier Start'].join(' · ');
+    var meM = ms.filter(function (m) { return m.user_id === myId; })[0], rk = $('rvRank'), solo = (fin.length + dnf.length) < 2;
+    if (meM && meM.status === 'finished' && !solo) {
+      var myRank = 1 + fin.filter(function (m) { return m.result_ms < meM.result_ms; }).length;
+      rk.style.background = myRank === 1 ? '#EAB308' : myRank === 2 ? '#94A3B8' : myRank === 3 ? '#D97706' : '#94A3B8';
+      rk.innerHTML = '<b>' + myRank + '.</b> Platz'; rk.classList.remove('hidden');
+    } else if (meM && meM.status === 'dnf') { rk.style.background = '#94A3B8'; rk.textContent = 'Aufgegeben'; rk.classList.remove('hidden'); }
+    else rk.classList.add('hidden');
+    // Fahrerzeilen
+    var ul = $('rvRows'); ul.textContent = '';
+    rv.riders.forEach(function (r, i) {
+      var m = r.m, mine = r.uid === myId, li = el('li', 'rvrow'), bar = el('span', 'rvbar'); bar.style.background = r.info.color; li.appendChild(bar);
+      li.appendChild(avatarNode(r.info.avatar, r.info.name, r.info.color, 36));
+      var who = el('span', 'rvwho'); who.appendChild(el('b', '', r.info.name + (mine ? ' (du)' : '')));
+      var sub = m.status === 'finished' ? (i + 1) + '. Platz' + (i > 0 ? ' · +' + rvGap(m.result_ms - fin[0].result_ms) : '') : 'Aufgegeben';
+      if (m.vehicle_label) sub += ' · ' + m.vehicle_label;
+      who.appendChild(el('small', '', sub)); li.appendChild(who);
+      if (m.status === 'finished') li.appendChild(el('span', 'rvtm' + (mine ? ' me' : ''), rvClock(m.result_ms)));
+      if (r.T) {
+        var eye = el('button', 'rveye'); eye.type = 'button'; eye.setAttribute('aria-pressed', 'true'); eye.setAttribute('aria-label', 'Linie von ' + r.info.name + ' ein- oder ausblenden'); eye.innerHTML = RV_EYE;
+        eye.addEventListener('click', function () {
+          r.hidden = !r.hidden; eye.setAttribute('aria-pressed', String(!r.hidden));
+          if (r.hidden) { r.line.remove(); r.mk.remove(); } else { r.line.addTo(rv.layer); r.mk.addTo(rv.layer); }
+        });
+        li.appendChild(eye);
+      }
+      ul.appendChild(li);
+    });
+    // Infos
+    var ch = $('rvChips'); ch.textContent = '';
+    function chip(t) { ch.appendChild(el('span', '', t)); }
+    if (hasStart) chip('Luftlinie ' + fmtDist(dist(race.start_lat, race.start_lng, race.finish_lat, race.finish_lng)));
+    var mine2 = meM && meM.distance_m ? meM : fin.filter(function (m) { return m.distance_m; })[0];
+    if (mine2) { chip('Gefahren ' + fmtDist(mine2.distance_m)); if (mine2.status === 'finished' && mine2.result_ms > 0) chip('Ø ' + Math.round(mine2.distance_m / (mine2.result_ms / 1000) * 3.6) + ' km/h'); }
+    chip(hasStart ? 'Fester Start' : 'Freier Start');
+    $('rvTot').textContent = rvClock(rv.total);
+    rvMeetTick(drawn);
+    document.body.classList.add('rvon'); $('rvUI').classList.remove('hidden'); follow = false;
+    rv.layer.addTo(map);
+    rvSet(0); rvLayout(); rvFit();
+    return true;
+  }
+  function rvMeetTick(drawn) {
+    var mt = $('rvMeet'); mt.classList.add('hidden');
+    if (drawn.length < 2) return;
+    var ref = drawn.filter(function (r) { return r.uid === myId; })[0] || drawn[0], apart = false;
+    for (var t = 0; t <= rv.total; t += 2000) {
+      var a = rvPos(ref, t), mx = 0;
+      drawn.forEach(function (r) { if (r !== ref) { var b = rvPos(r, t); mx = Math.max(mx, dist(a[0], a[1], b[0], b[1])); } });
+      if (mx > 150) apart = true;
+      else if (apart && mx < 40) { mt.style.left = (t / rv.total * 100) + '%'; mt.classList.remove('hidden'); return; }
+    }
+  }
+  function rvLayout() { var h = $('rvSheet').offsetHeight || 340; $('rvUI').style.setProperty('--rvsh', h + 'px'); }
+  function rvFit() {
+    if (!rv.bounds) return; rvLayout();
+    var sh = $('rvSheet').offsetHeight || 340;
+    map.fitBounds(rv.bounds, { paddingTopLeft: [30, 120], paddingBottomRight: [30, sh + 30], maxZoom: 17, animate: true });
+  }
+  function rvSet(t) {
+    rv.t = Math.max(0, Math.min(rv.total, t));
+    rv.riders.forEach(function (r) { if (r.T && !r.hidden) r.mk.setLatLng(rvPos(r, rv.t)); });
+    var f = rv.t / rv.total; $('rvFill').style.width = (f * 100) + '%'; $('rvRange').value = String(Math.round(f * 1000)); $('rvCur').textContent = rvClock(rv.t);
+  }
+  function rvStop() { rv.playing = false; cancelAnimationFrame(rv.raf); var b = $('rvPlay'); if (b) { b.innerHTML = RV_PLAY; b.setAttribute('aria-label', 'Rennen abspielen'); } }
+  function rvPlay() {
+    if (rv.playing) { rvStop(); return; }
+    if (rv.t >= rv.total) rvSet(0);
+    rv.playing = true; rv.last = performance.now(); $('rvPlay').innerHTML = RV_PAUSE; $('rvPlay').setAttribute('aria-label', 'Pausieren');
+    (function step(now) {
+      if (!rv.playing) return;
+      rvSet(rv.t + (now - rv.last) * rv.speed); rv.last = now;
+      if (rv.t >= rv.total) { rvStop(); return; }
+      rv.raf = requestAnimationFrame(step);
+    })(rv.last);
+  }
+  function rvClose() { rvStop(); document.body.classList.remove('rvon'); $('rvUI').classList.add('hidden'); rv.layer.remove(); }
+  $('rvBack').addEventListener('click', rvClose);
+  $('rvFit').addEventListener('click', rvFit);
+  $('rvPlay').addEventListener('click', rvPlay);
+  $('rvSpeed').addEventListener('click', function () { rv.speed = RV_SPEEDS[(RV_SPEEDS.indexOf(rv.speed) + 1) % RV_SPEEDS.length]; $('rvSpeed').textContent = rv.speed + '×'; });
+  $('rvRange').addEventListener('input', function () { var was = rv.playing; rvSet(this.value / 1000 * rv.total); if (was) rv.last = performance.now(); });
+  window.addEventListener('resize', function () { if (rv.on || !$('rvUI').classList.contains('hidden')) rvLayout(); });
+  $('rvShare').addEventListener('click', function () {
+    var d = rv.data; if (!d) return; var meM = (d.ms || []).filter(function (m) { return m.user_id === myId; })[0];
+    var txt = (d.race.name || 'Rennen') + (meM && meM.status === 'finished' ? ': ' + rvClock(meM.result_ms) : '') + ' – RaceNewRoads';
+    if (navigator.share) navigator.share({ text: txt, url: d.race.code ? raceLink(d.race) : undefined }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { setStatus('Ergebnis kopiert.', 'ok'); });
+  });
+  function rvFromRace() {
+    if (!raceCur) return;
+    var routes = Object.keys(routesData).map(function (u) { return { user_id: u, points: routesData[u] }; });
+    rvOpen({ race: raceCur, ms: raceMembers, routes: routes });
+  }
 
   // ----- Zieleinfahrt-Animation -----
   var ffTimers = [], ffRaf = 0, ffShareText = '';
@@ -6441,7 +6585,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (myMember() && routePts.length >= 2 && !routeSaved[r.id]) saveRoute(r.id);
     showRaceRoutes(r.id);
   }
-  var histRoutes = [], histHasSpeed = false, histSpeedMode = true;
+  var rvHist = null, histRoutes = [], histHasSpeed = false, histSpeedMode = true;
   try { histSpeedMode = localStorage.getItem('rna-histspeed') !== '0'; } catch (e) {}
   function speedColor(kmh) { var t = Math.max(0, Math.min(1, kmh / 130)); return 'hsl(' + Math.round(120 * (1 - t)) + ',85%,46%)'; }
   function speedLayer(pts, weight) {
@@ -6789,6 +6933,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
         addZone(histLayer, { lat: race.finish_lat, lng: race.finish_lng }, race.radius, '#b91c1c', 'Ziel');
         histLines = {};
         histRoutes = routes.filter(function (r) { return r.points && r.points.length >= 2; });
+        rvHist = { race: race, ms: ms, routes: histRoutes };
         histRoutes.forEach(function (r) { bounds.extend(L.latLngBounds(r.points.map(function (q) { return [q[0], q[1]]; }))); });
         var mineR = histRoutes.filter(function (r) { return r.user_id === myId; })[0];
         histHasSpeed = !!(mineR && mineR.points.some(function (q) { return q.length > 2 && q[2] > 0; }));
@@ -7422,7 +7567,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   });
   $('stToBoards').addEventListener('click', function () { showScreen('Boards'); });
   $('stToHistory').addEventListener('click', function () { showScreen('History'); });
-  $('hsMap').addEventListener('click', function () { setStatsCollapsed(true); });
+  $('hsMap').addEventListener('click', function () { if (rvHist && rvHist.routes.length && rvOpen(rvHist)) return; setStatsCollapsed(true); });
   $('bdMap').addEventListener('click', function () { setStatsCollapsed(true); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !$('statsModal').classList.contains('hidden')) smBack();
@@ -9044,7 +9189,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-13';
+  var APP_VERSION = '2026-12-04-14';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
