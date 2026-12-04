@@ -3303,7 +3303,8 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   //  RENNMODUS
   // =====================================================
   var raceCur = null, raceMembers = [], racePoll = null, raceLayerFor = null, myRaces = [];
-  var seenOutside = false, lastFix = null, goFired = false, raceFinishing = false, finishTries = 0;
+  var seenOutside = false, lastFix = null, goFired = false, raceFinishing = false, finishTries = 0, nearFired = false, tickSec = -1;
+  function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
   var actionSig = '', inviteSig = '';
   var raceLayer = L.layerGroup().addTo(map), draftLayer = L.layerGroup().addTo(map);
   var draft = { start: null, finish: null };
@@ -3762,7 +3763,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       if (res.error || !res.data) { setStatus('Rennen nicht gefunden.', 'err'); return; }
       unfollowRace();
       raceCur = res.data; raceMembers = [];
-      seenOutside = false; lastFix = null; goFired = false; raceFinishing = false; finishTries = 0; raceDist = 0;
+      seenOutside = false; lastFix = null; goFired = false; raceFinishing = false; finishTries = 0; raceDist = 0; nearFired = false; tickSec = -1;
       routePts = loadStoredRoute(id); routeLast = routePts.length ? routePts[routePts.length - 1] : null; routeStored = routePts.length;
       actionSig = ''; inviteSig = '';
       draftLayer.clearLayers();
@@ -4006,9 +4007,12 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (mine && mine.status === 'finished') { tm.textContent = fmtMs(mine.result_ms); tm.classList.add('go'); info = r.status === 'finished' ? routesHint() : 'Im Ziel!'; }
     else if (r.status === 'running' && r.starts_at) {
       var starts = new Date(r.starts_at).getTime();
-      if (now < starts) tm.textContent = 'Start in ' + Math.ceil((starts - now) / 1000);
+      if (now < starts) {
+        var left = Math.ceil((starts - now) / 1000); tm.textContent = 'Start in ' + left;
+        if (left <= 3 && left !== tickSec) { tickSec = left; vib(80); }   // Countdown: 3, 2, 1
+      }
       else {
-        if (!goFired) { goFired = true; if (navigator.vibrate) navigator.vibrate(300); }
+        if (!goFired) { goFired = true; vib(500); }
         tm.textContent = (mine && mine.status === 'joined') ? fmtMs(now - starts) : '–';
       }
     } else tm.textContent = r.status === 'lobby' ? 'Warten …' : '–';
@@ -4041,7 +4045,11 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (t < starts) { lastFix = null; return; }
     if (c.accuracy > 50) return;
     var R = raceCur.radius, d = dist(c.latitude, c.longitude, raceCur.finish_lat, raceCur.finish_lng);
-    if (d > R) { seenOutside = true; lastFix = { d: d, t: t }; return; }
+    if (d > R) {
+      seenOutside = true; lastFix = { d: d, t: t };
+      if (!nearFired && d <= R + 250) { nearFired = true; vib([120, 80, 120]); }   // kurz vor dem Ziel
+      return;
+    }
     if (!seenOutside || finishTries >= 3) return;
     // genauen Zeitpunkt zwischen den letzten beiden Messungen berechnen
     var tFin = t;
@@ -4060,7 +4068,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       }
       saveRoute(raceCur.id);
       setStatus('Im Ziel! Zeit: ' + fmtMs(ms), 'ok');
-      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      vib([400, 120, 200, 120, 200, 120, 700]);   // Zieleinfahrt
       refreshRace(); loadMyRaces(false);
     });
   }
@@ -8845,7 +8853,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-11';
+  var APP_VERSION = '2026-12-04-12';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
