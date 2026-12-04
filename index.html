@@ -1591,6 +1591,61 @@
   #plSheet .pltiles b { font-size: 13px; font-weight: 700; text-align: center; line-height: 1.2; }
   #plSheet .pltiles small { font-size: 11px; color: var(--h-mut); margin-top: -4px; }
   .plmk { background: transparent; border: 0; }
+  /* ===== Animationen (Plan RaceNewRoads Animationen) ===== */
+  /* 11 Knöpfe geben nach */
+  button { transition: scale .12s ease, filter .12s ease, box-shadow .12s ease, background-color .15s ease, color .15s ease; }
+  button:not(:disabled):active { scale: .96; filter: brightness(.92); }
+  /* 1 Countdown */
+  #cdFx { position: fixed; inset: 0; z-index: 1900; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+  #cdFx .cdflash { position: absolute; inset: 0; background: #ff8601; opacity: 0; }
+  #cdNum { font: 800 italic 120px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #fff; opacity: 0; text-shadow: 0 6px 0 rgba(0, 0, 0, .55), 0 0 40px rgba(0, 0, 0, .5); }
+  #cdNum.go { color: #ff8601; font-size: 96px; text-shadow: 0 6px 0 #111, 0 0 40px rgba(255, 134, 1, .6); }
+  #cdNum.n { animation: cdpop 1s cubic-bezier(.2, 1.4, .4, 1) both; }
+  #cdNum.go { animation: gopop 1.2s cubic-bezier(.2, 1.6, .4, 1) both; }
+  #cdFx .cdflash.on { animation: cdflash .5s ease-out both; }
+  @keyframes cdpop { 0% { transform: scale(2.2); opacity: 0; } 20% { transform: scale(1); opacity: 1; } 75% { opacity: 1; } 100% { transform: scale(.7); opacity: 0; } }
+  @keyframes gopop { 0% { transform: scale(2.6); opacity: 0; filter: blur(6px); } 25% { transform: scale(1); opacity: 1; filter: none; } 70% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes cdflash { 0% { opacity: 0; } 30% { opacity: .5; } 100% { opacity: 0; } }
+  /* 2 Lobby: neue Zeile gleitet herein */
+  .rlbrow.isnew { animation: anSlideIn .55s cubic-bezier(.2, 1.2, .4, 1) both; }
+  .rlbtag.popnew { animation: anPop .4s cubic-bezier(.2, 1.8, .4, 1) .3s both; }
+  #rlbCount.bump { animation: anBump .4s cubic-bezier(.2, 1.8, .4, 1); display: inline-block; }
+  @keyframes anSlideIn { from { transform: translateX(110%); opacity: 0; } }
+  @keyframes anPop { from { transform: scale(0); } }
+  @keyframes anBump { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  /* 7 Stecknadel fällt am Ende der Kamerafahrt */
+  .plmk svg { animation: anPinDrop .5s cubic-bezier(.2, 1.6, .4, 1) .9s both; transform-origin: 50% 90%; }
+  @keyframes anPinDrop { 0% { transform: translateY(-40px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  /* 9 Felder von unten */
+  #plSheet:not(.hidden), #rvUI:not(.hidden) .rvsheet { animation: anSheet .5s cubic-bezier(.2, 1.15, .4, 1) both; }
+  @keyframes anSheet { from { transform: translateY(105%); } }
+  #plScrim { position: fixed; inset: 0; z-index: 1240; background: #000; opacity: .3; pointer-events: none; animation: anFade .3s ease both; }
+  #plScrim.hidden { display: none; }
+  @keyframes anFade { from { opacity: 0; } }
+  /* 10 Profilmenü wächst aus dem Profilbild */
+  #menu:not(.hidden) { transform-origin: calc(100% - 22px) -30px; animation: anMenu .32s cubic-bezier(.2, 1.2, .4, 1) both; }
+  #menu:not(.hidden) > * { animation: anItem .25s ease both; }
+  #menu:not(.hidden) > *:nth-child(1) { animation-delay: .12s; } #menu:not(.hidden) > *:nth-child(2) { animation-delay: .16s; } #menu:not(.hidden) > *:nth-child(3) { animation-delay: .20s; } #menu:not(.hidden) > *:nth-child(4) { animation-delay: .24s; }
+  #menu:not(.hidden) > *:nth-child(5) { animation-delay: .28s; } #menu:not(.hidden) > *:nth-child(6) { animation-delay: .32s; } #menu:not(.hidden) > *:nth-child(n+7) { animation-delay: .36s; }
+  @keyframes anMenu { from { transform: scale(.4); opacity: 0; } }
+  @keyframes anItem { from { transform: translateY(-6px); opacity: 0; } }
+  /* 12 Hell/Dunkel als Kreis */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  /* 13 Zahlen und Balken */
+  #tabStats .stbar i { transition: width 1s cubic-bezier(.2, .8, .2, 1); }
+  #stDonut circle { transition: stroke-dasharray 1.2s cubic-bezier(.2, .8, .2, 1); }
+  /* 14 Podest wächst, Krone fällt */
+  #bdPodium .pbar { transform-origin: bottom; animation: anGrow .55s cubic-bezier(.2, 1.2, .4, 1) var(--d, 0s) both; }
+  #bdPodium .bdring { animation: anUp .35s ease calc(var(--d, 0s) + .35s) both; }
+  #bdPodium .bdtop svg { animation: anFall .6s cubic-bezier(.3, 1.6, .5, 1) 1.4s both; }
+  @keyframes anGrow { from { transform: scaleY(0); } }
+  @keyframes anUp { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes anFall { from { opacity: 0; transform: translateY(-60px); } }
+  @media (prefers-reduced-motion: reduce) {
+    #cdFx { display: none; } #plScrim { animation: none; }
+    #plSheet, #rvUI .rvsheet, #menu, #menu > *, .rlbrow, .rlbtag, #rlbCount, .plmk svg, #bdPodium .pbar, #bdPodium .bdring, #bdPodium .bdtop svg { animation: none !important; }
+    button { transition: none; } #tabStats .stbar i, #stDonut circle { transition: none; }
+  }
 </style>
 </head>
 <body class="booting">
@@ -2388,6 +2443,8 @@
   <input id="momFile" type="file" accept="image/*,video/*" multiple hidden>
 </div>
 
+<div id="cdFx" aria-hidden="true"><div class="cdflash"></div><span id="cdNum"></span></div>
+<div id="plScrim" class="hidden" aria-hidden="true"></div>
 <div id="plSheet" class="hidden" role="dialog" aria-labelledby="plTitle">
   <div class="plgrab"></div>
   <div class="plhead">
@@ -2558,7 +2615,14 @@
   $('sTheme').addEventListener('change', function () {
     themePref = $('sTheme').value;
     try { localStorage.setItem('rennen-theme', themePref); } catch (e) {}
-    applyTheme();
+    var r = $('sTheme').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    if (!document.startViewTransition || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { applyTheme(); return; }
+    try {
+      document.startViewTransition(applyTheme).ready.then(function () {
+        var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 600, easing: 'cubic-bezier(.6,0,.3,1)', pseudoElement: '::view-transition-new(root)' });
+      }).catch(function () {});
+    } catch (e) { applyTheme(); }
   });
 
   // ---------- Grundobjekte ----------
@@ -2899,6 +2963,11 @@
     e.appendChild(document.createTextNode(txt.slice(0, i))); e.appendChild(el('small', '', txt.slice(i + 1)));
   }
   var stAgg = { total: 0, finished: 0, wins: 0, podium: 0 };
+  function countUpEl(e, to, ms, after) {
+    var t0 = performance.now(); after = after || '';
+    (function st(t) { var k = Math.min(1, (t - t0) / ms), v = Math.round(to * (1 - Math.pow(1 - k, 3))); e.firstChild ? (e.firstChild.nodeType === 3 ? e.firstChild.nodeValue = String(v) : e.insertBefore(document.createTextNode(String(v)), e.firstChild)) : e.appendChild(document.createTextNode(String(v))); if (k < 1) requestAnimationFrame(st); })(t0);
+  }
+  var stLastSig = '';
   function stViz() {
     var t = stAgg.total, f = stAgg.finished, w = stAgg.wins, pd = Math.min(stAgg.podium, f), pw = Math.max(0, pd - w), fin = Math.max(0, f - pd), dn = Math.max(0, t - f);
     $('stRacesN').textContent = t; $('stLWin').textContent = w; $('stLPod').textContent = pw; $('stLFin').textContent = fin; $('stLDnf').textContent = dn;
@@ -2920,6 +2989,14 @@
     function kpi(k, n, of) { var v = pct(n, of); $('stK' + k).innerHTML = v + '<small>%</small>'; $('stB' + k).style.width = v + '%'; }
     kpi('Fin', f, t); kpi('Win', w, t); kpi('Pod', pd, f);
     $('stSFin').textContent = f + ' von ' + t; $('stSWin').textContent = w + ' von ' + t;
+    var sig = [t, f, w, pd].join(','), reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (sig !== stLastSig && !reduce) {      // Zahlen zählen hoch, Balken und Ring füllen sich
+      stLastSig = sig;
+      countUpEl($('stRacesN'), t, 1200);
+      [['Fin', f, t], ['Win', w, t], ['Pod', pd, f]].forEach(function (a) { var v = pct(a[1], a[2]), e = $('stK' + a[0]); countUpEl(e, v, 1000); var b = $('stB' + a[0]); b.style.transition = 'none'; b.style.width = '0%'; void b.offsetWidth; b.style.transition = ''; b.style.width = v + '%'; });
+      var C2 = 2 * Math.PI * 56;
+      Array.prototype.forEach.call(svg.querySelectorAll('circle'), function (ci) { var full = ci.getAttribute('stroke-dasharray'); ci.style.transition = 'none'; ci.setAttribute('stroke-dasharray', '0 ' + C2.toFixed(2)); void ci.getBoundingClientRect(); ci.style.transition = ''; ci.setAttribute('stroke-dasharray', full); });
+    }
   }
   stViz();
   function loadStats() {
@@ -3458,6 +3535,10 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   var raceCur = null, raceMembers = [], racePoll = null, raceLayerFor = null, myRaces = [];
   var seenOutside = false, lastFix = null, goFired = false, raceFinishing = false, finishTries = 0, nearFired = false, tickSec = -1;
   function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function cdShow(txt, go) {
+    var n = $('cdNum'); n.className = ''; n.textContent = txt; void n.offsetWidth; n.className = go ? 'go' : 'n';
+    if (go) { var f = document.querySelector('#cdFx .cdflash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+  }
   var actionSig = '', inviteSig = '';
   var raceLayer = L.layerGroup().addTo(map), draftLayer = L.layerGroup().addTo(map);
   var draft = { start: null, finish: null };
@@ -4009,6 +4090,9 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       tiles.textContent = ''; tiles.setAttribute('data-c', r.code); tiles.setAttribute('aria-label', 'Code ' + r.code.split('').join(' '));
       r.code.split('').forEach(function (ch) { tiles.appendChild(el('span', '', ch)); });
     }
+    var prevSt = lobPrev.race === r.id ? lobPrev.st : null, nowSt = {};
+    if (prevSt && $('rlbCount').getAttribute('data-n') !== String(joined)) { var cn = $('rlbCount'); cn.classList.remove('bump'); void cn.offsetWidth; cn.classList.add('bump'); }
+    $('rlbCount').setAttribute('data-n', String(joined));
     var ul = $('rlbMembers'); ul.textContent = '';
     live.sort(function (x, y) { return (x.user_id === r.creator_id ? 0 : 1) - (y.user_id === r.creator_id ? 0 : 1) || (x.status === 'joined' ? 0 : 1) - (y.status === 'joined' ? 0 : 1); }).forEach(function (m) {
       var info = pInfo(m.user_id), li = el('li', 'rlbrow');
@@ -4018,9 +4102,13 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       if (host) { b = el('span', 'rlbtag host', 'Host'); }
       else if (m.status === 'joined') { b = el('span', 'rlbtag ok'); b.innerHTML = RLB_CHECK; b.appendChild(document.createTextNode('Dabei')); }
       else b = el('span', 'rlbtag', 'Eingeladen …');
+      if (prevSt) { if (!(m.user_id in prevSt)) li.classList.add('isnew'); if (m.status === 'joined' && prevSt[m.user_id] && prevSt[m.user_id] !== 'joined') b.classList.add('popnew'); }
+      nowSt[m.user_id] = m.status;
       li.appendChild(b); ul.appendChild(li);
     });
+    lobPrev = { race: r.id, st: nowSt };
   }
+  var lobPrev = {};
   function copyCode() {
     if (!raceCur) return;
     var done = function () { setStatus('Code kopiert: ' + raceCur.code, 'ok'); };
@@ -4163,10 +4251,10 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       var starts = new Date(r.starts_at).getTime();
       if (now < starts) {
         var left = Math.ceil((starts - now) / 1000); tm.textContent = 'Start in ' + left;
-        if (left <= 3 && left !== tickSec) { tickSec = left; vib(80); }   // Countdown: 3, 2, 1
+        if (left <= 3 && left !== tickSec) { tickSec = left; vib(80); cdShow(String(left), false); }   // Countdown: 3, 2, 1
       }
       else {
-        if (!goFired) { goFired = true; vib(500); }
+        if (!goFired) { goFired = true; vib(500); if (now - starts < 3000) cdShow('LOS!', true); }
         tm.textContent = (mine && mine.status === 'joined') ? fmtMs(now - starts) : '–';
       }
     } else tm.textContent = r.status === 'lobby' ? 'Warten …' : '–';
@@ -4320,7 +4408,21 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     document.body.classList.add('rvon'); $('rvUI').classList.remove('hidden'); follow = false;
     rv.layer.addTo(map);
     rvSet(0); rvLayout(); rvFit();
+    rvDraw();
     return true;
+  }
+  function rvDraw() {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce) return;
+    rv.riders.forEach(function (r, i) {
+      if (!r.line) return;
+      r.line.eachLayer(function (pl) {
+        var e = pl.getElement && pl.getElement(); if (!e || !e.animate) return;
+        e.setAttribute('pathLength', '1'); e.style.strokeDasharray = '1'; e.style.strokeDashoffset = '1';
+        e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1600, delay: i * 250, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+      });
+      if (r.mk) { r.mk.setOpacity(0); setTimeout(function () { r.mk.setOpacity(1); }, 1500 + i * 250); }
+    });
+    var tok = rv.data; setTimeout(function () { if (rv.data === tok && !$('rvUI').classList.contains('hidden') && !rv.playing && rv.t === 0) rvPlay(); }, 2000);   // danach fahren die Marker ihre Linie ab
   }
   function rvMeetTick(drawn) {
     var mt = $('rvMeet'); mt.classList.add('hidden');
@@ -6179,7 +6281,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (mode3d) set3D(false);       // Übersichten (Strecken, Historie) brauchen die normale Karte
     follow = false;
     var modal = document.body.classList.contains('modal-open');
-    map.fitBounds(b, { paddingTopLeft: [30, modal ? 90 : 70], paddingBottomRight: [30, modal ? 30 : $('panel').offsetHeight + 20], maxZoom: 17 });
+    map.flyToBounds(b, { paddingTopLeft: [30, modal ? 90 : 70], paddingBottomRight: [30, modal ? 30 : $('panel').offsetHeight + 20], maxZoom: 17, duration: 1.2, easeLinearity: 0.25 });
   }
   function resizeImage(file, maxSide) {
     return new Promise(function (resolve, reject) {
@@ -6782,7 +6884,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       var order = rows.length > 1 ? [1, 0, 2] : [0], hts = [150, 112, 84];
       order.forEach(function (idx) {
         var r = rows[idx]; if (!r) return;
-        var info = pInfo(r.user_id), col = el('div', 'pcol'), c = MEDAL[idx]; col.setAttribute('data-uid', r.user_id);
+        var info = pInfo(r.user_id), col = el('div', 'pcol'), c = MEDAL[idx]; col.setAttribute('data-uid', r.user_id); col.style.setProperty('--d', [0.5, 0.25, 0][idx] + 's');
         var top = el('span', 'bdtop'); if (idx === 0) top.innerHTML = CROWN; col.appendChild(top);
         col.appendChild(ringAv(info, idx === 0 ? 72 : 60, c));
         col.appendChild(el('span', 'pname nm', info.name + (r.user_id === myId ? ' (du)' : '')));
@@ -8165,7 +8267,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
 
   function closeMapMenu() {
     if (selMarker) { map.removeLayer(selMarker); selMarker = null; }
-    plCtx = null; $('plSheet').classList.add('hidden'); document.body.classList.remove('plon');
+    plCtx = null; $('plSheet').classList.add('hidden'); $('plScrim').classList.add('hidden'); document.body.classList.remove('plon');
   }
 
   function openMapMenu(ll) {
@@ -8178,9 +8280,9 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     var ctx = { pt: { lat: ll.lat, lng: ll.lng }, address: null, dur: 0 };
     plCtx = ctx;
     selMarker = L.marker([ctx.pt.lat, ctx.pt.lng], { icon: L.divIcon({ className: 'plmk', html: PL_PIN, iconSize: [52, 62], iconAnchor: [26, 56] }), interactive: false, keyboard: false, zIndexOffset: 900 }).addTo(map);
-    plFill(); $('plSheet').classList.remove('hidden'); document.body.classList.add('plon'); follow = false;
+    plFill(); $('plScrim').classList.remove('hidden'); $('plSheet').classList.remove('hidden'); document.body.classList.add('plon'); follow = false;
     var pz = Math.max(map.getZoom(), 15), pp = map.project([ctx.pt.lat, ctx.pt.lng], pz); pp.y += Math.round(window.innerHeight * 0.18);
-    map.setView(map.unproject(pp, pz), pz, { animate: true });          // Ort über dem Sheet zeigen
+    map.flyTo(map.unproject(pp, pz), pz, { duration: 1.3, easeLinearity: 0.25 });          // weiche Kamerafahrt, Ort über dem Sheet
     reverseGeocode(ctx.pt).then(function (name) { if (name && plCtx === ctx) { ctx.address = name; plFill(); } });
     if (myPos) fetchRoute(myPos, ctx.pt, 'car').then(function (r) { if (plCtx === ctx) { ctx.dur = r.dur; plFill(); } }).catch(function () {});
   }
@@ -8734,7 +8836,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   }
   function momFocus(lat, lng, z) {
     var p = map.project([lat, lng], z); p.y += Math.round(window.innerHeight * 0.14);
-    map.setView(map.unproject(p, z), z, { animate: true });
+    map.flyTo(map.unproject(p, z), z, { duration: 1.2, easeLinearity: 0.25 });
   }
 
   // ---- Öffnen / Schließen ----
@@ -9221,7 +9323,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-16';
+  var APP_VERSION = '2026-12-04-17';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
