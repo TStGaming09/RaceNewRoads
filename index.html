@@ -3261,11 +3261,73 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     follow = !raceCur;
     loadAll().then(subscribe);
     tick = setInterval(function () { sweep(); try { cleanOwnRow(); } catch (e) {} reconcileTick++; if (reconcileTick % 3 === 0) loadAll(); }, 5000);   // alle 15 s mit der Datenbank abgleichen
-    watchId = navigator.geolocation.watchPosition(onPosition, onError, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+    if (nativeGps) { hint.textContent = 'Läuft – auch im Hintergrund und bei ausgeschaltetem Bildschirm.'; startNativeGps(); }
+    else watchId = navigator.geolocation.watchPosition(onPosition, onError, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+  }
+
+  // ----- Android-App (Capacitor): native Plugins -----
+  // Im normalen Browser liefert capPlugin immer null, dann bleibt alles wie bisher.
+  function capPlugin(name) {
+    try {
+      var C = window.Capacitor;
+      if (!C || !C.isNativePlatform || !C.isNativePlatform()) return null;
+      if (C.isPluginAvailable && !C.isPluginAvailable(name)) return null;
+      if (C.registerPlugin) return C.registerPlugin(name);
+      return (C.Plugins && C.Plugins[name]) || null;
+    } catch (e) { return null; }
+  }
+  // Benachrichtigung mit Vibration, z. B. bei Zieleinfahrt, wenn die App im Hintergrund ist
+  var notifReady = null;
+  function nativeNotify(title, body) {
+    var N = capPlugin('LocalNotifications');
+    if (!N) return;
+    try {
+      if (!notifReady) notifReady = Promise.resolve(N.createChannel({ id: 'race', name: 'Rennen', description: 'Zieleinfahrt und Rennereignisse', importance: 5, vibration: true, visibility: 1 })).catch(function () {});
+      notifReady.then(function () {
+        return N.schedule({ notifications: [{ id: Math.floor(Date.now() % 2000000000), title: title, body: body, channelId: 'race' }] });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  // ----- GPS läuft über einen Vordergrunddienst auch im Hintergrund weiter -----
+  var nativeGps = capPlugin('BackgroundGeolocation');
+  var nativeWatcherId = null, nativeGen = 0;
+  function startNativeGps() {
+    var gen = ++nativeGen;
+    watchId = 'nativ';
+    try { var N = capPlugin('LocalNotifications'); if (N) Promise.resolve(N.requestPermissions()).catch(function () {}); } catch (e) {}
+    function browserFallback() {
+      if (gen !== nativeGen || watchId !== 'nativ') return;
+      nativeGps = null;
+      watchId = navigator.geolocation.watchPosition(onPosition, onError, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+    }
+    try {
+      Promise.resolve(nativeGps.addWatcher({
+        backgroundTitle: 'RaceNewRoads läuft',
+        backgroundMessage: 'Dein Standort wird für Rennen und Freunde geteilt.',
+        requestPermissions: true, stale: false, distanceFilter: 0
+      }, function (loc, err) {
+        if (gen !== nativeGen) return;
+        if (err) { onError({ code: err.code === 'NOT_AUTHORIZED' ? 1 : 2 }); return; }
+        if (!loc) return;
+        onPosition({ timestamp: loc.time || Date.now(), coords: {
+          latitude: loc.latitude, longitude: loc.longitude, accuracy: loc.accuracy,
+          altitude: loc.altitude, altitudeAccuracy: loc.altitudeAccuracy, heading: loc.bearing, speed: loc.speed } });
+      })).then(function (id) {
+        if (gen === nativeGen && watchId === 'nativ') nativeWatcherId = id;
+        else { try { nativeGps.removeWatcher({ id: id }); } catch (e) {} }
+      }).catch(browserFallback);
+    } catch (e) { browserFallback(); }
+  }
+  function stopNativeGps() {
+    nativeGen++;
+    if (nativeWatcherId !== null && nativeGps) { try { nativeGps.removeWatcher({ id: nativeWatcherId }); } catch (e) {} }
+    nativeWatcherId = null;
   }
 
   function stop() {
-    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    if (watchId === 'nativ') stopNativeGps();
+    else if (watchId !== null) navigator.geolocation.clearWatch(watchId);
     flushRide(); watchId = null; myPos = null; ride.lastT = 0; resetLimit();
     if (tick) clearInterval(tick);
     tick = null;
@@ -3354,7 +3416,15 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   var raceCur = null, raceMembers = [], racePoll = null, raceLayerFor = null, myRaces = [];
   var seenOutside = false, lastFix = null, goFired = false, raceFinishing = false, finishTries = 0, nearFired = false, tickSec = -1;
-  function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  // Vibration: in der Android-App nativ (funktioniert auch im Hintergrund), im Browser wie bisher
+  function vib(p) {
+    var H = capPlugin('Haptics');
+    if (H) {
+      var on = Array.isArray(p) ? p.filter(function (_, i) { return i % 2 === 0; }).reduce(function (a, b) { return a + b; }, 0) : p;
+      try { Promise.resolve(H.vibrate({ duration: Math.min(on || 300, 1500) })).catch(function () {}); return; } catch (e) {}
+    }
+    try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {}
+  }
   var actionSig = '', inviteSig = '';
   var raceLayer = L.layerGroup().addTo(map), draftLayer = L.layerGroup().addTo(map);
   var draft = { start: null, finish: null };
@@ -4097,7 +4167,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     var R = raceCur.radius, d = dist(c.latitude, c.longitude, raceCur.finish_lat, raceCur.finish_lng);
     if (d > R) {
       seenOutside = true; lastFix = { d: d, t: t };
-      if (!nearFired && d <= R + 250) { nearFired = true; vib([120, 80, 120]); }   // kurz vor dem Ziel
+      if (!nearFired && d <= R + 250) { nearFired = true; vib([120, 80, 120]); if (document.visibilityState !== 'visible') nativeNotify('Gleich im Ziel!', 'Noch etwa ' + Math.round(d - R) + ' m bis zum Ziel.'); }   // kurz vor dem Ziel
       return;
     }
     if (!seenOutside || finishTries >= 3) return;
@@ -4119,6 +4189,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       saveRoute(raceCur.id);
       setStatus('Im Ziel! Zeit: ' + fmtMs(ms), 'ok');
       vib([400, 120, 200, 120, 200, 120, 700]);   // Zieleinfahrt
+      if (document.visibilityState !== 'visible') nativeNotify('🏁 Im Ziel!', (raceCur.name ? raceCur.name + ' · ' : '') + 'Zeit: ' + fmtMs(ms));
       try { showFinish(ms, raceCur.id, raceCur.name, raceDist); } catch (e) {}
       refreshRace(); loadMyRaces(false);
     });
