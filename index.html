@@ -1447,6 +1447,41 @@
   :root[data-theme="dark"] #tabSettings .reloadmsg.ok { color: #4ade80; }
   #tabSettings .reloadmsg.new { background: var(--h-prof); border-color: #ff8601; color: var(--h-prof-sub); }
   #tabSettings .reloadmsg.err { background: rgba(248, 113, 113, .12); border-color: rgba(248, 113, 113, .5); color: #f87171; }
+  /* ===== Ranglisten (Design Ranglisten) ===== */
+  #tabBoards > .tabs { display: flex; gap: 4px; padding: 4px; margin: 6px 0 12px; border-radius: 14px; background: var(--h-daysep); }
+  #tabBoards > .tabs button { flex: 1; width: auto; height: 40px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--h-ink); font-size: 14px; font-weight: 500; box-shadow: none; }
+  #tabBoards > .tabs button[aria-selected="true"] { background: var(--h-card); color: var(--h-ink); font-weight: 700; box-shadow: 0 1px 4px rgba(17, 24, 39, .14); border: 0; }
+  #tabBoards .bdchips { margin: 0 0 14px; }
+  #tabBoards .bdchips button { display: inline-flex; align-items: center; gap: 6px; height: 38px; border-radius: 19px; }
+  #tabBoards .bdchips button[aria-pressed="true"] { background: var(--h-ink); color: var(--h-bg); }
+  #tabBoards .pcol { gap: 6px; }
+  #tabBoards .bdtop { height: 22px; display: block; }
+  .bdring { flex: none; border-radius: 50%; padding: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+  .bdring .bdringin { border: 2px solid var(--h-bg); box-sizing: border-box; border-radius: 50%; width: 100%; height: 100%; }
+  #tabBoards .pbar { justify-content: flex-start; padding-top: 14px; box-sizing: border-box; border-radius: 18px 18px 8px 8px; box-shadow: none; }
+  #tabBoards .prank { font-size: 32px; }
+  #tabBoards .pval { font-size: 13px; font-weight: 600; color: var(--h-mut); }
+  .bdbanner { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 18px; background: var(--h-prof); margin: 0 0 14px; }
+  .bdbanner.hidden { display: none; }
+  .bdbanner .bdbi { width: 40px; height: 40px; flex: none; border-radius: 12px; background: #ff8601; display: flex; align-items: center; justify-content: center; }
+  .bdbanner .bdbt { display: flex; flex-direction: column; gap: 2px; }
+  .bdbanner .bdbt b { font-size: 15px; font-weight: 700; color: var(--h-prof-sub); } .bdbanner .bdbt span { font-size: 13px; line-height: 1.4; color: var(--h-ink); }
+  #tabBoards #bdOverallList li.bdrow { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; min-height: 0; }
+  #tabBoards #bdOverallList li.bdrow.me { border-left: 4px solid #ff8601; padding-left: 10px; }
+  .bdrow .bdhead { display: flex; align-items: center; gap: 12px; }
+  .bdrow .bdrk { width: 30px; font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 22px; line-height: 1; color: var(--h-mut); }
+  .bdrow .bdnm { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; color: var(--h-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bdrow .bdval { display: flex; flex-direction: column; align-items: flex-end; }
+  .bdrow .bdval b { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; color: var(--h-ink); }
+  .bdrow .bdval small { font-size: 11px; color: var(--h-mut); }
+  .bdrow .bdmeta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .bdrow .bdmeta span { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--h-mut); }
+  .bdrow .bdbar { height: 6px; border-radius: 3px; background: var(--h-seg-in, rgba(128, 128, 140, .2)); overflow: hidden; }
+  .bdrow .bdbar i { display: block; height: 6px; border-radius: 3px; }
+  .bdrow .bdempty { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--h-mut); }
+  .bdrow .bdchal { width: auto; margin: 0; height: 36px; padding: 0 12px; border: 2px solid #ff8601; border-radius: 12px; background: transparent; color: var(--h-ink); font-size: 13px; font-weight: 700; box-shadow: none; }
+  .bdnote { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 0 4px; color: var(--h-mut); font-size: 13px; line-height: 1.45; }
+  .bdnote svg { flex: none; margin-top: 1px; }
 </style>
 </head>
 <body class="booting">
@@ -2055,8 +2090,8 @@
     <!-- Ranglisten -->
     <div id="tabBoards" class="hidden">
       <div class="tabs" role="tablist">
-        <button id="bdTabTracks" role="tab" aria-selected="true" type="button">Strecken</button>
-        <button id="bdTabOverall" role="tab" aria-selected="false" type="button">Gesamt</button>
+        <button id="bdTabOverall" role="tab" aria-selected="true" type="button">Gesamt</button>
+        <button id="bdTabTracks" role="tab" aria-selected="false" type="button">Pro Strecke</button>
       </div>
       <div id="bdTracks">
         <p class="hint" id="bdTracksMsg"></p>
@@ -2073,10 +2108,11 @@
         <button id="bdDelete" class="ghost wide hidden" type="button">Strecke löschen</button>
       </div>
       <div id="bdOverall" class="hidden">
-        <div id="bdMetric" class="bdchips" role="group" aria-label="Sortierung"><button type="button" data-m="wins" aria-pressed="true">Siege</button><button type="button" data-m="dist" aria-pressed="false">Strecke</button></div>
+        <div id="bdMetric" class="bdchips" role="group" aria-label="Sortierung"><button type="button" data-m="wins" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Siege</button><button type="button" data-m="dist" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21 9 3M19 21 15 3M12 6v2M12 11v2M12 16v2"/></svg>Strecke</button></div>
         <div id="bdPodium" class="podium"></div>
+        <div id="bdBanner" class="bdbanner hidden"></div>
         <ul id="bdOverallList" class="list"></ul>
-        <p class="hint">Es zählen du und deine Freunde. Siege und Podien gibt es nur in Rennen mit mindestens zwei Teilnehmern.</p>
+        <p class="bdnote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Es zählen du und deine Freunde. Siege und Podien gibt es nur in Rennen mit mindestens zwei Teilnehmern.</span></p>
       </div>
     </div>
 
@@ -6236,7 +6272,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // ---------- Ranglisten ----------
   $('bdTabTracks').addEventListener('click', function () { showBoardTab('Tracks'); loadTrackList(); });
   $('bdTabOverall').addEventListener('click', function () { showBoardTab('Overall'); });
-  function boardsOpen() { showBoardTab('Tracks'); loadTrackList(); }
+  function boardsOpen() { showBoardTab('Overall'); loadTrackList(); }
   function showBoardTab(which) {
     boardView = 'List'; trackLayer.clearLayers();
     $('bdTabTracks').setAttribute('aria-selected', String(which === 'Tracks'));
@@ -6331,35 +6367,81 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     Array.prototype.forEach.call($('bdMetric').querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     renderOverall();
   });
+  var CROWN = '<svg width="30" height="22" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16 4 4l5 5 3-7 3 7 5-5 2 12z" fill="#EAB308" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  var MEDAL = ['#EAB308', '#94A3B8', '#C2410C'];
+  function ringAv(info, size, col) {
+    var w = el('span', 'bdring'); w.style.width = w.style.height = size + 'px'; w.style.background = col;
+    var av = avatarNode(info.avatar, info.name, info.color, size - 12); av.classList.add('bdringin'); w.appendChild(av); return w;
+  }
   function renderOverall() {
     var rows = ovRows.slice().sort(function (a, b) {
       if (ovMetric === 'dist') return (+b.distance_m || 0) - (+a.distance_m || 0);
       return (b.wins - a.wins) || (b.podiums - a.podiums) || (b.finished - a.finished) || (b.distance_m - a.distance_m);
     });
-    function val(r) { return ovMetric === 'dist' ? fmtDist(+r.distance_m || 0) : r.wins + (r.wins === 1 ? ' Sieg' : ' Siege'); }
+    function valParts(r) { if (ovMetric === 'dist') { var t = fmtDist(+r.distance_m || 0), i = t.lastIndexOf(' '); return [t.slice(0, i), t.slice(i + 1)]; } return [String(r.wins), r.wins === 1 ? 'Sieg' : 'Siege']; }
+    function valTxt(r) { var v = valParts(r); return v[0] + ' ' + v[1]; }
     var pod = $('bdPodium'); pod.textContent = '';
     if (rows.length) {
-      var order = rows.length > 1 ? [1, 0, 2] : [0], cols = ['#eab308', '#94a3b8', '#b45309'], hts = [124, 92, 70];
+      var order = rows.length > 1 ? [1, 0, 2] : [0], hts = [150, 112, 84];
       order.forEach(function (idx) {
         var r = rows[idx]; if (!r) return;
-        var info = pInfo(r.user_id), col = el('div', 'pcol'); col.setAttribute('data-uid', r.user_id);
-        var av = avatarNode(info.avatar, info.name, info.color, idx === 0 ? 56 : 48); av.style.boxShadow = '0 0 0 3px ' + cols[idx]; col.appendChild(av);
+        var info = pInfo(r.user_id), col = el('div', 'pcol'), c = MEDAL[idx]; col.setAttribute('data-uid', r.user_id);
+        var top = el('span', 'bdtop'); if (idx === 0) top.innerHTML = CROWN; col.appendChild(top);
+        col.appendChild(ringAv(info, idx === 0 ? 72 : 60, c));
         col.appendChild(el('span', 'pname nm', info.name + (r.user_id === myId ? ' (du)' : '')));
-        var bar = el('div', 'pbar'); bar.style.height = hts[idx] + 'px'; bar.style.borderTopColor = cols[idx];
-        var rk = el('span', 'prank', (idx + 1) + '.'); rk.style.color = cols[idx]; bar.appendChild(rk);
-        bar.appendChild(el('span', 'pval', val(r))); col.appendChild(bar); pod.appendChild(col);
+        var bar = el('div', 'pbar'); bar.style.height = hts[idx] + 'px'; bar.style.borderTopColor = c; bar.style.background = 'linear-gradient(to bottom, ' + c + '33, var(--h-seg-in, rgba(128,128,140,.18)) 70%)';
+        var rk = el('span', 'prank', (idx + 1) + '.'); rk.style.color = c; bar.appendChild(rk);
+        bar.appendChild(el('span', 'pval', valTxt(r))); col.appendChild(bar); pod.appendChild(col);
       });
     }
+    // Hinweis-Karte: wo stehst du?
+    var bn = $('bdBanner'), me = rows.map(function (r) { return r.user_id; }).indexOf(myId);
+    if (me < 0 || rows.length < 2) bn.classList.add('hidden');
+    else {
+      var mr = rows[me], lead = rows[0], nxt = me === 0 ? rows[1] : null, t1, t2;
+      function nm(r) { return pInfo(r.user_id).name; }
+      if (ovMetric === 'dist') {
+        if (me === 0) { t1 = 'Du führst!'; t2 = 'Du bist ' + fmtDist(Math.max(0, mr.distance_m - nxt.distance_m)) + ' mehr gefahren als ' + nm(nxt) + '.'; }
+        else { t1 = 'Platz ' + (me + 1) + ' – hol auf!'; t2 = 'Dir fehlen ' + fmtDist(Math.max(0, lead.distance_m - mr.distance_m)) + ' auf ' + nm(lead) + '.'; }
+      } else if (me === 0) {
+        if (nxt.wins === mr.wins) { t1 = 'Du führst – knapp!'; t2 = 'Gleich viele Siege wie ' + nm(nxt) + '. Du liegst vorn, weil du ' + (mr.podiums > nxt.podiums ? 'mehr Podien' : 'öfter im Ziel') + ' hast.'; }
+        else { t1 = 'Du führst!'; t2 = 'Du hast ' + (mr.wins - nxt.wins) + (mr.wins - nxt.wins === 1 ? ' Sieg' : ' Siege') + ' mehr als ' + nm(nxt) + '.'; }
+      } else {
+        var dif = lead.wins - mr.wins;
+        t1 = 'Platz ' + (me + 1) + ' – hol auf!'; t2 = dif > 0 ? 'Dir ' + (dif === 1 ? 'fehlt 1 Sieg' : 'fehlen ' + dif + ' Siege') + ' auf ' + nm(lead) + '.' : 'Gleich viele Siege wie ' + nm(lead) + '.';
+      }
+      bn.textContent = '';
+      var bi = el('span', 'bdbi'); bi.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TROPHY_P + '</svg>'; bn.appendChild(bi);
+      var bt = el('span', 'bdbt'); bt.appendChild(el('b', '', t1)); bt.appendChild(el('span', '', t2)); bn.appendChild(bt);
+      bn.classList.remove('hidden');
+    }
     fillList($('bdOverallList'), rows.map(function (r, i) {
-      var info = pInfo(r.user_id), li = el('li', 'wrap' + (r.user_id === myId ? ' me' : '')); li.setAttribute('data-uid', r.user_id);
-      li.appendChild(el('span', 'rank r' + (i + 1), (i + 1) + '.'));
-      li.appendChild(avatarNode(info.avatar, info.name, info.color, 36));
-      li.appendChild(el('span', 'nm', info.name + (r.user_id === myId ? ' (du)' : '')));
-      li.appendChild(el('span', 'ago val', val(r)));
-      li.appendChild(el('div', 'sub', r.podiums + ' Podien · ' + r.finished + ' im Ziel von ' + r.races + ' Rennen' + (ovMetric === 'dist' ? ' · ' + r.wins + ' Siege' : ' · ' + fmtDist(+r.distance_m || 0))));
+      var info = pInfo(r.user_id), isMe = r.user_id === myId, li = el('li', 'bdrow' + (isMe ? ' me' : '')); li.setAttribute('data-uid', r.user_id);
+      var head = el('div', 'bdhead');
+      var rk = el('span', 'bdrk', (i + 1) + '.'); if (i < 3) rk.style.color = MEDAL[i]; head.appendChild(rk);
+      head.appendChild(ringAv(info, 44, info.color));
+      var n = el('span', 'bdnm', info.name + (isMe ? ' (du)' : '')); head.appendChild(n);
+      var vp = valParts(r), vb = el('span', 'bdval'); vb.appendChild(el('b', '', vp[0])); vb.appendChild(el('small', '', vp[1])); head.appendChild(vb);
+      li.appendChild(head);
+      if (!r.races) {
+        var em = el('div', 'bdempty'); em.appendChild(el('span', '', 'Noch kein Rennen gefahren'));
+        if (!isMe) { var bt2 = el('button', 'bdchal', 'Herausfordern'); bt2.type = 'button'; bt2.addEventListener('click', function (e) { e.stopPropagation(); startDuel(r.user_id); }); em.appendChild(bt2); }
+        li.appendChild(em);
+      } else {
+        var meta = el('div', 'bdmeta');
+        function chip(d, t) { var sp = el('span', ''); sp.innerHTML = d; sp.appendChild(document.createTextNode(t)); meta.appendChild(sp); }
+        chip(BD_MEDAL, r.podiums + (r.podiums === 1 ? ' Podium' : ' Podien'));
+        chip(BD_FLAG, r.finished + ' von ' + r.races + ' im Ziel');
+        chip(BD_ROAD, fmtDist(+r.distance_m || 0));
+        li.appendChild(meta);
+        var bar = el('div', 'bdbar'); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', r.finished + ' von ' + r.races + ' Rennen im Ziel');
+        var fi = el('i'); fi.style.width = Math.round(r.finished / r.races * 100) + '%'; fi.style.background = info.color; bar.appendChild(fi); li.appendChild(bar);
+      }
       return li;
     }), 'Noch keine Ergebnisse.');
   }
+  var TROPHY_P = '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>';
+  var BD_MEDAL = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M8 3h8l-2 5h-4z"/></svg>', BD_FLAG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>', BD_ROAD = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21 9 3M19 21 15 3M12 6v2M12 11v2M12 16v2"/></svg>';
 
   // ---------- Rennhistorie ----------
   function loadRanks(ids) {
@@ -8743,7 +8825,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-6';
+  var APP_VERSION = '2026-12-04-7';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
