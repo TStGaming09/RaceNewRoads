@@ -1448,7 +1448,8 @@
   #tabSettings .reloadmsg.new { background: var(--h-prof); border-color: #ff8601; color: var(--h-prof-sub); }
   #tabSettings .reloadmsg.err { background: rgba(248, 113, 113, .12); border-color: rgba(248, 113, 113, .5); color: #f87171; }
   /* ===== Ranglisten (Design Ranglisten) ===== */
-  #tabBoards > .tabs { display: flex; gap: 4px; padding: 4px; margin: 6px 0 12px; border-radius: 14px; background: var(--h-daysep); }
+  #tabBoards > .tabs { display: none !important; }
+  #tabBoards > .tabs.x { display: flex; gap: 4px; padding: 4px; margin: 6px 0 12px; border-radius: 14px; background: var(--h-daysep); }
   #tabBoards > .tabs button { flex: 1; width: auto; height: 40px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--h-ink); font-size: 14px; font-weight: 500; box-shadow: none; }
   #tabBoards > .tabs button[aria-selected="true"] { background: var(--h-card); color: var(--h-ink); font-weight: 700; box-shadow: 0 1px 4px rgba(17, 24, 39, .14); border: 0; }
   #tabBoards .bdchips { margin: 0 0 14px; }
@@ -6272,7 +6273,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // ---------- Ranglisten ----------
   $('bdTabTracks').addEventListener('click', function () { showBoardTab('Tracks'); loadTrackList(); });
   $('bdTabOverall').addEventListener('click', function () { showBoardTab('Overall'); });
-  function boardsOpen() { showBoardTab('Overall'); loadTrackList(); }
+  function boardsOpen() { showBoardTab('Overall'); }
   function showBoardTab(which) {
     boardView = 'List'; trackLayer.clearLayers();
     $('bdTabTracks').setAttribute('aria-selected', String(which === 'Tracks'));
@@ -8825,7 +8826,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-7';
+  var APP_VERSION = '2026-12-04-8';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
