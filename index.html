@@ -1029,6 +1029,7 @@
   body.hudon .limitspeed.over { background: #d11; }
   /* Kartenknöpfe rechts: 3D, Übersicht, Zentrieren als Stapel */
   #navOverview { display: none; }
+  #navOverview.on { background: #ff8601 !important; color: #111 !important; }
   body.hudon .locbtn, body.hudon #view3dBtn { position: absolute; left: auto !important; right: 14px !important; bottom: auto !important; width: 52px; height: 52px; border-radius: 0; background: #16181d; color: #f3f4f6; border: 0; border-bottom: 1px solid #2e323a; box-shadow: none; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
   body.hudon #navOverview { display: flex; }
   body.hudon .locbtn.hidden, body.hudon #view3dBtn.hidden { display: none; }
@@ -4517,7 +4518,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     });
   });
 
-  function stopNavigation(silent) {
+  function stopNavigation(silent) { if (typeof setOverview === 'function') setOverview(false);
     nav = null; navDest = null;
     navModeChanged();
     navLayer.clearLayers();
@@ -4540,11 +4541,19 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   $('nbFuel').addEventListener('click', function () { openNavPanel('nvRoutePoiChips'); poiAlong(['["amenity"="fuel"]'], 'Tankstelle', 'Tankstelle'); });
   $('navOverview').addEventListener('click', function () {
     if (!nav || !nav.coords || nav.coords.length < 2) return;
-    follow = false;
+    if (overviewOn) { setOverview(false); if (myPos) { follow = true; panFollow(L.latLng(myPos.lat, myPos.lng), Math.max(map.getZoom(), 16)); } return; }
     var b = L.latLngBounds(nav.coords.map(function (c) { return [c[0], c[1]]; }));
-    if (landscapeNav()) map.fitBounds(b, { paddingTopLeft: [380, 30], paddingBottomRight: [90, 30], maxZoom: 17 });
-    else map.fitBounds(b, { paddingTopLeft: [30, 180], paddingBottomRight: [80, 240], maxZoom: 17 });
+    function fit() {
+      follow = false;
+      if (landscapeNav()) map.fitBounds(b, { paddingTopLeft: [380, 30], paddingBottomRight: [90, 30], maxZoom: 17 });
+      else map.fitBounds(b, { paddingTopLeft: [30, 180], paddingBottomRight: [80, 240], maxZoom: 17 });
+    }
+    if (mode3d) { set3D(false); setOverview(true); setTimeout(fit, 150); }   // 3D und Streckenansicht schließen sich aus
+    else { setOverview(true); fit(); }
   });
+  var overviewOn = false;
+  function setOverview(on) { overviewOn = on; $('navOverview').classList.toggle('on', on); $('navOverview').setAttribute('aria-pressed', String(on)); }
+  map.on('dragstart', function () { if (overviewOn) setOverview(false); });
   $('nbShare').addEventListener('click', function () { openNavPanel(); $('nvShareActive').click(); });
   $('nvPanelClose').addEventListener('click', function () { document.body.classList.remove('navpanel'); layout3D(); });
 
@@ -7875,6 +7884,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     $('zoom3d').classList.toggle('hidden', !on);
     HANDLERS_3D.forEach(function (h) { if (map[h]) map[h][on ? 'disable' : 'enable'](); });   // Verschieben/Zoomen per Finger passt nicht zur geneigten Karte
     if (on) {
+      if (overviewOn) setOverview(false);
       follow = true; map.closePopup(); closeMapMenu();
       wrap3d.style.setProperty('--k', (1 / Math.cos(TILT_3D * Math.PI / 180)).toFixed(3));
       layout3D();
@@ -8834,7 +8844,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-9';
+  var APP_VERSION = '2026-12-04-10';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
