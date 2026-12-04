@@ -1062,6 +1062,7 @@
   :where(#momUI, .momov, #momPickBar) button { width: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; font-weight: inherit; cursor: pointer; }
   :where(.momov) textarea, :where(.momov) input { margin: 0; font: inherit; }
   #momUI .hidden, .momov .hidden, #momPickBar.hidden, .momov.hidden, #momUI.hidden { display: none !important; }
+  body.cleanmap .limitbox, body.cleanmap .camchip, body.cleanmap .legend, body.cleanmap #condLegend { display: none !important; }
   body.momon #panel, body.momon .menubtn, body.momon .menu, body.momon .brandpill, body.momon .legend, body.momon .camchip, body.momon .limitbox, body.momon #view3dBtn, body.momon #zoom3d, body.momon .leaflet-control-zoom, body.momon #menuScrim, body.momon #pickBar { display: none !important; }
   body.momon .locbtn { left: auto; right: 22px; top: auto; bottom: calc(var(--momsh, 236px) + 92px); z-index: 1100; }
   #momUI { position: fixed; inset: 0; z-index: 1100; pointer-events: none; color: var(--h-ink, #111); }
@@ -4530,6 +4531,8 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
 
   function showScreen(t) {
     currentScreen = t;
+    cleanNow = t === 'Moments' || t === 'Stats' || t === 'Boards' || t === 'History';
+    document.body.classList.toggle('cleanmap', cleanNow); applyOverlays();
     if (nav) document.body.classList.add('navpanel');      // während der Navigation ist das Panel sonst ausgeblendet
     SCREENS.forEach(function (n) { $('tab' + n).classList.toggle('hidden', n !== t); });
     if (t === 'Moments') momOpen(); else if (momActive) momClose();
@@ -5503,8 +5506,9 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   $('sWorks').checked = ovPrefs.works; $('sSpeeds').checked = ovPrefs.speeds; $('sPoints').checked = ovPrefs.points; $('sPlaces').checked = ovPrefs.places;
 
   function refreshOverlays() { if (overlaysActive) { ov.fuel.refresh(); ov.signals.refresh(); ov.surface.refresh(); ov.works.refresh(); ov.speeds.refresh(); ov.points.refresh(); ov.places.refresh(); ov.cams.refresh(); } }
+  var cleanNow = false;   // Momente und Statistik: Karte ohne Ampeln, Tankstellen, Tempo-Anzeige
   function ovOn(key) {   // beim Navigieren (aufgeräumt) bleiben nur Tankstellen und Ampeln an
-    if (!overlaysActive || !ovPrefs[key]) return false;
+    if (!overlaysActive || !ovPrefs[key] || cleanNow) return false;
     if (nav && navClean) return key === 'fuel' || key === 'signals';
     return true;
   }
@@ -8642,7 +8646,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-1';
+  var APP_VERSION = '2026-12-04-2';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
