@@ -1399,6 +1399,9 @@
   #qrShow .qrscode { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 26px; letter-spacing: .18em; }
   #qrShow small { font-size: 13px; color: var(--h-mut); text-align: center; }
   #qrShow button { width: 100%; height: 48px; margin: 4px 0 0; border: 0; border-radius: 14px; background: var(--h-navi); color: #fff; font-size: 15px; font-weight: 700; }
+  /* Statistik/Rangliste/Historie: Karte ohne Zoom- und 3D-Knöpfe, Standort-Knopf wie auf der Startseite */
+  body.modal-open #smCollapse, body.modal-open .leaflet-control-zoom, body.modal-open #view3dBtn, body.modal-open #zoom3d { display: none !important; }
+  body.modal-open #locBtn { left: auto; right: 16px; top: calc(76px + env(safe-area-inset-top, 0px)); bottom: auto; width: 52px; height: 52px; border-radius: 16px; box-shadow: 0 4px 14px rgba(17, 24, 39, .22); font-size: 24px; color: var(--ink); background: var(--h-card); }
 </style>
 </head>
 <body class="booting">
@@ -7012,6 +7015,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-selected', String(btns[i].getAttribute('data-st') === t));
   }
   function smBack() {
+    if ($('statsModal').classList.contains('collapsed')) { setStatsCollapsed(false); return; }   // eingeklappt: Zurück klappt wieder auf
     if (currentScreen === 'Boards' && boardView === 'Track') { setStatsCollapsed(false); showBoardTab('Tracks'); }
     else if (currentScreen === 'History' && histView === 'Detail') { setStatsCollapsed(false); histOpen(); }
     else showScreen('Home');
@@ -8646,7 +8650,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-2';
+  var APP_VERSION = '2026-12-04-3';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
