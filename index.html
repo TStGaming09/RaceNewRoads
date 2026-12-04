@@ -1441,6 +1441,12 @@
   /* Einstellungen: Update- und Spenden-Knopf im orangen Design */
   #tabSettings #reloadApp { background: transparent; color: var(--h-ink); border: 2px solid #ff8601; border-radius: 16px; height: 52px; font-size: 15px; font-weight: 700; box-shadow: none; }
   #tabSettings .donate .btnlink { display: flex; align-items: center; justify-content: center; gap: 8px; height: 56px; border-radius: 18px; background: #ff8601; color: #111; font-size: 16px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 22px rgba(255, 134, 1, .28); }
+  #tabSettings .reloadmsg { margin: 10px 4px 0; padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 600; line-height: 1.4; background: var(--h-card); border: 1px solid var(--h-line); color: var(--h-ink); }
+  #tabSettings .reloadmsg.hidden { display: none; }
+  #tabSettings .reloadmsg.ok { background: rgba(34, 197, 94, .14); border-color: rgba(34, 197, 94, .45); color: #16a34a; }
+  :root[data-theme="dark"] #tabSettings .reloadmsg.ok { color: #4ade80; }
+  #tabSettings .reloadmsg.new { background: var(--h-prof); border-color: #ff8601; color: var(--h-prof-sub); }
+  #tabSettings .reloadmsg.err { background: rgba(248, 113, 113, .12); border-color: rgba(248, 113, 113, .5); color: #f87171; }
 </style>
 </head>
 <body class="booting">
@@ -2201,6 +2207,7 @@
         <h3>Über die App</h3>
       <p class="hint">Version: <strong id="appVersion"></strong></p>
       <button id="reloadApp" class="ghost wide" type="button">Neueste Version laden</button>
+      <p id="reloadMsg" class="reloadmsg hidden" role="status" aria-live="polite"></p>
       <p class="hint">Fehlt etwas, das es schon geben müsste? Dann läuft bei dir vermutlich noch eine ältere Version aus dem Zwischenspeicher. Der Knopf holt die aktuelle Datei vom Server und lädt die Seite neu. Er sagt dir auch, wenn du schon die neueste hast.</p>
       </section>
       <div class="donate setgrp" data-s="projekt unterstützen kaffee buy me a coffee spende">
@@ -8736,21 +8743,23 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-5';
+  var APP_VERSION = '2026-12-04-6';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
-    var btn = $('reloadApp'); btn.disabled = true;
+    var btn = $('reloadApp'), msg = $('reloadMsg'); btn.disabled = true;
+    function say(txt, kind) { msg.textContent = txt; msg.className = 'reloadmsg ' + (kind || ''); }
+    say('Prüfe auf neue Version …', 'wait');
     // cache: 'reload' umgeht den Zwischenspeicher des Browsers und erneuert ihn; danach lädt die normale Seite die neue Datei
     fetch(location.origin + location.pathname, { cache: 'reload' })
       .then(function (r) { return r.text(); })
       .then(function (txt) {
         var m = /APP_VERSION = '([^']+)'/.exec(txt);
-        if (m && m[1] === APP_VERSION) { btn.disabled = false; setStatus('Du hast schon die neueste Version (' + APP_VERSION + ').', 'ok'); return; }
-        setStatus('Neue Version ' + (m ? m[1] : '(ältere Datei auf dem Server)') + ' gefunden, die Seite lädt neu …', 'ok');
+        if (m && m[1] === APP_VERSION) { btn.disabled = false; say('✓ Du hast die neueste Version (' + APP_VERSION + ').', 'ok'); return; }
+        say('Neue Version ' + (m ? m[1] : '(ältere Datei auf dem Server)') + ' gefunden, die Seite lädt neu …', 'new');
         setTimeout(function () { location.reload(); }, 400);
       })
-      .catch(function () { btn.disabled = false; setStatus('Keine Verbindung zum Server. Bitte später erneut versuchen.', 'warn'); });
+      .catch(function () { btn.disabled = false; say('Keine Verbindung zum Server. Bitte später erneut versuchen.', 'err'); });
   }
   $('reloadApp').addEventListener('click', reloadLatest);
 
