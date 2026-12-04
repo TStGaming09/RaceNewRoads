@@ -4201,7 +4201,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
 
   // Ergebnisse immer nach Nähe: Treffer aus der Umgebung zuerst, Adresssuche zuerst im Umkreis, erst dann weltweit
   function nomiSearch(q, c, bounded) {
-    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=de&q=' + encodeURIComponent(q) +
+    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&accept-language=de&q=' + encodeURIComponent(q) +
       '&viewbox=' + [c.lng - 0.5, c.lat + 0.35, c.lng + 0.5, c.lat - 0.35].map(function (x) { return x.toFixed(4); }).join(',') + (bounded ? '&bounded=1' : '');
     return fetch(url).then(function (r) { return r.json(); });
   }
@@ -4221,12 +4221,13 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     function show() {
       if (picked || myToken !== searchToken) return;
       var c2 = c, items = pois.map(function (it) { return { lat: it.lat, lng: it.lng, label: it.name + (it.extra ? ', ' + it.extra : ''), d: it.d, poi: true }; });
-      var rest = (addrs || []).map(function (x) { return { lat: +x.lat, lng: +x.lon, label: x.display_name, d: dist(c2.lat, c2.lng, +x.lat, +x.lon) }; }).sort(function (x, y) { return x.d - y.d; });
+      var rest = (addrs || []).map(function (x) { return { lat: +x.lat, lng: +x.lon, label: x.display_name, ttl: nomiTitle(x), sub: nomiSub(x), d: dist(c2.lat, c2.lng, +x.lat, +x.lon) }; }).sort(function (x, y) { return x.d - y.d; });
       items = friendHits(q).concat(items, rest);
       ul.classList.remove('hidden');
       fillList(ul, items.map(function (x) {
         var li = el('li', 'click');
         if (x.friend) { var fo = others[x.friend]; li.className = 'click fr'; li.appendChild(avatarNode(fo.avatar, fo.name, fo.color, 34)); li.appendChild(navTxt(x.label, 'Freund · ' + fmtDist(x.d) + ' entfernt')); }
+        else if (x.ttl) { var nx = navTxt(x.ttl, x.sub, fmtDist(x.d)); li.appendChild(nx); }
         else li.appendChild(navTxt(x.label, null, fmtDist(x.d)));
         li.addEventListener('click', function () {
           picked = true; ul.classList.add('hidden');
@@ -4245,6 +4246,13 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     var cap = new Promise(function (res) { setTimeout(function () { res([]); }, 12000); });
     Promise.race([near, cap]).then(function (l) { if (l && l.length) { pois = l; show(); } }).catch(function () {});
   });
+  function nomiPlace(x) { var a = x.address || {}; return a.city || a.town || a.village || a.municipality || a.suburb || a.county || ''; }
+  function nomiStreet(x) { var a = x.address || {}; return a.road ? a.road + (a.house_number ? ' ' + a.house_number : '') : ''; }
+  function nomiTitle(x) { var st = nomiStreet(x); return x.name || st || ''; }
+  function nomiSub(x) {
+    var st = nomiStreet(x), pl = nomiPlace(x);
+    return [x.name && st ? st : '', pl].filter(Boolean).join(', ');
+  }
   function navTxt(label, sub, dist) {
     var x = el('span', 'nvrx'), p = String(label || '').split(', ');
     if (p.length > 1 && /^\d+[a-z]?$/i.test(p[0])) p = [p[1] + ' ' + p[0]].concat(p.slice(2));
@@ -8826,7 +8834,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-8';
+  var APP_VERSION = '2026-12-04-9';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
