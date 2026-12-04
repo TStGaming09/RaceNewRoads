@@ -494,8 +494,8 @@
   /* ===== Design: Einstellungen, Nachrichten, Freunde, Zielsuche ===== */
   :root { --h-bg: #f4f4f5; --h-ink: #111111; --h-seg: #ffffff; --h-sw-off: #c4c4cc; }
   :root[data-theme="dark"] { --h-bg: #0b0c10; --h-ink: #f3f4f6; --h-seg: #2e323a; --h-sw-off: #3a3e47; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #raceCreate):not(.hidden)) { background: var(--h-bg); color: var(--h-ink); border-radius: 28px 28px 0 0; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #raceCreate):not(.hidden)) .screenhead { background: var(--h-bg); }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #raceCreate):not(.hidden)) { background: var(--h-bg); color: var(--h-ink); border-radius: 28px 28px 0 0; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #raceCreate):not(.hidden)) .screenhead { background: var(--h-bg); }
   /* Kopfzeile: Zurück-Pfeil + Titel im Design-Stil */
   #screenHead #backBtn { width: 44px; height: 44px; padding: 0; margin: 0; font-size: 0; border-radius: 14px; background: transparent; color: var(--h-ink); box-shadow: none; display: flex; align-items: center; justify-content: center; flex: none; }
   #screenHead #backBtn::before { content: ''; width: 22px; height: 22px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -590,17 +590,17 @@
   #tabFriends h3, #tabNavi h4.nvsec, #tabNavi .nvfriends { border: 0; }
   #tabNavi .nvfriends li:has(.empty) .empty { color: var(--h-mut); font-size: .85rem; }
   /* ===== Vollbild wie im Designplan ===== */
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabNavi.searchview):not(.hidden)) {
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) {
     position: fixed; inset: 0; left: 0; right: 0; bottom: 0; max-width: none; max-height: none; margin: 0; width: auto;
     border-radius: 0; box-shadow: none; z-index: 1250; overflow-y: auto; -webkit-overflow-scrolling: touch;
     background: var(--h-bg); color: var(--h-ink);
     padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
   }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabNavi.searchview):not(.hidden)) > .status { margin-bottom: 4px; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabNavi.searchview):not(.hidden)) .screenhead { top: calc(-14px - env(safe-area-inset-top, 0px)); padding-top: calc(14px + env(safe-area-inset-top, 0px)); margin-top: 0; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) > .status { margin-bottom: 4px; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) .screenhead { top: calc(-14px - env(safe-area-inset-top, 0px)); padding-top: calc(14px + env(safe-area-inset-top, 0px)); margin-top: 0; }
   #tabChats #chThread:not(.hidden) { display: flex; flex-direction: column; }
   #tabChats .hidden { display: none !important; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabNavi.searchview):not(.hidden)) > .status #collapseBtn { display: none !important; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) > .status #collapseBtn { display: none !important; }
   body:not(.hudon) .panel:has(#mainView:not(.hidden) #tabNotifications:not(.hidden)) .screenhead { background: var(--h-bg); }
   /* Benachrichtigungen im Nachrichten-Stil */
   #tabNotifications { color: var(--h-ink); }
@@ -1310,7 +1310,7 @@
   #qrOv p { position: relative; margin: 0; color: #fff; font-size: 15px; font-weight: 600; text-align: center; padding: 0 24px; }
   #qrOv button { position: relative; width: auto; margin: 0; height: 48px; padding: 0 22px; border: 0; border-radius: 16px; background: #fff; color: #111; font-size: 15px; font-weight: 700; }
   /* Vollbild-Bildschirme: keine eigene Statuszeile oben */
-  .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #raceCreate):not(.hidden)) > .status { display: none; }
+  .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #raceCreate):not(.hidden)) > .status { display: none; }
   /* ===== Neues Rennen (Design RennenNeu) ===== */
   #raceCreate { display: flex; flex-direction: column; gap: 20px; padding: 4px 0 8px; }
   #raceCreate.hidden { display: none; }
@@ -1355,6 +1355,49 @@
   #raceCreate .rnrules svg { flex: none; color: #ff8601; }
   #raceCreate .rnrules div { display: flex; flex-direction: column; gap: 4px; }
   #raceCreate .rnrules b { font-size: 14px; font-weight: 700; color: var(--h-prof-sub); } #raceCreate .rnrules span { font-size: 13px; line-height: 1.45; color: var(--h-ink); }
+  /* ===== Rennlobby (Design Lobby) ===== */
+  #raceDetail #rdLobby { display: flex; flex-direction: column; gap: 20px; padding-bottom: 8px; }
+  #raceDetail #rdLobby.hidden, #raceDetail #rdOld.hidden { display: none; }
+  .rlbhead { display: flex; flex-direction: column; gap: 10px; }
+  .rlbchips { display: flex; align-items: center; gap: 8px; } .rlbchips.wrap { flex-wrap: wrap; gap: 6px; }
+  .rlbchip { height: 28px; padding: 0 10px; border-radius: 14px; background: var(--h-seg-in, rgba(128, 128, 140, .18)); color: var(--h-ink); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .rlbchip.lob { background: var(--h-prof); color: var(--h-prof-sub); } .rlbchip.lob i { width: 8px; height: 8px; border-radius: 50%; background: #ff8601; display: block; }
+  .rlbhead h2 { margin: 0; font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 34px; line-height: 1; color: var(--h-ink); word-break: break-word; }
+  .rlbsub { font-size: 15px; color: var(--h-mut); } .rlbnote { font-size: 13px; color: var(--h-mut); }
+  .rlbcode { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .rlbcap { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  .rlbtiles { display: flex; gap: 6px; }
+  .rlbtiles span { flex: 1; height: 56px; border-radius: 14px; background: var(--h-seg-in, rgba(128, 128, 140, .18)); display: flex; align-items: center; justify-content: center; font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 28px; color: var(--h-ink); }
+  .rlbbtns { display: flex; gap: 8px; }
+  .rlbbtns button { flex: 1; width: auto; margin: 0; height: 44px; padding: 0 4px; border: 1px solid var(--h-line); border-radius: 12px; background: transparent; color: var(--h-ink); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: none; }
+  .rlbsec { display: flex; flex-direction: column; gap: 10px; } .rlbsec.hidden { display: none; }
+  .rlbsec h4 { margin: 0 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  .rlbsech { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 0 0; }
+  .rlblink { width: auto; margin: 0; padding: 0; border: 0; background: transparent; color: #ff8601; font-size: 14px; font-weight: 600; box-shadow: none; }
+  ul.rlbcard { list-style: none; margin: 0; padding: 0; background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; overflow: hidden; }
+  .rlbcard li.rlbrow { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 14px; border-bottom: 1px solid var(--h-line); }
+  .rlbcard li.rlbrow:last-child { border-bottom: 0; }
+  .rlbav { flex: none; border: 3px solid var(--h-line); box-sizing: border-box; border-radius: 50%; }
+  .rlbav.on { border-color: #22c55e; }
+  .rlbnm { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; color: var(--h-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rlbyou { font-weight: 400; color: var(--h-mut); }
+  .rlbtag { height: 28px; padding: 0 10px; border-radius: 14px; background: var(--h-seg-in, rgba(128, 128, 140, .18)); color: var(--h-mut); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .rlbtag.host { background: var(--h-prof); color: var(--h-prof-sub); } .rlbtag.ok { background: rgba(34, 197, 94, .16); color: #16a34a; }
+  :root[data-theme="dark"] .rlbtag.ok { color: #4ade80; }
+  .rlbinv { width: auto; margin: 0; height: 40px; padding: 0 16px; border: 2px solid #ff8601; border-radius: 12px; background: transparent; color: var(--h-ink); font-size: 14px; font-weight: 700; box-shadow: none; }
+  .rlbbar { position: sticky; bottom: -14px; margin: 0 -16px -14px; padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--h-bg); border-top: 1px solid var(--h-line); display: flex; flex-direction: column; gap: 6px; }
+  .rlbbar:empty { display: none; }
+  .rlbgo { width: 100%; height: 64px; margin: 0; border: 0; border-radius: 20px; background: #ff8601; color: #111; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: none; }
+  .rlbgo span { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 22px; }
+  .rlbtxt { width: 100%; height: 44px; margin: 0; border: 0; background: transparent; color: var(--h-ink); font-size: 15px; font-weight: 700; box-shadow: none; } .rlbtxt.red { color: #f87171; }
+  #qrShow { position: fixed; inset: 0; z-index: 1900; background: rgba(0, 0, 0, .65); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  #qrShow.hidden { display: none; }
+  #qrShow .qrcard { width: 100%; max-width: 330px; background: var(--h-card); color: var(--h-ink); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  #qrShow .qrcard b { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 22px; text-align: center; }
+  #qrShow canvas { width: 264px; height: 264px; max-width: 100%; border-radius: 16px; background: #fff; }
+  #qrShow .qrscode { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 26px; letter-spacing: .18em; }
+  #qrShow small { font-size: 13px; color: var(--h-mut); text-align: center; }
+  #qrShow button { width: 100%; height: 48px; margin: 4px 0 0; border: 0; border-radius: 14px; background: var(--h-navi); color: #fff; font-size: 15px; font-weight: 700; }
 </style>
 </head>
 <body class="booting">
@@ -1586,14 +1629,36 @@
       </div>
 
       <div id="raceDetail" class="hidden">
-        <div class="row between"><span></span><span class="pill" id="rdStatus"></span></div>
-        <h3 id="rdName" style="margin-top:12px"></h3>
-        <div id="rdTimer" class="timer">–</div>
-        <p id="rdInfo" class="hint" style="text-align:center"></p>
-        <div class="row" style="margin-top:12px"><span class="code" id="rdCode"></span><button id="rdShare" class="ghost" type="button">Teilen</button></div>
-        <ul id="rdMembers" class="list" style="margin-top:12px"></ul>
-        <div id="rdInviteBox" class="hidden"><h3>Freunde einladen</h3><ul id="rdInviteList" class="list"></ul></div>
-        <div id="rdActions"></div>
+        <div id="rdLobby" class="hidden">
+          <div class="rlbhead">
+            <div class="rlbchips"><span class="rlbchip lob"><i></i>Lobby</span><span id="rlbCount" class="rlbchip"></span></div>
+            <h2 id="rlbName"></h2>
+            <span id="rlbSub" class="rlbsub"></span>
+            <div id="rlbMeta" class="rlbchips wrap"></div>
+            <span id="rlbNote" class="rlbnote"></span>
+          </div>
+          <section class="rlbcode" aria-label="Beitrittscode">
+            <span class="rlbcap">Code zum Beitreten</span>
+            <div id="rlbTiles" class="rlbtiles" role="text"></div>
+            <div class="rlbbtns">
+              <button id="rlbCopy" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Kopieren</button>
+              <button id="rlbQr" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 11h3V8M13 8h3v3M8 16h3M14 14h2v2"/></svg>QR-Code</button>
+              <button id="rdShare" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Teilen</button>
+            </div>
+          </section>
+          <section class="rlbsec"><h4>Teilnehmer</h4><ul id="rlbMembers" class="rlbcard"></ul></section>
+          <section id="rdInviteBox" class="rlbsec hidden"><div class="rlbsech"><h4>Freunde einladen</h4><button id="rlbAll" class="rlblink" type="button">Alle einladen</button></div><ul id="rdInviteList" class="rlbcard"></ul></section>
+          <div id="rlbBar" class="rlbbar"></div>
+        </div>
+        <div id="rdOld">
+          <div class="row between"><span></span><span class="pill" id="rdStatus"></span></div>
+          <h3 id="rdName" style="margin-top:12px"></h3>
+          <div id="rdTimer" class="timer">–</div>
+          <p id="rdInfo" class="hint" style="text-align:center"></p>
+          <div class="row" style="margin-top:12px"><span class="code" id="rdCode"></span></div>
+          <ul id="rdMembers" class="list" style="margin-top:12px"></ul>
+          <div id="rdActions"></div>
+        </div>
       </div>
     </div>
 
@@ -2114,6 +2179,7 @@
   <input id="momFile" type="file" accept="image/*,video/*" multiple hidden>
 </div>
 
+<div id="qrShow" class="hidden" role="dialog" aria-modal="true" aria-label="QR-Code des Rennens"><div class="qrcard"><b id="qrsName"></b><canvas id="qrsCanvas" width="264" height="264"></canvas><span id="qrsCode" class="qrscode"></span><small>Scannen, um dem Rennen beizutreten</small><button id="qrsClose" type="button">Schließen</button></div></div>
 <div id="qrOv" class="hidden" role="dialog" aria-modal="true" aria-label="QR-Code scannen"><video id="qrVideo" playsinline muted></video><div class="qrframe"></div><p id="qrMsg">Halte die Kamera auf den QR-Code des Rennens.</p><button id="qrCancel" type="button">Abbrechen</button></div>
 <div id="momPickBar" class="hidden"><span>Tippe auf die Karte, um den Ort zu wählen.</span><button id="momPickCancel" type="button">Abbrechen</button></div>
 
@@ -3118,7 +3184,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   function showRaceView(v) {
     raceView = v;
     ['List', 'Create', 'Detail'].forEach(function (n) { $('race' + n).classList.toggle('hidden', n !== v); });
-    $('tabRace').classList.toggle('listview', v === 'List'); updateLive();
+    $('tabRace').classList.toggle('listview', v === 'List'); if (v !== 'Detail') $('tabRace').classList.remove('lobbyview'); updateLive();
     if (currentScreen === 'Race') $('screenTitle').textContent = v === 'Create' ? 'Neues Rennen' : TITLES.Race;
     if (v === 'Create') { rnSavedOpen = false; rnSync(); }
   }
@@ -3217,6 +3283,81 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     Array.prototype.forEach.call(document.querySelectorAll('#raceActive [data-st]'), function (n) { n.textContent = rlElapsed(n.getAttribute('data-st')); });
   }, 1000);
   $('rlHist').addEventListener('click', function () { showScreen('History'); });
+
+  // ----- Minimaler QR-Code-Generator (Byte-Modus, Korrekturstufe M, Version 1-10) -----
+  var QR = (function () {
+    var ECW = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];           // EC-Wörter pro Block (M)
+    var NB = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];                       // Blockanzahl (M)
+    var EXP = [], LOG = [];
+    (function () { var x = 1; for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; } for (i = 255; i < 512; i++) EXP[i] = EXP[i - 255]; })();
+    function gmul(a, b) { return a && b ? EXP[LOG[a] + LOG[b]] : 0; }
+    function rsGen(n) { var p = [1]; for (var i = 0; i < n; i++) { var q = new Array(p.length + 1).fill(0); for (var j = 0; j < p.length; j++) { q[j] ^= p[j]; q[j + 1] ^= gmul(p[j], EXP[i]); } p = q; } return p; }
+    function rsEnc(data, n) { var g = rsGen(n), r = new Array(n).fill(0); data.forEach(function (d) { var f = d ^ r.shift(); r.push(0); for (var i = 0; i < n; i++) r[i] ^= gmul(g[i + 1], f); }); return r; }
+    function rawModules(v) { var r = (16 * v + 128) * v + 64; if (v >= 2) { var a = Math.floor(v / 7) + 2; r -= (25 * a - 10) * a - 55; if (v >= 7) r -= 36; } return r; }
+    function dataCap(v) { return Math.floor(rawModules(v) / 8) - ECW[v] * NB[v]; }
+    function encode(text) {
+      var bytes = unescape(encodeURIComponent(text)).split('').map(function (c) { return c.charCodeAt(0); });
+      var v = 1; while (v <= 10 && dataCap(v) < bytes.length + 2) v++;
+      if (v > 10) return null;
+      var bits = [];
+      function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+      put(4, 4); put(bytes.length, 8); bytes.forEach(function (b) { put(b, 8); });
+      var cap = dataCap(v) * 8; put(0, Math.min(4, cap - bits.length)); while (bits.length % 8) bits.push(0);
+      for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+      var data = []; for (var i = 0; i < bits.length; i += 8) { var b = 0; for (var k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; data.push(b); }
+      var nb = NB[v], total = Math.floor(rawModules(v) / 8), short = nb - total % nb, bl = Math.floor(total / nb) - ECW[v], blocks = [], ecs = [], pos = 0;
+      for (i = 0; i < nb; i++) { var len = bl + (i < short ? 0 : 1); var d = data.slice(pos, pos + len); pos += len; blocks.push(d); ecs.push(rsEnc(d, ECW[v])); }
+      var out = [], maxd = bl + 1;
+      for (i = 0; i < maxd; i++) blocks.forEach(function (bk) { if (i < bk.length) out.push(bk[i]); });
+      for (i = 0; i < ECW[v]; i++) ecs.forEach(function (e) { out.push(e[i]); });
+      var n = v * 4 + 17, M = [], F = [];
+      for (i = 0; i < n; i++) { M.push(new Array(n).fill(false)); F.push(new Array(n).fill(false)); }
+      function set(x, y, val) { M[y][x] = val; F[y][x] = true; }
+      function finder(cx, cy) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var xx = cx + dx, yy = cy + dy; if (xx < 0 || yy < 0 || xx >= n || yy >= n) continue; var dd = Math.max(Math.abs(dx), Math.abs(dy)); set(xx, yy, dd !== 2 && dd !== 4); } }
+      finder(3, 3); finder(n - 4, 3); finder(3, n - 4);
+      for (i = 8; i < n - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+      if (v >= 2) {
+        var na = Math.floor(v / 7) + 2, st = v === 32 ? 26 : Math.ceil((v * 4 + 4) / (na * 2 - 2)) * 2, ap = [6];
+        for (i = na - 1; i >= 1; i--) ap.splice(1, 0, 6 + (na - 1 - i) * 0); ap = [6]; for (i = na - 2; i >= 0; i--) ap.push(n - 7 - i * st);
+        ap.forEach(function (ax, ia) { ap.forEach(function (ay, ib) {
+          if ((ia === 0 && ib === 0) || (ia === 0 && ib === ap.length - 1) || (ia === ap.length - 1 && ib === 0)) return;
+          for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+        }); });
+      }
+      for (i = 0; i < 9; i++) { F[8][i] = true; F[i][8] = true; }
+      for (i = 0; i < 8; i++) { F[8][n - 1 - i] = true; F[n - 1 - i][8] = true; }
+      set(8, n - 8, true);
+      if (v >= 7) { var rem = v; for (i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25); var vb = (v << 12) | rem;
+        for (i = 0; i < 18; i++) { var bt = ((vb >>> i) & 1) === 1, a = n - 11 + i % 3, bb = Math.floor(i / 3); set(a, bb, bt); set(bb, a, bt); } }
+      var bi = 0, up = true;
+      for (var x = n - 1; x >= 1; x -= 2) { if (x === 6) x = 5;
+        for (var t = 0; t < n; t++) { var y = up ? n - 1 - t : t;
+          for (var c = 0; c < 2; c++) { var xx = x - c; if (F[y][xx]) continue; M[y][xx] = bi < out.length * 8 ? ((out[bi >>> 3] >>> (7 - (bi & 7))) & 1) === 1 : false; bi++; } }
+        up = !up; }
+      var masks = [function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; }, function (x, y) { return x % 3 === 0; }, function (x, y) { return (x + y) % 3 === 0; },
+        function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; }, function (x, y) { return x * y % 2 + x * y % 3 === 0; },
+        function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; }, function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }];
+      function fmt(m) { var d = m << 10, r = d; for (var k = 14; k >= 10; k--) if ((r >>> k) & 1) r ^= 0x537 << (k - 10); var f = ((m << 10) | (r & 0x3FF)) ^ 0x5412; 
+        function sb(x2, y2, bt) { M[y2][x2] = bt; }
+        for (var k2 = 0; k2 <= 5; k2++) sb(8, k2, ((f >>> k2) & 1) === 1); sb(8, 7, ((f >>> 6) & 1) === 1); sb(8, 8, ((f >>> 7) & 1) === 1); sb(7, 8, ((f >>> 8) & 1) === 1);
+        for (k2 = 9; k2 < 15; k2++) sb(14 - k2, 8, ((f >>> k2) & 1) === 1);
+        for (k2 = 0; k2 < 8; k2++) sb(n - 1 - k2, 8, ((f >>> k2) & 1) === 1); for (k2 = 8; k2 < 15; k2++) sb(8, n - 15 + k2, ((f >>> k2) & 1) === 1); M[n - 8][8] = true; }
+      function penalty() { var p = 0, r, c, k, run;
+        for (var dir = 0; dir < 2; dir++) for (r = 0; r < n; r++) { run = 1; for (c = 1; c < n; c++) { var a1 = dir ? M[c][r] : M[r][c], a0 = dir ? M[c - 1][r] : M[r][c - 1]; if (a1 === a0) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
+        for (r = 0; r < n - 1; r++) for (c = 0; c < n - 1; c++) if (M[r][c] === M[r][c + 1] && M[r][c] === M[r + 1][c] && M[r][c] === M[r + 1][c + 1]) p += 3;
+        var dk = 0; for (r = 0; r < n; r++) for (c = 0; c < n; c++) if (M[r][c]) dk++; p += Math.floor(Math.abs(dk * 20 - n * n * 10) / (n * n)) * 10; return p; }
+      var best = 0, bestP = 1e9;
+      for (var m = 0; m < 8; m++) {
+        for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (!F[y][x]) M[y][x] = M[y][x] !== masks[m](x, y);
+        fmt(m); var pn = penalty(); if (pn < bestP) { bestP = pn; best = m; }
+        for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (!F[y][x]) M[y][x] = M[y][x] !== masks[m](x, y);
+      }
+      for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (!F[y][x]) M[y][x] = M[y][x] !== masks[best](x, y);
+      fmt(best);
+      return M;
+    }
+    return { encode: encode };
+  })();
 
   // ----- QR-Code eines Rennens scannen -----
   var qrStream = null, qrTimer = null;
@@ -3550,17 +3691,76 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       li.appendChild(el('span', 'ago', txt));
       return li;
     }), 'Noch niemand dabei.');
+    var lob = r.status === 'lobby';
+    $('rdLobby').classList.toggle('hidden', !lob); $('rdOld').classList.toggle('hidden', lob);
+    $('tabRace').classList.toggle('lobbyview', lob && raceView === 'Detail');
+    if (lob) renderLobby(r, mine, isCreator);
     renderActions(r, mine, isCreator);
     renderInviteList(false);
     updateTimer();
   }
 
+  // ----- Lobby (neues Design) -----
+  var RLB_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+  function raceLink(r) { return location.origin + location.pathname + '?race=' + r.code; }
+  function renderLobby(r, mine, isCreator) {
+    var live = raceMembers.filter(function (m) { return m.status !== 'declined'; });
+    var joined = live.filter(function (m) { return m.status === 'joined'; }).length;
+    $('rlbCount').textContent = joined === live.length ? joined + ' dabei' : joined + ' von ' + live.length + ' dabei';
+    $('rlbName').textContent = r.name;
+    $('rlbSub').textContent = joined >= 2 ? 'Alle bereit? Dann los!' : 'Warte auf Mitfahrer …';
+    var free = r.start_lat == null, meta = $('rlbMeta'); meta.textContent = '';
+    meta.appendChild(el('span', 'rlbchip', free ? 'Freier Start' : 'Fester Start'));
+    if (!free) meta.appendChild(el('span', 'rlbchip', fmtDist(dist(r.start_lat, r.start_lng, r.finish_lat, r.finish_lng)) + ' Luftlinie'));
+    else if (myPos) meta.appendChild(el('span', 'rlbchip', fmtDist(dist(myPos.lat, myPos.lng, r.finish_lat, r.finish_lng)) + ' Luftlinie'));
+    meta.appendChild(el('span', 'rlbchip', (free ? 'Zielkreis ' : 'Kreis ') + r.radius + ' m'));
+    $('rlbNote').textContent = free ? 'Jeder startet dort, wo er gerade steht.' : 'Alle starten gemeinsam im Startkreis.';
+    var tiles = $('rlbTiles'); if (tiles.getAttribute('data-c') !== r.code) {
+      tiles.textContent = ''; tiles.setAttribute('data-c', r.code); tiles.setAttribute('aria-label', 'Code ' + r.code.split('').join(' '));
+      r.code.split('').forEach(function (ch) { tiles.appendChild(el('span', '', ch)); });
+    }
+    var ul = $('rlbMembers'); ul.textContent = '';
+    live.sort(function (x, y) { return (x.user_id === r.creator_id ? 0 : 1) - (y.user_id === r.creator_id ? 0 : 1) || (x.status === 'joined' ? 0 : 1) - (y.status === 'joined' ? 0 : 1); }).forEach(function (m) {
+      var info = pInfo(m.user_id), li = el('li', 'rlbrow');
+      var av = avatarNode(info.avatar, info.name, info.color, 48); av.classList.add('rlbav'); if (m.user_id === myId) av.style.borderColor = '#2563eb'; li.appendChild(av);
+      var nm = el('span', 'rlbnm', info.name); if (m.user_id === myId) nm.appendChild(el('span', 'rlbyou', ' (du)')); li.appendChild(nm);
+      var host = m.user_id === r.creator_id, b;
+      if (host) { b = el('span', 'rlbtag host', 'Host'); }
+      else if (m.status === 'joined') { b = el('span', 'rlbtag ok'); b.innerHTML = RLB_CHECK; b.appendChild(document.createTextNode('Dabei')); }
+      else b = el('span', 'rlbtag', 'Eingeladen …');
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function copyCode() {
+    if (!raceCur) return;
+    var done = function () { setStatus('Code kopiert: ' + raceCur.code, 'ok'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(raceCur.code).then(done, function () { setStatus('Code: ' + raceCur.code, 'ok'); });
+    else setStatus('Code: ' + raceCur.code, 'ok');
+  }
+  $('rlbCopy').addEventListener('click', copyCode);
+  function showRaceQr() {
+    if (!raceCur) return;
+    var M = QR.encode(raceLink(raceCur)); if (!M) { setStatus('Der QR-Code konnte nicht erzeugt werden.', 'err'); return; }
+    var cv = $('qrsCanvas'), g = cv.getContext('2d'), n = M.length, q = 2, cell = Math.floor(cv.width / (n + 2 * q)), off = Math.floor((cv.width - cell * n) / 2);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#000';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (M[y][x]) g.fillRect(off + x * cell, off + y * cell, cell, cell);
+    $('qrsName').textContent = raceCur.name; $('qrsCode').textContent = raceCur.code;
+    $('qrShow').classList.remove('hidden');
+  }
+  $('rlbQr').addEventListener('click', showRaceQr);
+  $('qrsClose').addEventListener('click', function () { $('qrShow').classList.add('hidden'); });
+  $('qrShow').addEventListener('click', function (e) { if (e.target === $('qrShow')) $('qrShow').classList.add('hidden'); });
+
   function renderActions(r, mine, isCreator) {
     var sig = [r.status, mine ? mine.status : '-', isCreator].join('|');
     if (sig === actionSig) return;
     actionSig = sig;
-    var box = $('rdActions'); box.textContent = '';
-    function add(label, cls, fn) { var b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', fn); box.appendChild(b); }
+    var lob = r.status === 'lobby', box = lob ? $('rlbBar') : $('rdActions'); $('rlbBar').textContent = ''; $('rdActions').textContent = '';
+    function add(label, cls, fn) {
+      var b = el('button', lob ? (cls === '' ? 'rlbgo' : cls === 'danger' ? 'rlbtxt' : 'rlbtxt' + (/Ablehnen|verlassen|löschen/.test(label) ? ' red' : '')) : cls, label); b.type = 'button';
+      if (lob && /^Los!/.test(label)) { b.textContent = ''; b.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>'; b.appendChild(el('span', '', label)); }
+      b.addEventListener('click', fn); box.appendChild(b);
+    }
     if (mine && mine.status === 'invited' && r.status === 'lobby') {
       add('Einladung annehmen', '', function () { respondInvite(true); });
       add('Ablehnen', 'ghost wide', function () { respondInvite(false); });
@@ -3588,10 +3788,10 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (!cands.length) { box.classList.add('hidden'); return; }
     box.classList.remove('hidden');
     fillList($('rdInviteList'), cands.map(function (id) {
-      var info = pInfo(id), li = el('li'); li.setAttribute('data-uid', id);
-      li.appendChild(avatarNode(info.avatar, info.name, info.color, 28));
-      li.appendChild(el('span', 'nm', info.name));
-      var b = el('button', '', 'Einladen'); b.type = 'button';
+      var info = pInfo(id), li = el('li', 'rlbrow'); li.setAttribute('data-uid', id);
+      var av = avatarNode(info.avatar, info.name, info.color, 44); av.classList.add('rlbav'); if (others[id]) av.classList.add('on'); li.appendChild(av);
+      li.appendChild(el('span', 'rlbnm', info.name));
+      var b = el('button', 'rlbinv', 'Einladen'); b.type = 'button';
       b.addEventListener('click', function () {
         db.from('race_members').insert({ race_id: raceCur.id, user_id: id }).then(function (res) {
           if (res.error) { setStatus('Einladen fehlgeschlagen: ' + res.error.message, 'err'); return; }
@@ -3601,7 +3801,17 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       li.appendChild(b);
       return li;
     }), '');
+    inviteCands = cands;
   }
+  var inviteCands = [];
+  $('rlbAll').addEventListener('click', function () {
+    if (!raceCur || !inviteCands.length) return;
+    var rows = inviteCands.map(function (id) { return { race_id: raceCur.id, user_id: id }; });
+    db.from('race_members').insert(rows).then(function (res) {
+      if (res.error) { setStatus('Einladen fehlgeschlagen: ' + res.error.message, 'err'); return; }
+      setStatus(rows.length + (rows.length === 1 ? ' Freund wurde' : ' Freunde wurden') + ' eingeladen.', 'ok'); refreshRace();
+    });
+  });
 
   function rpcThen(name, args, okMsg) {
     return db.rpc(name, args).then(function (res) {
@@ -3645,7 +3855,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
 
   $('rdShare').addEventListener('click', function () {
     if (!raceCur) return;
-    var url = location.origin + location.pathname + '?race=' + raceCur.code;
+    var url = raceLink(raceCur);
     var text = 'RaceNewRoads: Rennen „' + raceCur.name + '“ – Start und Ziel sind im Link. Code: ' + raceCur.code;
     if (navigator.share) navigator.share({ title: raceCur.name, text: text, url: url }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () { setStatus('Link kopiert.', 'ok'); });
@@ -3683,6 +3893,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       }
     } else if (r.status === 'finished' && !info) info = routesHint();
     $('rdInfo').textContent = info;
+    if (r.status === 'lobby' && r.start_lat != null && myPos && mine && mine.status === 'joined') $('rlbNote').textContent = info;
   }
 
   // ----- Zieldurchfahrt erkennen -----
@@ -8431,7 +8642,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-03-4';
+  var APP_VERSION = '2026-12-04-1';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
