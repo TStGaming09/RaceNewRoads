@@ -1028,6 +1028,7 @@
   body.hudon .limitspeed small { font-family: inherit; font-style: normal; font-size: 11px; font-weight: 500; color: #a1a1aa; opacity: 1; }
   body.hudon .limitspeed.over { background: #d11; }
   /* Kartenknöpfe rechts: 3D, Übersicht, Zentrieren als Stapel */
+  body:has(#mainView:not(.hidden) #chThread:not(.hidden)) #menuBtn, body:has(#mainView:not(.hidden) #chThread:not(.hidden)) #menu { display: none !important; }   /* Chat-Verlauf hat eine eigene Kopfzeile, das Profilmenü würde ihre Knöpfe überdecken */
   #navOverview { display: none; }
   #navOverview.on { background: #ff8601 !important; color: #111 !important; }
   body.hudon .locbtn, body.hudon #view3dBtn { position: absolute; left: auto !important; right: 14px !important; bottom: auto !important; width: 52px; height: 52px; border-radius: 0; background: #16181d; color: #f3f4f6; border: 0; border-bottom: 1px solid #2e323a; box-shadow: none; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
@@ -8844,7 +8845,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-10';
+  var APP_VERSION = '2026-12-04-11';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
