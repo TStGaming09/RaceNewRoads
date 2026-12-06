@@ -1646,6 +1646,101 @@
     #plSheet, #rvUI .rvsheet, #menu, #menu > *, .rlbrow, .rlbtag, #rlbCount, .plmk svg, #bdPodium .pbar, #bdPodium .bdring, #bdPodium .bdtop svg { animation: none !important; }
     button { transition: none; } #tabStats .stbar i, #stDonut circle { transition: none; }
   }
+  /* ===== Laufendes Rennen (Design: Live, Aufgeben, Beenden, Kein GPS, Aufgegeben) ===== */
+  body.liveon #panel, body.liveon .menubtn, body.liveon .menu, body.liveon .brandpill, body.liveon .legend, body.liveon .camchip, body.liveon .limitbox, body.liveon #view3dBtn, body.liveon #zoom3d, body.liveon .leaflet-control-zoom, body.liveon #menuScrim, body.liveon #pickBar, body.liveon #locBtn, body.liveon #statsModal, body.liveon #flagEdge { display: none !important; }
+  #liveUI { --lv-red: #dc2626; --lv-redt: #b91c1c; --lv-redbg: #fef2f2; --lv-redline: #fecaca; position: fixed; inset: 0; z-index: 1250; pointer-events: none; font-family: Inter, system-ui, sans-serif; color: var(--h-ink); }
+  :root[data-theme="dark"] #liveUI { --lv-redt: #f87171; --lv-redbg: #2a0f12; --lv-redline: #7f1d1d; }
+  #liveUI.hidden { display: none; }
+  #liveUI .hidden { display: none !important; }
+  #liveUI button { font-family: inherit; margin: 0; width: auto; box-shadow: none; cursor: pointer; }
+  .lvtop { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px; display: flex; gap: 8px; align-items: center; pointer-events: auto; }
+  .lvname { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-radius: 18px; background: var(--h-card); border: 1px solid var(--h-line); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+  .lvlive { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 13px; background: #ef4444; color: #fff; font-size: 12px; font-weight: 800; flex: none; }
+  .lvlive i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: lvblink 1.2s ease-in-out infinite; }
+  @keyframes lvblink { 50% { opacity: .35; } }
+  .lvtt { flex: 1; min-width: 0; font: italic 800 19px 'Exo 2', 'Segoe UI', system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lvcode { font-size: 12px; font-weight: 700; color: var(--h-mut); letter-spacing: .12em; }
+  .lvic { width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 16px; border: 1px solid var(--h-line); background: var(--h-card); color: var(--h-ink); font-size: 14px; font-weight: 800; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+  .lvsheet { position: absolute; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; background: var(--h-bg); border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; pointer-events: auto; box-sizing: border-box; max-height: 75vh; overflow-y: auto; }
+  .lvgrab { width: 40px; height: 5px; border-radius: 3px; background: var(--h-line); align-self: center; flex: none; }
+  .lvtimer { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .lvt { font: italic 800 64px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .lvt.sm { font-size: 44px; }
+  .lvgps { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--h-mut); }
+  .lvgps i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+  .lvalert { display: flex; gap: 12px; padding: 14px; border-radius: 18px; background: var(--lv-redbg); border: 1px solid var(--lv-redline); }
+  .lvalert > svg { flex: none; }
+  .lvalert > div { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .lvalert b { font-size: 15px; color: var(--lv-redt); }
+  .lvalert span { font-size: 13px; line-height: 1.45; }
+  .lvalert button { align-self: flex-start; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--h-seg); color: var(--h-ink); font-size: 13px; font-weight: 700; }
+  .lvnav { display: flex; align-items: center; gap: 12px; }
+  .lvarrow { width: 44px; height: 44px; flex: none; border-radius: 14px; background: #ff8601; display: flex; align-items: center; justify-content: center; }
+  .lvarrow svg { transition: transform .4s ease; }
+  .lvnd, .lvpl { display: flex; flex-direction: column; gap: 2px; }
+  .lvnd { flex: 1; min-width: 0; } .lvpl { align-items: flex-end; }
+  .lvnd > span:first-child, .lvpl > span:first-child { font-size: 12px; font-weight: 700; color: var(--h-mut); }
+  .lvbig { font: italic 800 34px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; }
+  .lvbig small { font-size: 16px; margin-left: 4px; font-weight: 800; }
+  .lvpl .lvbig small { color: var(--h-mut); margin: 0; }
+  .lvor { color: #ff8601; }
+  .lvrows { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 18px; overflow: hidden; }
+  .lvrows:empty { display: none; }
+  .lvrow { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 12px; border-bottom: 1px solid var(--h-line); }
+  .lvrow:last-child { border-bottom: 0; }
+  .lvrow.off { opacity: .6; }
+  .lvrow .lvav { flex: none; border-radius: 50%; overflow: hidden; }
+  .lvrow .lvav.me { box-shadow: 0 0 0 3px #ff8601; }
+  .lvrx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .lvrt { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; gap: 8px; }
+  .lvrt span { font-weight: 600; color: var(--h-mut); white-space: nowrap; }
+  .lvbar { height: 5px; border-radius: 3px; background: var(--h-line); overflow: hidden; }
+  .lvbar i { display: block; height: 5px; border-radius: 3px; transition: width .6s ease; }
+  .lvst { font-size: 11px; font-weight: 800; color: var(--h-mut); width: 64px; text-align: right; }
+  .lvacts { display: flex; gap: 8px; }
+  .lvgive { position: relative; overflow: hidden; flex: 1; height: 52px; border: 2px solid #f87171; border-radius: 16px; background: transparent; color: #f87171; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .15s ease; }
+  :root:not([data-theme="dark"]) #liveUI .lvgive { border-color: #dc2626; color: #dc2626; }
+  .lvgive.hold { transform: scale(.97); background: var(--lv-redbg); border-color: #dc2626; }
+  .lvfill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #dc2626; }
+  .lvgt { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.1; pointer-events: none; }
+  .lvgt small { font-size: 11px; font-weight: 500; opacity: .8; }
+  .lvgive.hold .lvgt { color: #fff; }
+  .lvend { height: 52px; padding: 0 16px; border: 1px solid var(--h-line); border-radius: 16px; background: var(--h-card); color: var(--h-ink); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .lvscrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); pointer-events: auto; display: flex; flex-direction: column; align-items: center; animation: anFade .25s ease both; }
+  .lvscrim.blur { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); justify-content: flex-start; padding-top: 190px; box-sizing: border-box; }
+  #lvHold { padding-top: 150px; box-sizing: border-box; background: rgba(0, 0, 0, .45); pointer-events: none; }
+  .lvcard { width: 250px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 22px; border-radius: 24px; background: var(--h-card); border: 1px solid var(--h-line); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); text-align: center; box-sizing: border-box; }
+  .lvring { position: relative; width: 84px; height: 84px; }
+  .lvring > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .lvh { font: italic 800 22px 'Exo 2', 'Segoe UI', system-ui, sans-serif; }
+  .lvcard small { font-size: 13px; color: var(--h-mut); line-height: 1.4; }
+  .lvdlg { width: calc(100% - 40px); max-width: 420px; background: var(--h-card); border: 1px solid var(--h-line); border-radius: 28px; padding: 24px 20px 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); animation: anSheet .4s cubic-bezier(.2, 1.15, .4, 1) both; }
+  .lvstop { width: 64px; height: 64px; border-radius: 20px; background: var(--lv-redbg); display: flex; align-items: center; justify-content: center; }
+  .lvdlg h2 { margin: 4px 0 0; font: italic 800 26px/1.1 'Exo 2', 'Segoe UI', system-ui, sans-serif; text-align: center; }
+  .lvdlg p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--h-mut); text-align: center; }
+  .lvwho { align-self: stretch; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 16px; background: var(--h-seg-in, rgba(128, 128, 140, .16)); }
+  .lvwho > span { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  .lvwho > div { display: flex; flex-direction: column; gap: 6px; }
+  .lvwr { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+  .lvwr b { flex: 1; font-weight: 700; } .lvwr em { font: italic 800 18px 'Exo 2', 'Segoe UI', system-ui, sans-serif; }
+  .lvred, .lvghost, .lvgo { align-self: stretch; height: 54px; border-radius: 16px; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .lvred { border: 0; background: #dc2626; color: #fff; margin-top: 4px; }
+  .lvghost { border: 1px solid var(--h-line); background: transparent; color: var(--h-ink); }
+  .lvgo { flex: 1.3; border: 0; background: #ff8601; color: #111; font-size: 15px; }
+  .lvscrim .lvacts .lvghost { flex: 1; font-size: 15px; align-self: auto; }
+  #lvGu { justify-content: flex-end; }
+  .lvgusheet { width: 100%; max-width: 560px; background: var(--h-bg); border-radius: 28px 28px 0 0; padding: 12px 18px calc(24px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 -10px 30px rgba(0, 0, 0, .5); animation: anSheet .5s cubic-bezier(.2, 1.15, .4, 1) both; max-height: 90vh; overflow-y: auto; }
+  .lvguh { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .lvguh > span:last-child { font-size: 14px; color: var(--h-mut); }
+  .lvguic { width: 72px; height: 72px; border-radius: 50%; background: var(--h-seg); color: var(--h-mut); display: flex; align-items: center; justify-content: center; }
+  .lvguh h2 { margin: 0; font: italic 800 30px 'Exo 2', 'Segoe UI', system-ui, sans-serif; }
+  .lvstats { display: flex; background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; }
+  .lvstats > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; }
+  .lvstats > i { width: 1px; background: var(--h-line); }
+  .lvstats b { font: italic 800 22px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; }
+  .lvstats span { font-size: 12px; color: var(--h-mut); }
+  .lvcap { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); padding: 0 4px; margin-bottom: -8px; }
+  @media (prefers-reduced-motion: reduce) { .lvlive i, .lvdlg, .lvgusheet, .lvscrim { animation: none !important; } .lvarrow svg, .lvbar i { transition: none; } }
 </style>
 </head>
 <body class="booting">
@@ -2443,6 +2538,45 @@
   <input id="momFile" type="file" accept="image/*,video/*" multiple hidden>
 </div>
 
+<div id="liveUI" class="hidden">
+  <div class="lvtop">
+    <button id="lvBack" class="lvic" type="button" aria-label="Zurück zur Rennliste"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="lvname"><span class="lvlive"><i></i>LIVE</span><span id="lvTitle" class="lvtt"></span><span id="lvCode" class="lvcode"></span></div>
+    <button id="lv3d" class="lvic" type="button" aria-label="3D-Ansicht">3D</button>
+  </div>
+  <div id="lvSheet" class="lvsheet">
+    <div class="lvgrab"></div>
+    <div class="lvtimer"><span id="lvTime" class="lvt">0:00,0</span><span class="lvgps"><i id="lvDot"></i><span id="lvGps">Warte auf GPS …</span></span></div>
+    <div id="lvAlert" class="lvalert hidden" role="alert">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><path d="m4 4 16 16"/></svg>
+      <div><b id="lvAlT">Standort ist blockiert</b><span id="lvAlD">Ohne Standort kann das Ziel nicht erkannt werden. Die Zeit läuft trotzdem weiter.</span><span id="lvAlHelp" class="lvhelp hidden"></span><button id="lvAlBtn" type="button">So erlaubst du den Standort</button></div>
+    </div>
+    <div id="lvNav" class="lvnav"><span class="lvarrow"><svg id="lvArrow" width="24" height="24" viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="M12 2 4 21l8-4 8 4z"/></svg></span><div class="lvnd"><span id="lvNavCap">Luftlinie zum Ziel</span><span class="lvbig lvor"><span id="lvDist">–</span><small id="lvUnit">km</small></span></div><div class="lvpl"><span>Platz</span><span class="lvbig"><span id="lvRank">–</span><small id="lvOf"></small></span></div></div>
+    <div id="lvRows" class="lvrows"></div>
+    <div class="lvacts">
+      <button id="lvGive" class="lvgive" type="button" aria-label="Aufgeben, gedrückt halten"><span id="lvGiveFill" class="lvfill"></span><span id="lvGiveTx" class="lvgt">Aufgeben<small>gedrückt halten</small></span></button>
+      <button id="lvEndBtn" class="lvend hidden" type="button" aria-label="Weitere Optionen: Rennen für alle beenden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Für alle beenden</button>
+    </div>
+  </div>
+  <div id="lvHold" class="lvscrim hidden" role="status"><div class="lvcard">
+    <div class="lvring"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--h-line)" stroke-width="8"/><circle id="lvRingC" cx="42" cy="42" r="36" fill="none" stroke="#DC2626" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 42 42)"/></svg><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/><path d="m3 3 18 18"/></svg></span></div>
+    <b class="lvh">Weiter halten</b><small>zum Aufgeben. Loslassen bricht ab.</small></div></div>
+  <div id="lvEnd" class="lvscrim blur hidden"><div class="lvdlg" role="alertdialog" aria-labelledby="lvEndT" aria-describedby="lvEndD">
+    <span class="lvstop"><svg width="30" height="30" viewBox="0 0 24 24" fill="#F87171" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg></span>
+    <h2 id="lvEndT">Rennen für alle beenden?</h2>
+    <p id="lvEndD"></p>
+    <div class="lvwho"><span id="lvEndCap"></span><div id="lvEndList"></div></div>
+    <button id="lvEndGo" class="lvred" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Für alle beenden</button>
+    <button id="lvEndNo" class="lvghost" type="button">Weiterfahren</button>
+  </div></div>
+  <div id="lvGu" class="lvscrim hidden"><div class="lvgusheet" role="dialog" aria-labelledby="lvGuT">
+    <div class="lvgrab"></div>
+    <div class="lvguh"><span class="lvguic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></span><h2 id="lvGuT">Aufgegeben</h2><span>Kein Problem – beim nächsten Mal. Das Rennen läuft für die anderen weiter.</span></div>
+    <div class="lvstats"><div><b id="lvGuT1">–</b><span>Gefahren</span></div><i></i><div><b id="lvGuT2">–</b><span>Noch bis Ziel</span></div><i></i><div><b id="lvGuT3">–</b><span>km/h</span></div></div>
+    <div class="lvcap">Im Rennen</div><div id="lvGuList" class="lvrows"></div>
+    <div class="lvacts"><button id="lvGuOv" class="lvghost" type="button">Zur Übersicht</button><button id="lvGuWatch" class="lvgo" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Live zuschauen</button></div>
+  </div></div>
+</div>
 <div id="cdFx" aria-hidden="true"><div class="cdflash"></div><span id="cdNum"></span></div>
 <div id="plScrim" class="hidden" aria-hidden="true"></div>
 <div id="plSheet" class="hidden" role="dialog" aria-labelledby="plTitle">
@@ -3395,7 +3529,8 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   function onPosition(pos) {
     var c = pos.coords, ll = [c.latitude, c.longitude];
     var tDev = Math.abs(pos.timestamp - Date.now()) < 5000 ? pos.timestamp : Date.now();
-    myPos = { lat: c.latitude, lng: c.longitude, acc: c.accuracy, t: tDev };
+    myPos = { lat: c.latitude, lng: c.longitude, acc: c.accuracy, t: tDev, spd: (c.speed != null && !isNaN(c.speed)) ? c.speed * 3.6 : null };
+    geoDenied = false;
     if (!me) {
       me = L.marker(ll, { icon: iconFor(myColor, myAvatar, !!racingIds[myId]), zIndexOffset: 1000, keyboard: false }).addTo(map);
       accuracy = L.circle(ll, { radius: c.accuracy, color: myColor, weight: 1, fillOpacity: 0.12 }).addTo(map);
@@ -3419,7 +3554,9 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     });
   }
 
+  var geoDenied = false;
   function onError(err) {
+    if (err.code === 1) geoDenied = true;
     var msg = {
       1: 'Standortzugriff verweigert. Erlaube ihn in den Browser- oder Handy-Einstellungen.',
       2: 'Position nicht verfügbar. Prüfe GPS und Empfang.',
@@ -3558,6 +3695,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     $('tabRace').classList.toggle('listview', v === 'List'); if (v !== 'Detail') $('tabRace').classList.remove('lobbyview'); updateLive();
     if (currentScreen === 'Race') $('screenTitle').textContent = v === 'Create' ? 'Neues Rennen' : TITLES.Race;
     if (v === 'Create') { rnSavedOpen = false; rnSync(); }
+    try { lvRender(); } catch (e) {}
   }
 
   // Zielflagge: schwarz-weiß kariert, der Fußpunkt der Stange liegt auf dem Zielpunkt
@@ -3987,6 +4125,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   function startRacePoll() { stopRacePoll(); racePoll = setInterval(refreshRace, RACE_POLL_MS); }
   function stopRacePoll() { if (racePoll) clearInterval(racePoll); racePoll = null; }
   function unfollowRace() {
+    try { document.body.classList.remove('liveon'); $('liveUI').classList.add('hidden'); } catch (e) {}
     stopRacePoll(); raceCur = null; raceMembers = []; raceLayerFor = null; raceLayer.clearLayers(); clearRaceRoutes();
     applyRacing(); loadRacing();
     refreshNaviSetup(); renderHome();
@@ -4069,6 +4208,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     renderActions(r, mine, isCreator);
     renderInviteList(false);
     updateTimer();
+    lvRender();
   }
 
   // ----- Lobby (neues Design) -----
@@ -4239,6 +4379,180 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (navigator.share) navigator.share({ title: raceCur.name, text: text, url: url }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () { setStatus('Link kopiert.', 'ok'); });
     else setStatus(url, 'ok');
+  });
+
+
+  // =====================================================
+  //  LAUFENDES RENNEN (Live-Ansicht, Aufgeben, Beenden, Kein GPS, Aufgegeben)
+  // =====================================================
+  var lvD0 = {}, lvGU = {}, lvGuDone = {}, lvHoldT = 0, lvHoldRaf = 0, LV_HOLD_MS = 1500, lvLastSig = '', lvHelpOpen = false;
+  var LV_DIRS = ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'];
+  function lvMode() {
+    var r = raceCur; if (!r || currentScreen !== 'Race' || raceView !== 'Detail' || r.status !== 'running') return '';
+    var m = myMember(); if (!m) return '';
+    if (m.status === 'joined') return 'run';
+    if (m.status === 'dnf' && !lvGuDone[r.id]) return 'gu';
+    return '';
+  }
+  function lvDistOf(uid) {
+    var r = raceCur, ll = null;
+    if (uid === myId) { if (myPos) ll = { lat: myPos.lat, lng: myPos.lng }; }
+    else if (others[uid] && others[uid].marker) ll = others[uid].marker.getLatLng();
+    if (!ll) return null;
+    return Math.max(0, dist(ll.lat, ll.lng, r.finish_lat, r.finish_lng) - r.radius);
+  }
+  function lvAvatar(uid, size) {
+    var info = pInfo(uid), a = avatarNode(info.avatar, info.name, info.color, size); a.classList.add('lvav'); if (uid === myId) a.classList.add('me'); return a;
+  }
+  function lvRows(box, uids, withBars, noGps) {
+    var r = raceCur; box.textContent = '';
+    uids.forEach(function (m) {
+      var uid = m.user_id, info = pInfo(uid), li = el('div', 'lvrow' + (m.status === 'dnf' ? ' off' : ''));
+      li.appendChild(lvAvatar(uid, withBars ? 34 : 36));
+      var d = m.status === 'joined' ? lvDistOf(uid) : null, x = el('span', 'lvrx'), t = el('span', 'lvrt');
+      t.appendChild(document.createTextNode(info.name + (uid === myId ? ' (du)' : '')));
+      if (m.status === 'finished') t.appendChild(el('span', '', fmtMs(m.result_ms)));
+      else if (withBars) t.appendChild(el('span', '', d == null ? '– km' : fmtDist(d).replace('.', ',')));
+      else if (m.status === 'joined' && d != null) t.appendChild(el('span', '', fmtDist(d)));
+      if (withBars) {
+        x.appendChild(t);
+        var key = r.id + uid, p = 0;
+        if (m.status === 'finished') p = 1;
+        else if (d != null) { lvD0[key] = Math.max(lvD0[key] || 0, d); p = lvD0[key] > 0 ? 1 - d / lvD0[key] : 0; }
+        var bar = el('span', 'lvbar'), fill = el('i'); fill.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%';
+        fill.style.background = (uid === myId && d == null && m.status === 'joined') ? 'var(--h-mut)' : (uid === myId ? '#ff8601' : (info.color || '#16a34a'));
+        bar.appendChild(fill); x.appendChild(bar); li.appendChild(x);
+        li.appendChild(el('span', 'lvst', m.status === 'finished' ? 'IM ZIEL' : m.status === 'dnf' ? 'AUFGEGEBEN' : (uid === myId && noGps ? 'KEIN GPS' : 'FÄHRT')));
+      } else {
+        li.appendChild(el('span', 'lvrx', info.name + (uid === myId ? ' (du)' : '')));
+        li.lastChild.style.fontWeight = '700'; li.lastChild.style.fontSize = '15px';
+        var lab = m.status === 'dnf' ? 'AUFGEGEBEN' : m.status === 'finished' ? 'IM ZIEL' : 'FÄHRT' + (d != null ? ' · ' + fmtDist(d).replace('.', ',') : '');
+        li.appendChild(el('span', 'lvst', lab)); li.lastChild.style.width = 'auto';
+      }
+      box.appendChild(li);
+    });
+  }
+  function lvRank() {
+    var r = raceCur, list = raceMembers.filter(function (m) { return m.status === 'joined' || m.status === 'finished'; });
+    var mineD = lvDistOf(myId); if (mineD == null) return { rank: null, total: list.length };
+    var ahead = 0;
+    list.forEach(function (m) { if (m.user_id === myId) return; if (m.status === 'finished') { ahead++; return; } var d = lvDistOf(m.user_id); if (d != null && d < mineD) ahead++; });
+    return { rank: ahead + 1, total: list.length };
+  }
+  function lvRender() {
+    var mode = lvMode(), ui = $('liveUI'), r = raceCur;
+    document.body.classList.toggle('liveon', !!mode); ui.classList.toggle('hidden', !mode);
+    if (!mode) { $('lvHold').classList.add('hidden'); $('lvEnd').classList.add('hidden'); $('lvGu').classList.add('hidden'); lvHoldStop(); lvLastSig = ''; return; }
+    $('lvTitle').textContent = r.name; $('lvCode').textContent = r.code;
+    $('lv3d').textContent = mode3d ? '2D' : '3D';
+    var mine = myMember(), isCreator = r.creator_id === myId;
+    if (mode === 'gu') {
+      $('lvSheet').classList.add('hidden');
+      if ($('lvGu').classList.contains('hidden')) {
+        var g = lvGU[r.id]; if (!g) { try { g = JSON.parse(localStorage.getItem('rna-gu-' + r.id) || 'null'); } catch (e) { g = null; } }
+        $('lvGuT1').textContent = g ? fmtMs(g.ms).replace('.', ',') : '–';
+        $('lvGuT2').textContent = g && g.rem != null ? fmtDist(g.rem).replace('.', ',') : '–';
+        $('lvGuT3').textContent = g && g.avg ? 'Ø ' + Math.round(g.avg) : 'Ø –';
+        $('lvGu').classList.remove('hidden');
+      }
+      var ms = raceMembers.filter(function (m) { return m.status === 'joined' || m.status === 'finished' || m.status === 'dnf'; }).sort(function (a, b) { return (a.status === 'dnf' ? 1 : 0) - (b.status === 'dnf' ? 1 : 0); });
+      lvRows($('lvGuList'), ms, false, false);
+      return;
+    }
+    $('lvGu').classList.add('hidden'); $('lvSheet').classList.remove('hidden');
+    $('lvEndBtn').classList.toggle('hidden', !isCreator);
+    // GPS-Zustand
+    var noFix = !myPos, off = watchId === null, blocked = geoDenied;
+    var al = $('lvAlert'); al.classList.toggle('hidden', !(blocked || (off && noFix)));
+    if (blocked) { $('lvAlT').textContent = 'Standort ist blockiert'; $('lvAlD').textContent = 'Ohne Standort kann das Ziel nicht erkannt werden. Die Zeit läuft trotzdem weiter.'; $('lvAlBtn').textContent = 'So erlaubst du den Standort'; }
+    else if (off && noFix) { $('lvAlT').textContent = 'Standort ist aus'; $('lvAlD').textContent = 'Ohne Standort kann das Ziel nicht erkannt werden. Die Zeit läuft trotzdem weiter.'; $('lvAlBtn').textContent = 'Standort einschalten'; }
+    $('lvAlHelp').classList.toggle('hidden', !(blocked && lvHelpOpen));
+    var dot = $('lvDot'), gt = $('lvGps');
+    if (noFix) { dot.style.background = '#ef4444'; gt.textContent = 'Warte auf GPS …'; }
+    else { var a = myPos.acc; dot.style.background = a <= 20 ? '#22c55e' : a <= 50 ? '#eab308' : '#ef4444'; gt.textContent = (a <= 20 ? 'GPS gut' : a <= 50 ? 'GPS ok' : 'GPS ungenau') + (myPos.spd != null ? ' · ' + Math.round(myPos.spd) + ' km/h' : ''); }
+    // Luftlinie, Richtung, Platz
+    var d = lvDistOf(myId), nav = $('lvNav'); nav.classList.toggle('hidden', d == null);
+    if (d == null) { $('lvDist').textContent = '–'; $('lvUnit').textContent = ''; $('lvNavCap').textContent = 'Luftlinie zum Ziel'; $('lvRank').textContent = '–'; $('lvOf').textContent = ''; }
+    else {
+      var txt = fmtDist(d).replace('.', ',').split(' '); $('lvDist').textContent = txt[0]; $('lvUnit').textContent = txt[1] || '';
+      var b = bearingBetween(myPos.lat, myPos.lng, r.finish_lat, r.finish_lng);
+      $('lvNavCap').textContent = 'Luftlinie zum Ziel · ' + LV_DIRS[Math.round(b / 45) % 8];
+      $('lvArrow').style.transform = 'rotate(' + Math.round(b) + 'deg)';
+      var rk = lvRank(); $('lvRank').textContent = rk.rank; $('lvOf').textContent = '/' + rk.total;
+    }
+    var ms2 = raceMembers.filter(function (m) { return m.status === 'joined' || m.status === 'finished' || m.status === 'dnf'; }).sort(function (a, b) { return (a.user_id === myId ? 0 : 1) - (b.user_id === myId ? 0 : 1) || (a.status === 'dnf' ? 1 : 0) - (b.status === 'dnf' ? 1 : 0); });
+    lvRows($('lvRows'), ms2, true, noFix);
+    lvTimer();
+  }
+  function lvTimer() {
+    var r = raceCur; if (!r || !r.starts_at || $('liveUI').classList.contains('hidden')) return;
+    var now = Date.now() + serverOffset, st = new Date(r.starts_at).getTime(), t = $('lvTime');
+    if (now < st) { t.textContent = 'Start in ' + Math.ceil((st - now) / 1000); t.classList.add('sm'); }
+    else { t.textContent = fmtMs(now - st).replace('.', ','); t.classList.remove('sm'); }
+  }
+  setInterval(function () { if (!$('liveUI').classList.contains('hidden')) { lvTimer(); } }, 100);
+  setInterval(function () { if (raceCur) lvRender(); }, 1500);
+
+  // Aufgeben: Knopf gedrückt halten
+  function lvHoldStop() {
+    if (lvHoldRaf) cancelAnimationFrame(lvHoldRaf); lvHoldRaf = 0; lvHoldT = 0;
+    $('lvGive').classList.remove('hold'); $('lvGiveFill').style.width = '0'; $('lvHold').classList.add('hidden');
+    var tx = $('lvGiveTx'); tx.textContent = ''; tx.appendChild(document.createTextNode('Aufgeben')); tx.appendChild(el('small', '', 'gedrückt halten'));
+  }
+  function lvHoldStart(e) {
+    if (lvHoldT) return;
+    if (e && e.preventDefault && e.pointerType !== 'mouse') e.preventDefault();
+    lvHoldT = performance.now(); $('lvGive').classList.add('hold'); $('lvHold').classList.remove('hidden');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function step(now) {
+      if (!lvHoldT) return;
+      var k = Math.min(1, (now - lvHoldT) / LV_HOLD_MS), left = Math.max(0, (LV_HOLD_MS - (now - lvHoldT)) / 1000);
+      $('lvGiveFill').style.width = (k * 100) + '%'; $('lvRingC').setAttribute('stroke-dasharray', (k * 100).toFixed(1) + ' 100');
+      $('lvGiveTx').textContent = 'Halten … ' + left.toFixed(1).replace('.', ',') + ' s';
+      if (k >= 1) { lvHoldStop(); vib(200); lvGiveUp(); return; }
+      lvHoldRaf = requestAnimationFrame(step);
+    })(performance.now());
+    vib(30);
+  }
+  function lvGiveUp() {
+    var r = raceCur; if (!r) return;
+    var st = r.starts_at ? new Date(r.starts_at).getTime() : 0, ms = Math.max(0, Date.now() + serverOffset - st), rem = lvDistOf(myId);
+    var g = { ms: ms, rem: rem, avg: ms > 5000 && raceDist > 0 ? raceDist / (ms / 1000) * 3.6 : null };
+    lvGU[r.id] = g; try { localStorage.setItem('rna-gu-' + r.id, JSON.stringify(g)); } catch (e) {}
+    var snap = vehicleSnapshot(), rid = r.id;
+    rpcThen('give_up', { p_race: rid, p_vehicle: snap.label, p_class: snap.cls }, 'Du hast aufgegeben.').then(function (ok) { if (ok) saveRoute(rid); });
+  }
+  var lvg = $('lvGive');
+  lvg.addEventListener('pointerdown', lvHoldStart);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { lvg.addEventListener(n, lvHoldStop); });
+  lvg.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  lvg.addEventListener('click', function (e) { if (e.detail === 0 && confirm('Wirklich aufgeben?')) lvGiveUp(); });   // Tastatur: Bestätigung statt Halten
+  // Rennen für alle beenden
+  $('lvEndBtn').addEventListener('click', function () {
+    var r = raceCur; if (!r) return;
+    var st = new Date(r.starts_at).getTime(), el0 = Math.max(0, Date.now() + serverOffset - st);
+    var still = raceMembers.filter(function (m) { return m.status === 'joined'; });
+    $('lvEndD').textContent = 'Das Rennen „' + r.name + '“ stoppt sofort für alle. Wer noch nicht im Ziel ist, bekommt keine Zeit. Das lässt sich nicht rückgängig machen.';
+    $('lvEndCap').textContent = 'Noch unterwegs · ' + still.length;
+    var box = $('lvEndList'); box.textContent = '';
+    still.forEach(function (m) { var row = el('div', 'lvwr'); row.appendChild(lvAvatar(m.user_id, 32)); row.appendChild(el('b', '', pInfo(m.user_id).name + (m.user_id === myId ? ' (du)' : ''))); row.appendChild(el('em', '', fmtMs(el0).replace('.', ','))); box.appendChild(row); });
+    $('lvEnd').classList.remove('hidden'); $('lvEndNo').focus();
+  });
+  $('lvEndNo').addEventListener('click', function () { $('lvEnd').classList.add('hidden'); });
+  $('lvEnd').addEventListener('click', function (e) { if (e.target === $('lvEnd')) $('lvEnd').classList.add('hidden'); });
+  $('lvEndGo').addEventListener('click', function () { $('lvEnd').classList.add('hidden'); rpcThen('end_race', { p_race: raceCur.id }, 'Rennen beendet.'); });
+  // Aufgegeben
+  $('lvGuOv').addEventListener('click', function () { if (raceCur) lvGuDone[raceCur.id] = true; $('lvGu').classList.add('hidden'); raceBack(); lvRender(); });
+  $('lvGuWatch').addEventListener('click', function () { if (raceCur) lvGuDone[raceCur.id] = true; $('lvGu').classList.add('hidden'); lvRender(); });
+  // Leiste oben, Kein-GPS-Hilfe
+  $('lvBack').addEventListener('click', function () { showRaceView('List'); loadMyRaces(true); lvRender(); });
+  $('lv3d').addEventListener('click', function () { set3D(!mode3d); $('lv3d').textContent = mode3d ? '2D' : '3D'; });
+  $('lvAlBtn').addEventListener('click', function () {
+    if (geoDenied) {
+      lvHelpOpen = !lvHelpOpen;
+      $('lvAlHelp').textContent = 'Tippe in der Adresszeile auf das Schloss- bzw. Einstellungs-Symbol, wähle „Berechtigungen“ → „Standort“ → „Zulassen“ und lade die Seite danach neu. In der installierten App: Handy-Einstellungen → Apps → Standort erlauben.';
+      $('lvAlHelp').classList.toggle('hidden', !lvHelpOpen);
+    } else { userStoppedLoc = false; start(); }
   });
 
   // ----- Zeit und Anzeige -----
@@ -5162,6 +5476,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
 
   function showScreen(t) {
     currentScreen = t;
+    try { setTimeout(lvRender, 0); } catch (e) {}
     cleanNow = t === 'Moments' || t === 'Stats' || t === 'Boards' || t === 'History';
     document.body.classList.toggle('cleanmap', cleanNow); applyOverlays();
     if (nav) document.body.classList.add('navpanel');      // während der Navigation ist das Panel sonst ausgeblendet
@@ -9337,7 +9652,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-06-2';
+  var APP_VERSION = '2026-12-06-3';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
