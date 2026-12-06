@@ -4176,10 +4176,18 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     });
   }
 
+  var finRedirected = {};
   var ORDER = { finished: 0, joined: 1, invited: 2, dnf: 3 };
   function renderRaceDetail() {
     var r = raceCur; if (!r) return;
     var mine = myMember(), isCreator = r.creator_id === myId;
+    if (r.status === 'finished' && currentScreen === 'Race' && raceView === 'Detail' && !finRedirected[r.id]) {   // beendete Rennen: Ergebnis in den Statistiken (Rennhistorie)
+      finRedirected[r.id] = true;
+      var rid = r.id, rname = r.name;
+      unfollowRace(); showRaceView('List'); showScreen('History');
+      histDetail({ race_id: rid, status: mine ? mine.status : 'finished', result_ms: mine ? mine.result_ms : null, races: { name: rname } });
+      return;
+    }
     $('rdName').textContent = r.name;
     $('rdStatus').textContent = { lobby: 'Lobby', running: 'Läuft', finished: 'Beendet' }[r.status] || r.status;
     $('rdCode').textContent = r.code;
@@ -9652,7 +9660,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-06-3';
+  var APP_VERSION = '2026-12-06-4';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
