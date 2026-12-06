@@ -6750,6 +6750,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     Array.prototype.forEach.call($('hsMode').querySelectorAll('button'), function (b) { b.setAttribute('aria-selected', (b.getAttribute('data-m') === 'speed') === histSpeedMode ? 'true' : 'false'); });
     $('hsLegend').classList.toggle('hidden', !(histSpeedMode && histHasSpeed));
     Array.prototype.forEach.call($('hsMembers').querySelectorAll('.rcol'), function (c) { c.className = 'rcol'; });
+    if (histPrevArgs && !$('hsPreview').classList.contains('hidden')) drawHistPreview.apply(null, histPrevArgs);   // Vorschau folgt dem Schalter
   }
   $('hsMode').addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button[data-m]'); if (!b) return;
@@ -7001,7 +7002,9 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   }
 
   // kleine Streckenvorschau (SVG, ohne Kartenkacheln)
+  var histPrevArgs = null;
   function drawHistPreview(routes, race, ms, hasStart) {
+    histPrevArgs = [routes, race, ms, hasStart];
     var box = $('hsPreview'); box.textContent = '';
     var lines = routes.filter(function (r) { return r.points && r.points.length >= 2; });
     if (!lines.length) { box.classList.add('hidden'); return; }
@@ -7026,6 +7029,17 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       var last = r.points[r.points.length - 1]; d += 'L' + X(last) + ' ' + Y(last);
       var mine = r.user_id === myId, col = pInfo(r.user_id).color || '#2563eb';
       node('path', { d: d, fill: 'none', stroke: 'rgba(255,255,255,.85)', 'stroke-width': mine ? 8 : 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '.55' });
+      if (mine && histSpeedMode && histHasSpeed) {      // Tempo-Farben wie in der großen Karte: Linie in Farbabschnitten
+        var seg = '', segCol = null, P = r.points;
+        for (var j = 1; j < P.length; j++) {
+          var va = P[j - 1].length > 2 ? P[j - 1][2] : -1, vb = P[j].length > 2 ? P[j][2] : -1, v = (va >= 0 && vb >= 0) ? (va + vb) / 2 : (vb >= 0 ? vb : va);
+          var c = v >= 0 ? speedColor(Math.round(v / 6) * 6) : '#8b93a1';
+          if (c !== segCol) { if (seg) node('path', { d: seg, fill: 'none', stroke: segCol, 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); seg = 'M' + X(P[j - 1]) + ' ' + Y(P[j - 1]); segCol = c; }
+          seg += 'L' + X(P[j]) + ' ' + Y(P[j]);
+        }
+        if (seg) node('path', { d: seg, fill: 'none', stroke: segCol, 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+        return;
+      }
       var line = node('path', { d: d, fill: 'none', stroke: col, 'stroke-width': mine ? 4.5 : 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
       if (!mine) line.setAttribute('stroke-dasharray', '7 5');
     });
@@ -9323,7 +9337,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-04-17';
+  var APP_VERSION = '2026-12-06-1';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
