@@ -1741,6 +1741,13 @@
   .lvstats span { font-size: 12px; color: var(--h-mut); }
   .lvcap { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); padding: 0 4px; margin-bottom: -8px; }
   @media (prefers-reduced-motion: reduce) { .lvlive i, .lvdlg, .lvgusheet, .lvscrim { animation: none !important; } .lvarrow svg, .lvbar i { transition: none; } }
+  .lvgrabbox { align-self: stretch; display: flex; justify-content: center; padding: 4px 0 10px; margin: 0 -16px; touch-action: none; cursor: grab; flex: none; }
+  .lvsheet { transition: transform .25s ease; }
+  .lvsheet.drag { transition: none; }
+  .lvsheet.col .lvrows, .lvsheet.col .lvacts { display: none; }
+  .lvsheet.col .lvt { font-size: 42px; }
+  .lvsheet.col .lvt.sm { font-size: 32px; }
+  .lvsheet.col { gap: 8px; }
 </style>
 </head>
 <body class="booting">
@@ -2545,7 +2552,7 @@
     <button id="lv3d" class="lvic" type="button" aria-label="3D-Ansicht">3D</button>
   </div>
   <div id="lvSheet" class="lvsheet">
-    <div class="lvgrab"></div>
+    <div id="lvGrab" class="lvgrabbox" role="button" tabindex="0" aria-label="Ansicht ein- oder ausklappen" aria-expanded="true"><div class="lvgrab"></div></div>
     <div class="lvtimer"><span id="lvTime" class="lvt">0:00,0</span><span class="lvgps"><i id="lvDot"></i><span id="lvGps">Warte auf GPS …</span></span></div>
     <div id="lvAlert" class="lvalert hidden" role="alert">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><path d="m4 4 16 16"/></svg>
@@ -4501,6 +4508,29 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   setInterval(function () { if (!$('liveUI').classList.contains('hidden')) { lvTimer(); } }, 100);
   setInterval(function () { if (raceCur) lvRender(); }, 1500);
 
+
+  // Sheet einklappen: am Griff nach unten ziehen (oder tippen), dann bleiben nur Zeit und Ziel sichtbar
+  var lvCol = false; try { lvCol = localStorage.getItem('rna-lvcol') === '1'; } catch (e) {}
+  function lvSetCol(c) {
+    lvCol = c; $('lvSheet').classList.toggle('col', c); $('lvGrab').setAttribute('aria-expanded', String(!c));
+    try { localStorage.setItem('rna-lvcol', c ? '1' : '0'); } catch (e) {}
+  }
+  lvSetCol(lvCol);
+  (function () {
+    var g = $('lvGrab'), sh = $('lvSheet'), y0 = null, dy = 0, moved = false;
+    function start(e) { y0 = e.clientY; dy = 0; moved = false; sh.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) {} }
+    function move(e) {
+      if (y0 === null) return; dy = e.clientY - y0; if (Math.abs(dy) > 6) moved = true;
+      var lim = lvCol ? 0 : 160; sh.style.transform = 'translateY(' + Math.max(lvCol ? -40 : 0, Math.min(lim, dy)) + 'px)';
+    }
+    function end() {
+      if (y0 === null) return; var d = dy; y0 = null; sh.classList.remove('drag'); sh.style.transform = '';
+      if (!moved) lvSetCol(!lvCol); else if (d > 40 && !lvCol) lvSetCol(true); else if (d < -30 && lvCol) lvSetCol(false);
+    }
+    g.addEventListener('pointerdown', start); g.addEventListener('pointermove', move);
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lvSetCol(!lvCol); } });
+  })();
   // Aufgeben: Knopf gedrückt halten
   function lvHoldStop() {
     if (lvHoldRaf) cancelAnimationFrame(lvHoldRaf); lvHoldRaf = 0; lvHoldT = 0;
@@ -9660,7 +9690,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-06-4';
+  var APP_VERSION = '2026-12-06-5';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
