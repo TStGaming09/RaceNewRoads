@@ -6946,8 +6946,30 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   var PF_ORDER = ['m0100', 'm100200', 'mq', 'me', 'mown'];
   var pf = { veh: null, mode: 'm0100', st: 'home', watch: null, pts: [], last: null, t0: null, still: null, raf: 0, wl: null, res: null, accSum: 0, accN: 0, alt0: null, alt1: null, altAcc: null };
   function pfComma(n, dec) { return n.toFixed(dec).replace('.', ','); }
-  function pfRuns() { try { return JSON.parse(localStorage.getItem('rna-perf-' + myId) || '[]') || []; } catch (e) { return []; } }
-  function pfSaveRuns(r) { try { localStorage.setItem('rna-perf-' + myId, JSON.stringify(r)); } catch (e) { setStatus('Speichern fehlgeschlagen (Speicher voll?).', 'err'); } }
+  // Messungen liegen in Supabase (Tabelle perf_runs); pfCache ist der geladene Stand
+  var pfCache = [];
+  function pfUuid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }); }
+  function pfRuns() { return pfCache; }
+  function pfRowToRun(r) { return { id: r.id, vid: r.vehicle_id, vn: r.vehicle_name, mode: r.mode, label: r.label, ts: new Date(r.measured_at).getTime(), main: +r.main_s, endV: r.end_v != null ? +r.end_v : null, dist: r.dist_m != null ? +r.dist_m : null, sp: r.splits || {}, series: r.series || [], slope: r.slope != null ? +r.slope : null, acc: r.acc != null ? +r.acc : 0, valid: r.valid, why: r.why, place: r.place || '', saved: true }; }
+  function pfRunToRow(r) { return { id: r.id, vehicle_id: r.vid, vehicle_name: r.vn, mode: r.mode, label: r.label, main_s: r.main, end_v: r.endV, dist_m: r.dist, splits: r.sp, series: r.series, slope: r.slope, acc: r.acc, valid: r.valid, why: r.why, place: r.place || null, measured_at: new Date(r.ts).toISOString() }; }
+  function pfLoad() {
+    if (!myId) return Promise.resolve();
+    return db.from('perf_runs').select('*').eq('user_id', myId).order('measured_at', { ascending: true }).then(function (res) {
+      if (res.error) { setStatus('Messungen laden fehlgeschlagen: ' + res.error.message, 'err'); return; }
+      pfCache = (res.data || []).map(pfRowToRun);
+      return pfMigrateLocal();
+    }).then(function () { if (!$('perfUI').classList.contains('hidden') && pf.st === 'home') pfRenderHome(); });
+  }
+  function pfMigrateLocal() {      // Messungen, die vor der Cloud nur auf diesem Gerät lagen, einmalig hochladen
+    var key = 'rna-perf-' + myId, old = []; try { old = JSON.parse(localStorage.getItem(key) || '[]') || []; } catch (e) {}
+    if (!old.length) return;
+    old.forEach(function (r) { r.id = pfUuid(); });
+    return db.from('perf_runs').insert(old.map(pfRunToRow)).then(function (res) {
+      if (res.error) return;
+      try { localStorage.removeItem(key); } catch (e) {}
+      old.forEach(function (r) { r.saved = true; }); pfCache = pfCache.concat(old).sort(function (a, b) { return a.ts - b.ts; });
+    });
+  }
   function pfModeCfg() { var m = PF_MODES[pf.mode]; if (pf.mode === 'mown') { m.a = Math.max(0, parseInt($('pfOwnA').value, 10) || 0); m.b = Math.max(m.a + 10, parseInt($('pfOwnB').value, 10) || 60); } return m; }
 
   // ----- Auswertung (rein rechnerisch, aus Geschwindigkeits-Messpunkten) -----
@@ -6974,7 +6996,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   function perfOpen(v) {
     pf.veh = v; pf.st = 'home'; document.body.classList.add('perfon'); $('perfUI').classList.remove('hidden'); $('perfUI').scrollTop = 0;
     $('pfVeh').textContent = vehicleTitle(v); $('pfVehSub').textContent = 'Garage · ' + (v.id === myActiveVehicle ? 'Aktives Fahrzeug' : 'Performance');
-    pfView('pfHome'); pfRenderHome();
+    pfView('pfHome'); pfRenderHome(); pfLoad();
   }
   function pfView(id) { ['pfHome', 'pfLive', 'pfRes'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); }); $('perfUI').scrollTop = 0; }
   function pfClose() { pfStop(); $('perfUI').classList.add('hidden'); document.body.classList.remove('perfon'); }
@@ -7144,10 +7166,10 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (macc > 20) { valid = false; why = 'GPS ungenau'; }
     var series = []; var step = Math.max(1, Math.floor(pts.length / 40)); pts.forEach(function (p, i) { if (i % step === 0 || i === pts.length - 1) series.push([+p.t.toFixed(2), +(p.v * 3.6).toFixed(1)]); });
     var lab = m.k === 'd' ? m.l : (m.l + ' km/h');
-    var run = { id: 'p' + Date.now(), vid: pf.veh.id, vn: vehicleTitle(pf.veh), mode: pf.mode, label: pf.mode === 'mown' ? (m.a + ' – ' + m.b + ' km/h') : (pf.mode === 'm0100' ? '0 – 100 km/h' : pf.mode === 'm100200' ? '100 – 200 km/h' : m.l), ts: Date.now(), main: main, endV: endV, dist: endD, sp: sp, series: series, slope: slope, acc: macc, valid: valid, why: why, place: '' };
+    var run = { id: pfUuid(), vid: pf.veh.id, vn: vehicleTitle(pf.veh), mode: pf.mode, label: pf.mode === 'mown' ? (m.a + ' – ' + m.b + ' km/h') : (pf.mode === 'm0100' ? '0 – 100 km/h' : pf.mode === 'm100200' ? '100 – 200 km/h' : m.l), ts: Date.now(), main: main, endV: endV, dist: endD, sp: sp, series: series, slope: slope, acc: macc, valid: valid, why: why, place: '' };
     pf.watch != null && pfStop(); vib([80, 60, 160]); pf.res = run;
     pfShowRes(run, true);
-    if (pos0()) reverseGeocode(pos0()).then(function (n) { if (n) { run.place = n.split(',').slice(0, 2).join(',').trim(); var rr = $('pfResSub'); if (pf.res === run) rr.textContent = rr.textContent; } });
+    if (pos0()) reverseGeocode(pos0()).then(function (n) { if (n) { run.place = n.split(',').slice(0, 2).join(',').trim(); if (run.saved) db.from('perf_runs').update({ place: run.place }).eq('id', run.id).then(function () {}); } });
   }
   function pos0() { return myPos ? { lat: myPos.lat, lng: myPos.lng } : null; }
 
@@ -7203,12 +7225,20 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   $('pfAbort').addEventListener('click', function () { pfStop(); pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
   $('pfResBack').addEventListener('click', function () { pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
   $('pfDiscard').addEventListener('click', function () {
-    if (!pf.resFresh) { pfSaveRuns(pfRuns().filter(function (r) { return r.id !== pf.res.id; })); setStatus('Messung gelöscht.', 'ok'); }
+    if (!pf.resFresh) {
+      var did = pf.res.id; pfCache = pfCache.filter(function (r) { return r.id !== did; });
+      db.from('perf_runs').delete().eq('id', did).then(function (res) { if (res.error) setStatus('Löschen fehlgeschlagen: ' + res.error.message, 'err'); else setStatus('Messung gelöscht.', 'ok'); });
+    }
     pf.st = 'home'; pfView('pfHome'); pfRenderHome();
   });
   $('pfSave').addEventListener('click', function () {
     var run = pf.res, txt = pfShareText(run);
-    if (pf.resFresh) { var all = pfRuns(); all.push(run); pfSaveRuns(all); pf.resFresh = false; setStatus('Messung gespeichert.', 'ok'); }
+    if (pf.resFresh) {
+      pf.resFresh = false; pfCache.push(run);
+      db.from('perf_runs').insert(pfRunToRow(run)).then(function (res) {
+        if (res.error) setStatus('Nicht in der Cloud gespeichert: ' + res.error.message, 'err'); else { run.saved = true; setStatus('Messung gespeichert.', 'ok'); }
+      });
+    }
     if (navigator.share) navigator.share({ text: txt }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { setStatus('Ergebnis kopiert.', 'ok'); });
     pf.st = 'home'; pfView('pfHome'); pfRenderHome();
@@ -10073,7 +10103,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-24-1';
+  var APP_VERSION = '2026-12-24-2';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
