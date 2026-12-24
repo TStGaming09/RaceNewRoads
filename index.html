@@ -2622,7 +2622,7 @@
 
 <div id="perfUI" class="hidden" role="dialog" aria-label="Performance">
   <div id="pfHome" class="pfv">
-    <div class="pfbar"><button class="pfback" type="button" id="pfBack" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="pfht"><h1 id="pfVeh">Fahrzeug</h1><span id="pfVehSub">Garage · Performance</span></div></div>
+    <div class="pfbar"><button class="pfback" type="button" id="pfHomeBack" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="pfht"><h1 id="pfVeh">Fahrzeug</h1><span id="pfVehSub">Garage · Performance</span></div></div>
     <div class="pfgrid" id="pfBests"></div>
     <section class="pfsec" id="pfHistSec"><div class="pfsh"><h2 id="pfHistT">0 – 100 km/h · Verlauf</h2><span>letzte 5 gültige</span></div><div id="pfHist" class="pfhist" role="img"></div></section>
     <section class="pfsec2"><h2 class="pfcap">Letzte Messungen</h2><div id="pfList" class="pflist"></div></section>
@@ -7221,7 +7221,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   }
   function pfShareText(run) { return (run.vn ? run.vn + ': ' : '') + run.label + ' in ' + pfComma(run.main, 2) + ' s (bei ' + Math.round(run.endV) + ' km/h) – gemessen mit RaceNewRoads'; }
   $('pfStart').addEventListener('click', pfLiveOpen);
-  $('pfBack').addEventListener('click', pfClose);
+  $('pfHomeBack').addEventListener('click', pfClose);
   $('pfAbort').addEventListener('click', function () { pfStop(); pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
   $('pfResBack').addEventListener('click', function () { pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
   $('pfDiscard').addEventListener('click', function () {
