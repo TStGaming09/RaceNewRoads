@@ -1891,6 +1891,7 @@
   <button type="button" role="menuitem" data-go="Friends"><svg class="mi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg><span class="mt">Freunde</span><span id="badgeFriends" class="badge hidden"></span></button>
   <button type="button" role="menuitem" data-go="Moments"><svg class="mi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="mt">Momente</span></button>
   <button type="button" role="menuitem" data-go="Stats"><svg class="mi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="mt">Statistiken</span></button>
+  <button type="button" role="menuitem" data-go="Garage"><svg class="mi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3v-5l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 7l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg><span class="mt">Garage</span></button>
   <hr>
   <button type="button" role="menuitem" data-go="Settings"><svg class="mi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="mt">Einstellungen</span></button>
   <button type="button" role="menuitem" data-go="Admin" id="menuAdmin" style="display:none"><svg class="mi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="mt">Admin</span></button>
@@ -2622,7 +2623,7 @@
 
 <div id="perfUI" class="hidden" role="dialog" aria-label="Performance">
   <div id="pfHome" class="pfv">
-    <div class="pfbar"><button class="pfback" type="button" id="pfHomeBack" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="pfht"><h1 id="pfVeh">Fahrzeug</h1><span id="pfVehSub">Garage · Performance</span></div></div>
+    <div class="pfbar"><button class="pfback" type="button" id="pfBack" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="pfht"><h1 id="pfVeh">Fahrzeug</h1><span id="pfVehSub">Garage · Performance</span></div></div>
     <div class="pfgrid" id="pfBests"></div>
     <section class="pfsec" id="pfHistSec"><div class="pfsh"><h2 id="pfHistT">0 – 100 km/h · Verlauf</h2><span>letzte 5 gültige</span></div><div id="pfHist" class="pfhist" role="img"></div></section>
     <section class="pfsec2"><h2 class="pfcap">Letzte Messungen</h2><div id="pfList" class="pflist"></div></section>
@@ -5691,6 +5692,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (!btn) return;
     closeMenu();
     var go = btn.getAttribute('data-go');
+    if (go === 'Garage') { showScreen('Profile'); setTimeout(function () { var g = $('profGarage'); if (g && g.scrollIntoView) g.scrollIntoView({ block: 'start' }); }, 120); return; }
     if (go) showScreen(go);
   });
   document.addEventListener('click', function (e) { if (!$('menu').contains(e.target)) closeMenu(); });
@@ -7221,7 +7223,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   }
   function pfShareText(run) { return (run.vn ? run.vn + ': ' : '') + run.label + ' in ' + pfComma(run.main, 2) + ' s (bei ' + Math.round(run.endV) + ' km/h) – gemessen mit RaceNewRoads'; }
   $('pfStart').addEventListener('click', pfLiveOpen);
-  $('pfHomeBack').addEventListener('click', pfClose);
+  $('pfBack').addEventListener('click', pfClose);
   $('pfAbort').addEventListener('click', function () { pfStop(); pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
   $('pfResBack').addEventListener('click', function () { pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
   $('pfDiscard').addEventListener('click', function () {
@@ -10103,7 +10105,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-24-2';
+  var APP_VERSION = '2026-12-24-3';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
