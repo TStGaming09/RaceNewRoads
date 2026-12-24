@@ -1748,6 +1748,81 @@
   .lvsheet.col .lvt { font-size: 42px; }
   .lvsheet.col .lvt.sm { font-size: 32px; }
   .lvsheet.col { gap: 8px; }
+  /* ===== Performance / 0–100 (Garage) ===== */
+  #perfUI { position: fixed; inset: 0; z-index: 1500; background: var(--h-bg); color: var(--h-ink); font-family: Inter, system-ui, sans-serif; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #perfUI.hidden, #perfUI .hidden { display: none !important; }
+  #perfUI button { font-family: inherit; margin: 0; width: auto; box-shadow: none; cursor: pointer; }
+  .pfv { max-width: 560px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; min-height: 100%; }
+  .pfbar { display: flex; align-items: center; gap: 8px; }
+  .pfback { width: 44px; height: 44px; flex: none; border: 0; border-radius: 14px; background: var(--h-seg); color: var(--h-ink); display: flex; align-items: center; justify-content: center; }
+  .pfht { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .pfht h1 { margin: 0; font: italic 800 26px/1.05 'Exo 2', 'Segoe UI', system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pfht span { font-size: 13px; color: var(--h-mut); }
+  .pfgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pfcard { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px; background: var(--h-card); border: 1px solid var(--h-line); }
+  .pfcard.hero { grid-column: span 2; background: linear-gradient(145deg, #ffa033, #ff8601 55%, #f25c05); border: 0; color: #111; }
+  .pfcard > span:first-child { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  .pfcard.hero > span:first-child { color: #3f1d00; }
+  .pfval { font: italic 800 30px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .pfcard.hero .pfval { font-size: 52px; color: #111; }
+  .pfval small { font-size: 14px; margin-left: 3px; } .pfcard.hero .pfval small { font-size: 23px; }
+  .pfval.none { font-size: 22px; color: var(--h-mut); }
+  .pfdel { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: var(--h-mut); }
+  .pfcard.hero .pfdel { color: #3f1d00; } .pfdel .up { color: #4ade80; } .pfcard.hero .pfdel .up { color: #14532d; }
+  :root:not([data-theme="dark"]) .pfdel .up { color: #15803d; }
+  .pfsec { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .pfsh { display: flex; justify-content: space-between; align-items: baseline; } .pfsh h2 { margin: 0; font-size: 16px; font-weight: 700; } .pfsh span { font-size: 12px; color: var(--h-mut); }
+  .pfhist { height: 120px; display: flex; gap: 10px; align-items: flex-end; justify-content: center; }
+  .pfhb { flex: 1; max-width: 72px; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .pfhb span { font-size: 11px; font-weight: 700; color: var(--h-mut); } .pfhb i { display: block; width: 100%; min-height: 8px; border-radius: 8px 8px 4px 4px; background: var(--h-seg); } .pfhb.last i { background: #ff8601; }
+  .pfsec2 { display: flex; flex-direction: column; gap: 10px; } .pfcap { margin: 0 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  .pflist { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; overflow: hidden; }
+  .pflist:empty { display: none; }
+  .pfrow { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0 14px; border: 0; border-bottom: 1px solid var(--h-line); background: transparent; color: var(--h-ink); text-align: left; }
+  .pflist > :last-child { border-bottom: 0; }
+  .pfrx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; } .pfrx b { font-size: 15px; } .pfrx span { font-size: 12px; color: var(--h-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pfbd { height: 24px; padding: 0 8px; border-radius: 12px; font-size: 11px; font-weight: 800; display: flex; align-items: center; white-space: nowrap; background: #052e16; color: #4ade80; }
+  .pfbd.bad { background: #2a0f12; color: #f87171; }
+  :root:not([data-theme="dark"]) .pfbd { background: #dcfce7; color: #15803d; } :root:not([data-theme="dark"]) .pfbd.bad { background: #fef2f2; color: #b91c1c; }
+  .pft { font: italic 800 20px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .pfnote { font-size: 12px; color: var(--h-mut); text-align: center; line-height: 1.4; } .pfnote.c { margin-top: -6px; }
+  .pfbig { height: 56px; border: 0; border-radius: 18px; background: #ff8601; color: #111; font-size: 17px; font-weight: 800; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 8px 24px rgba(0, 0, 0, .35) !important; }
+  .pfghost { height: 52px; border: 1px solid var(--h-line); border-radius: 16px; background: var(--h-card); color: var(--h-ink); font-size: 15px; font-weight: 700; }
+  .pfgo { flex: 1.5; height: 54px; border: 0; border-radius: 16px; background: #ff8601; color: #111; font-size: 15px; font-weight: 700; }
+  .pfrow2 { display: flex; gap: 8px; } .pfrow2 .pfghost { flex: 1; height: 54px; }
+  .pflt { display: flex; align-items: center; justify-content: space-between; }
+  .pfchip { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 16px; background: #ff8601; color: #111; font-size: 12px; font-weight: 800; }
+  .pfchip i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; } .pfchip.run { background: #ef4444; color: #fff; } .pfchip.run i { animation: lvblink 1s ease-in-out infinite; }
+  .pfgps { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--h-mut); }
+  .pfbars { display: flex; gap: 2px; align-items: flex-end; } .pfbars i { width: 4px; border-radius: 2px; background: var(--h-line); } .pfbars i:nth-child(1) { height: 6px; } .pfbars i:nth-child(2) { height: 9px; } .pfbars i:nth-child(3) { height: 12px; } .pfbars i:nth-child(4) { height: 15px; } .pfbars i.on { background: #4ade80; }
+  .pfseg { display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: var(--h-seg-in, rgba(128, 128, 140, .16)); }
+  .pfseg button { flex: 1; min-width: 0; height: 40px; padding: 0 2px; border: 0; border-radius: 10px; background: transparent; color: var(--h-ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .pfseg button[aria-checked="true"] { background: var(--h-card); box-shadow: 0 1px 4px rgba(0, 0, 0, .5) !important; font-weight: 800; }
+  .pfseg.lock button:not([aria-checked="true"]) { opacity: .45; pointer-events: none; }
+  .pfown { display: flex; gap: 10px; } .pfown label { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--h-mut); } .pfown input { flex: 1; min-width: 0; height: 40px; border-radius: 12px; border: 1px solid var(--h-line); background: var(--h-card); color: var(--h-ink); font-size: 16px; font-weight: 700; padding: 0 10px; text-align: center; }
+  .pfspd { display: flex; flex-direction: column; align-items: center; padding-top: 6px; } .pfspd span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--h-mut); }
+  .pfspd b { font: italic 800 150px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .pfspd em { font-style: normal; font-size: 18px; font-weight: 700; color: var(--h-mut); margin-top: -4px; }
+  .pftime { display: flex; justify-content: center; align-items: baseline; gap: 10px; padding: 12px 0; border-radius: 22px; background: var(--h-card); border: 1px solid var(--h-line); } .pftime span { font-size: 13px; font-weight: 700; color: var(--h-mut); }
+  .pftime b { font: italic 800 46px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #ff8601; font-variant-numeric: tabular-nums; } .pftime small { font-size: 21px; margin-left: 3px; }
+  .pfprog { padding: 0 4px 18px; display: flex; flex-direction: column; gap: 6px; } .pfpl { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--h-mut); font-variant-numeric: tabular-nums; }
+  .pftrack { position: relative; height: 10px; border-radius: 5px; background: var(--h-seg); } #pfFill { height: 10px; border-radius: 5px; background: #ff8601; width: 0; transition: width .15s linear; }
+  .pfmk { position: absolute; top: -6px; width: 2px; height: 22px; background: var(--h-line); transform: translateX(-1px); } .pfmk.on { background: var(--h-ink); }
+  .pfmk span { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--h-mut); white-space: nowrap; } .pfmk.on span { color: var(--h-ink); }
+  .pfspl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .pfsc { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--h-seg-in, rgba(128, 128, 140, .16)); border: 1px solid var(--h-line); } .pfsc.off { background: transparent; opacity: .55; }
+  .pfsc span { font-size: 13px; font-weight: 700; } .pfsc b { font: italic 800 18px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #ff8601; font-variant-numeric: tabular-nums; } .pfsc.off b { color: inherit; }
+  .pfsp { flex: 1; } .pfmsg { text-align: center; font-size: 14px; font-weight: 700; color: #ff8601; min-height: 20px; } .pfmsg.bad { color: #f87171; }
+  .pfsafe { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 12px; font-weight: 600; color: var(--h-mut); }
+  .pfhero { position: relative; border-radius: 28px; padding: 20px; background: var(--h-card); border: 1px solid var(--h-line); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .pfbadge { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: #eab308; color: #111; font-size: 13px; font-weight: 800; } .pfbadge.bad { background: #ef4444; color: #fff; }
+  .pfbigt { font: italic 800 72px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #ff8601; font-variant-numeric: tabular-nums; } .pfbigt small { font-size: 32px; margin-left: 3px; }
+  .pfsub { font-size: 15px; font-weight: 600; color: var(--h-mut); } .pfsub b { color: var(--h-ink); }
+  .pfchips { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px; } .pfck { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #4ade80; } .pfck.w { color: #eab308; } .pfck.b { color: #f87171; }
+  :root:not([data-theme="dark"]) .pfck { color: #15803d; } :root:not([data-theme="dark"]) .pfck.w { color: #a16207; } :root:not([data-theme="dark"]) .pfck.b { color: #b91c1c; }
+  #pfChart svg { display: block; width: 100%; height: auto; }
+  .pfzr { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; border-bottom: 1px solid var(--h-line); } .pfzr:last-child { border-bottom: 0; }
+  .pfzr > span:first-child { flex: 1; font-size: 14px; font-weight: 600; } .pfzr .sv { width: 70px; text-align: right; font-size: 13px; color: var(--h-mut); font-variant-numeric: tabular-nums; } .pfzr b { font: italic 800 18px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .pfzr .pfbest { height: 22px; padding: 0 7px; border-radius: 11px; background: #eab308; color: #111; font-size: 10px; font-weight: 800; display: flex; align-items: center; }
+  body.perfon { overflow: hidden; }
 </style>
 </head>
 <body class="booting">
@@ -2545,6 +2620,37 @@
   <input id="momFile" type="file" accept="image/*,video/*" multiple hidden>
 </div>
 
+<div id="perfUI" class="hidden" role="dialog" aria-label="Performance">
+  <div id="pfHome" class="pfv">
+    <div class="pfbar"><button class="pfback" type="button" id="pfBack" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="pfht"><h1 id="pfVeh">Fahrzeug</h1><span id="pfVehSub">Garage · Performance</span></div></div>
+    <div class="pfgrid" id="pfBests"></div>
+    <section class="pfsec" id="pfHistSec"><div class="pfsh"><h2 id="pfHistT">0 – 100 km/h · Verlauf</h2><span>letzte 5 gültige</span></div><div id="pfHist" class="pfhist" role="img"></div></section>
+    <section class="pfsec2"><h2 class="pfcap">Letzte Messungen</h2><div id="pfList" class="pflist"></div></section>
+    <div class="pfnote">Messungen nur auf abgesperrtem Gelände, z. B. Flugplatz oder Rennstrecke – nicht im Straßenverkehr.</div>
+    <button id="pfStart" class="pfbig" type="button">Messung starten</button>
+  </div>
+  <div id="pfLive" class="pfv hidden">
+    <div class="pflt"><span id="pfChip" class="pfchip"><i></i><b>BEREIT</b></span><span class="pfgps"><span class="pfbars" id="pfBars"><i></i><i></i><i></i><i></i></span><span id="pfGps">GPS …</span></span></div>
+    <div class="pfseg" role="radiogroup" aria-label="Messart" id="pfModes"></div>
+    <div id="pfOwn" class="pfown hidden"><label>von<input id="pfOwnA" type="number" inputmode="numeric" min="0" max="400" value="0"> km/h</label><label>bis<input id="pfOwnB" type="number" inputmode="numeric" min="10" max="400" value="60"> km/h</label></div>
+    <div class="pfspd"><span>Geschwindigkeit</span><b id="pfSpd">0</b><em>km/h</em></div>
+    <div class="pftime"><span>Zeit</span><b id="pfTime">0,00<small>s</small></b></div>
+    <div class="pfprog"><div class="pfpl"><span id="pfPrL">Strecke</span><span id="pfPrV">0 / 402 m</span></div><div class="pftrack"><div id="pfFill"></div><div id="pfMarks"></div></div></div>
+    <div class="pfspl" id="pfSplits"></div>
+    <div class="pfsp"></div>
+    <div id="pfMsg" class="pfmsg">Warte auf GPS …</div>
+    <div class="pfsafe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Nur auf abgesperrtem Gelände</div>
+    <button id="pfAbort" class="pfghost" type="button">Messung abbrechen</button>
+  </div>
+  <div id="pfRes" class="pfv hidden">
+    <div class="pfbar"><button class="pfback" type="button" id="pfResBack" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="pfht"><h1>Ergebnis</h1><span id="pfResSub"></span></div></div>
+    <section class="pfhero"><span id="pfBadge" class="pfbadge hidden"></span><div class="pfbigt"><span id="pfResT">–</span><small>s</small></div><span class="pfsub" id="pfResS"></span><div class="pfchips" id="pfResChips"></div></section>
+    <section class="pfsec"><span class="pfcap">Tempo über Zeit</span><div id="pfChart"></div></section>
+    <section class="pfsec2"><h2 class="pfcap">Zwischenzeiten</h2><div class="pflist" id="pfResList"></div></section>
+    <div class="pfrow2"><button id="pfDiscard" class="pfghost" type="button">Verwerfen</button><button id="pfSave" class="pfgo" type="button">Speichern &amp; teilen</button></div>
+    <span class="pfnote c">Gemessen mit Handy-GPS – Abweichung etwa ±0,2 s</span>
+  </div>
+</div>
 <div id="liveUI" class="hidden">
   <div class="lvtop">
     <button id="lvBack" class="lvic" type="button" aria-label="Zurück zur Rennliste"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -6763,6 +6869,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       if (mine) {
         var bt = el('div', 'gxbtns'), e = el('button', 'ghost', 'Bearbeiten'); e.type = 'button'; e.addEventListener('click', function () { garEdit(feat); }); bt.appendChild(e);
         if (feat.id !== myActiveVehicle) { var a = el('button', '', 'Als aktiv setzen'); a.type = 'button'; a.addEventListener('click', function () { setActiveVehicle(feat.id); }); bt.appendChild(a); }
+        var pf = el('button', 'ghost gxperf', 'Performance · 0–100'); pf.type = 'button'; pf.addEventListener('click', function () { perfOpen(feat); }); bt.appendChild(pf);
         body.appendChild(bt);
       }
       card.appendChild(body); box.appendChild(card);
@@ -6830,6 +6937,282 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     garView = 'List'; $('garForm').classList.add('hidden'); $('garListBox').classList.remove('hidden');
     showProfileParts(true); renderGarage(myVehicles, true);
   }
+
+
+  // =====================================================
+  //  PERFORMANCE: 0–100, 100–200, ¼ / ⅛ Meile, Eigene (Handy-GPS)
+  // =====================================================
+  var PF_MODES = { m0100: { l: '0–100', k: 's', a: 0, b: 100 }, m100200: { l: '100–200', k: 's', a: 100, b: 200 }, mq: { l: '¼ Meile', k: 'd', d: 402.336 }, me: { l: '⅛ Meile', k: 'd', d: 201.168 }, mown: { l: 'Eigene', k: 's', a: 0, b: 60 } };
+  var PF_ORDER = ['m0100', 'm100200', 'mq', 'me', 'mown'];
+  var pf = { veh: null, mode: 'm0100', st: 'home', watch: null, pts: [], last: null, t0: null, still: null, raf: 0, wl: null, res: null, accSum: 0, accN: 0, alt0: null, alt1: null, altAcc: null };
+  function pfComma(n, dec) { return n.toFixed(dec).replace('.', ','); }
+  function pfRuns() { try { return JSON.parse(localStorage.getItem('rna-perf-' + myId) || '[]') || []; } catch (e) { return []; } }
+  function pfSaveRuns(r) { try { localStorage.setItem('rna-perf-' + myId, JSON.stringify(r)); } catch (e) { setStatus('Speichern fehlgeschlagen (Speicher voll?).', 'err'); } }
+  function pfModeCfg() { var m = PF_MODES[pf.mode]; if (pf.mode === 'mown') { m.a = Math.max(0, parseInt($('pfOwnA').value, 10) || 0); m.b = Math.max(m.a + 10, parseInt($('pfOwnB').value, 10) || 60); } return m; }
+
+  // ----- Auswertung (rein rechnerisch, aus Geschwindigkeits-Messpunkten) -----
+  // pts: [{t: Sekunden seit Start, v: m/s}], erster Punkt = Start (t = 0)
+  function pfAnalyze(pts) {
+    var d = [0], i;
+    for (i = 1; i < pts.length; i++) d.push(d[i - 1] + (pts[i].v + pts[i - 1].v) / 2 * (pts[i].t - pts[i - 1].t));
+    function atSpeed(th) { for (var j = 1; j < pts.length; j++) if (pts[j - 1].v < th && pts[j].v >= th) { var k = (th - pts[j - 1].v) / (pts[j].v - pts[j - 1].v || 1); return { t: pts[j - 1].t + k * (pts[j].t - pts[j - 1].t), d: d[j - 1] + k * (d[j] - d[j - 1]) }; } return (pts[0].v >= th) ? { t: 0, d: 0 } : null; }
+    function atDist(D) { for (var j = 1; j < pts.length; j++) if (d[j - 1] < D && d[j] >= D) { var k = (D - d[j - 1]) / (d[j] - d[j - 1] || 1); return { t: pts[j - 1].t + k * (pts[j].t - pts[j - 1].t), v: (pts[j - 1].v + k * (pts[j].v - pts[j - 1].v)) * 3.6 }; } return null; }
+    return { d: d, atSpeed: atSpeed, atDist: atDist };
+  }
+  function pfSplits(an) {
+    var o = {}, a, b;
+    if ((a = an.atSpeed(50 / 3.6))) o.s50 = a.t;
+    if ((a = an.atSpeed(100 / 3.6))) o.s100 = a.t;
+    if ((a = an.atDist(18.288))) o.ft60 = { t: a.t, v: a.v };
+    if ((a = an.atDist(201.168))) o.e = { t: a.t, v: a.v };
+    if ((a = an.atDist(304.8))) o.ft1000 = { t: a.t, v: a.v };
+    if ((a = an.atDist(402.336))) o.q = { t: a.t, v: a.v };
+    return o;
+  }
+
+  // ----- Garage: Startseite der Performance -----
+  function perfOpen(v) {
+    pf.veh = v; pf.st = 'home'; document.body.classList.add('perfon'); $('perfUI').classList.remove('hidden'); $('perfUI').scrollTop = 0;
+    $('pfVeh').textContent = vehicleTitle(v); $('pfVehSub').textContent = 'Garage · ' + (v.id === myActiveVehicle ? 'Aktives Fahrzeug' : 'Performance');
+    pfView('pfHome'); pfRenderHome();
+  }
+  function pfView(id) { ['pfHome', 'pfLive', 'pfRes'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); }); $('perfUI').scrollTop = 0; }
+  function pfClose() { pfStop(); $('perfUI').classList.add('hidden'); document.body.classList.remove('perfon'); }
+  function pfVehRuns() { return pfRuns().filter(function (r) { return r.vid === pf.veh.id; }).sort(function (a, b) { return a.ts - b.ts; }); }
+  // bester Wert einer Kennzahl über alle gültigen Läufe (+ Vergleich zum Stand davor)
+  function pfBest(runs, get) {
+    var best = null, bi = -1, i, v;
+    for (i = 0; i < runs.length; i++) { if (!runs[i].valid) continue; v = get(runs[i]); if (v != null && (best == null || v < best.v)) { best = { v: v, r: runs[i] }; bi = i; } }
+    if (!best) return null;
+    var prev = null; for (i = 0; i < bi; i++) { if (!runs[i].valid) continue; v = get(runs[i]); if (v != null && (prev == null || v < prev)) prev = v; }
+    best.delta = prev != null ? best.v - prev : null; best.isLast = runs[runs.length - 1] === best.r; return best;
+  }
+  function pfRenderHome() {
+    var runs = pfVehRuns(), box = $('pfBests'); box.textContent = '';
+    var defs = [
+      ['0 – 100 km/h', function (r) { return r.sp && r.sp.s100 != null ? r.sp.s100 : (r.mode === 'm0100' ? r.main : null); }, 2, true, function (b) { return null; }],
+      ['100 – 200 km/h', function (r) { return r.mode === 'm100200' ? r.main : null; }, 1, false, null],
+      ['¼ Meile', function (r) { return r.sp && r.sp.q ? r.sp.q.t : null; }, 2, false, function (b) { return b.r.sp.q ? '@ ' + Math.round(b.r.sp.q.v) + ' km/h' : ''; }],
+      ['⅛ Meile', function (r) { return r.sp && r.sp.e ? r.sp.e.t : null; }, 2, false, function (b) { return '@ ' + Math.round(b.r.sp.e.v) + ' km/h'; }],
+      ['60 ft', function (r) { return r.sp && r.sp.ft60 ? r.sp.ft60.t : null; }, 2, false, function (b) { return 'Start'; }]
+    ];
+    defs.forEach(function (df, i) {
+      var b = pfBest(runs, df[1]), c = el('div', 'pfcard' + (i === 0 ? ' hero' : '')); c.appendChild(el('span', '', df[0]));
+      var val = el('span', 'pfval' + (b ? '' : ' none'));
+      if (b) { val.appendChild(document.createTextNode(pfComma(b.v, df[2]))); val.appendChild(el('small', '', 's')); } else val.textContent = '–';
+      c.appendChild(val);
+      var row = el('span', 'pfdel'), left = b ? (df[4] ? (df[4](b) || 'Bestwert') : 'Bestwert') : 'Noch keine Messung';
+      row.appendChild(el('span', '', left));
+      if (b) { var dl = b.delta != null ? (b.delta < 0 ? '−' : '+') + pfComma(Math.abs(b.delta), 2) + ' s' : (b.isLast ? 'neu' : '–'); row.appendChild(el('span', b.delta != null && b.delta < 0 || (b.delta == null && b.isLast) ? 'up' : '', dl)); }
+      c.appendChild(row); box.appendChild(c);
+    });
+    // Verlauf 0–100
+    var h0 = runs.filter(function (r) { return r.valid && ((r.sp && r.sp.s100 != null) || r.mode === 'm0100'); }).slice(-5), hb = $('pfHist'); hb.textContent = '';
+    $('pfHistSec').classList.toggle('hidden', !h0.length);
+    var ts = h0.map(function (r) { return r.sp && r.sp.s100 != null ? r.sp.s100 : r.main; }), mx = Math.max.apply(null, ts), mn = Math.min.apply(null, ts);
+    hb.setAttribute('aria-label', '0 bis 100: ' + ts.map(function (t) { return pfComma(t, 2); }).join(' / ') + ' Sekunden');
+    ts.forEach(function (t, i) { var c = el('div', 'pfhb' + (i === ts.length - 1 ? ' last' : '')); c.appendChild(el('span', '', pfComma(t, 2))); var bar = el('i'); bar.style.height = (mx === mn ? 60 : 24 + (mx - t) / (mx - mn) * 36) + '%'; c.appendChild(bar); hb.appendChild(c); });
+    // Letzte Messungen
+    var lst = $('pfList'); lst.textContent = '';
+    runs.slice().reverse().slice(0, 12).forEach(function (r) {
+      var b = el('button', 'pfrow'); b.type = 'button';
+      var tx = el('span', 'pfrx'); tx.appendChild(el('b', '', r.label)); tx.appendChild(el('span', '', [new Date(r.ts).toLocaleDateString('de-DE'), r.place, r.slope == null ? null : (Math.abs(r.slope) < 0.5 ? 'eben' : pfComma(Math.abs(r.slope), 1) + ' % ' + (r.slope < 0 ? 'Gefälle' : 'Steigung'))].filter(Boolean).join(' · ')));
+      b.appendChild(tx); b.appendChild(el('span', 'pfbd' + (r.valid ? '' : ' bad'), r.valid ? 'Gültig' : (r.why || 'Ungültig')));
+      b.appendChild(el('span', 'pft', pfComma(r.main, 2) + ' s'));
+      b.addEventListener('click', function () { pfShowRes(r, false); });
+      lst.appendChild(b);
+    });
+  }
+
+  // ----- Messung -----
+  var pfPrevFix = null;
+  function pfLiveOpen() {
+    pf.st = 'arm'; pf.last0 = null; pf.pts = []; pf.t0 = null; pf.still = null; pf.last = null; pf.accSum = 0; pf.accN = 0; pf.alts = []; pfPrevFix = null; pf.arm = false;
+    pfView('pfLive'); pfBuildModes(); pfRenderLive(0, 0, 0);
+    $('pfChip').className = 'pfchip'; $('pfChip').lastChild.textContent = 'BEREIT'; $('pfSpd').textContent = '0'; $('pfTime').firstChild.nodeValue = '0,00';
+    $('pfSplits').textContent = ''; $('pfModes').classList.remove('lock'); pfMsg('Warte auf GPS …', false);
+    if (!navigator.geolocation) { pfMsg('Dieses Gerät kann keinen Standort bestimmen.', true); return; }
+    pf.watch = navigator.geolocation.watchPosition(pfOnPos, function (e) { pfMsg(e.code === 1 ? 'Standort ist blockiert – bitte erlauben.' : 'Kein GPS-Signal.', true); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+    try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { pf.wl = w; }, function () {}); } catch (e) {}
+  }
+  function pfStop() {
+    if (pf.watch != null) { navigator.geolocation.clearWatch(pf.watch); pf.watch = null; }
+    if (pf.raf) { cancelAnimationFrame(pf.raf); pf.raf = 0; }
+    try { if (pf.wl) { pf.wl.release(); pf.wl = null; } } catch (e) {}
+  }
+  function pfMsg(t, bad) { $('pfMsg').textContent = t; $('pfMsg').classList.toggle('bad', !!bad); }
+  function pfBuildModes() {
+    var g = $('pfModes'); g.textContent = '';
+    PF_ORDER.forEach(function (k) {
+      var b = el('button', '', PF_MODES[k].l); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(pf.mode === k));
+      b.addEventListener('click', function () { if (pf.st !== 'arm') return; pf.mode = k; pfBuildModes(); pfResetArm(); });
+      g.appendChild(b);
+    });
+    $('pfOwn').classList.toggle('hidden', pf.mode !== 'mown');
+  }
+  function pfResetArm() { pf.st = 'arm'; pf.last0 = null; pf.pts = []; pf.t0 = null; pf.still = null; pf.arm = false; $('pfChip').className = 'pfchip'; $('pfChip').lastChild.textContent = 'BEREIT'; pfRenderLive(0, 0, 0); $('pfModes').classList.remove('lock'); $('pfSplits').textContent = ''; }
+  $('pfOwnA').addEventListener('change', pfResetArm); $('pfOwnB').addEventListener('change', pfResetArm);
+  function pfRenderLive(t, v, d) {
+    var m = pfModeCfg(), tot = m.k === 'd' ? m.d : null;
+    $('pfSpd').textContent = String(Math.round(v)); $('pfTime').firstChild.nodeValue = pfComma(t, 2);
+    if (m.k === 'd') { $('pfPrL').textContent = 'Strecke'; $('pfPrV').textContent = Math.round(Math.min(d, tot)) + ' / ' + Math.round(tot) + ' m'; $('pfFill').style.width = Math.min(100, d / tot * 100) + '%'; }
+    else { $('pfPrL').textContent = 'Tempo'; $('pfPrV').textContent = Math.round(Math.max(0, v)) + ' / ' + m.b + ' km/h'; $('pfFill').style.width = Math.max(0, Math.min(100, (v - m.a) / (m.b - m.a) * 100)) + '%'; }
+    var mk = $('pfMarks'); if (mk._mode !== pf.mode) {
+      mk._mode = pf.mode; mk.textContent = '';
+      if (m.k === 'd') (m.d > 300 ? [[18.288, '60 ft'], [201.168, '⅛'], [304.8, '1000 ft'], [402.336, '¼']] : [[18.288, '60 ft'], [201.168, '⅛']]).forEach(function (x) {
+        var e = el('span', 'pfmk'); e.style.left = (x[0] / m.d * 100) + '%'; e.setAttribute('data-d', x[0]); e.appendChild(el('span', '', x[1])); mk.appendChild(e);
+      });
+    }
+    Array.prototype.forEach.call(mk.children, function (e) { e.classList.toggle('on', d >= parseFloat(e.getAttribute('data-d'))); });
+  }
+  function pfFixSpeed(c, ts) {      // km/h; bevorzugt Doppler-Geschwindigkeit des GPS
+    var v = null;
+    if (c.speed != null && !isNaN(c.speed)) v = c.speed * 3.6;
+    else if (pfPrevFix && ts > pfPrevFix.ts) v = dist(pfPrevFix.lat, pfPrevFix.lng, c.latitude, c.longitude) / ((ts - pfPrevFix.ts) / 1000) * 3.6;
+    pfPrevFix = { ts: ts, lat: c.latitude, lng: c.longitude };
+    return v;
+  }
+  function pfOnPos(pos) {
+    var c = pos.coords, now = Date.now(), ts = Math.abs(pos.timestamp - now) < 5000 ? pos.timestamp : now, v = pfFixSpeed(c, ts);
+    var acc = c.accuracy, nb = acc <= 4 ? 4 : acc <= 8 ? 3 : acc <= 15 ? 2 : acc <= 30 ? 1 : 0;
+    Array.prototype.forEach.call($('pfBars').children, function (i, k) { i.classList.toggle('on', k < nb); });
+    $('pfGps').textContent = 'GPS ±' + Math.round(acc) + ' m';
+    if (v == null) return;
+    if (pf.st === 'arm') pfArm(v, ts, c); else if (pf.st === 'run') pfRun(v, ts, c);
+  }
+  function pfArm(v, ts, c) {
+    var m = pfModeCfg(), fromZero = m.k === 'd' || m.a === 0;
+    if (c.accuracy > 25) { pfMsg('GPS noch zu ungenau (±' + Math.round(c.accuracy) + ' m) – kurz warten.', true); pf.still = null; $('pfSpd').textContent = String(Math.round(v)); return; }
+    $('pfSpd').textContent = String(Math.round(v));
+    if (fromZero) {
+      if (v < 2) { pf.still = { ts: ts }; pf.arm = true; pfMsg('Bereit – einfach losfahren', false); return; }
+      if (!pf.arm || !pf.still) { pfMsg('Zum Start erst anhalten (unter 2 km/h).', false); return; }
+      pf.st = 'run'; pf.t0 = pf.still.ts; pf.pts = [{ ts: pf.still.ts, v: 0 }, { ts: ts, v: v }]; pf.last = c; pfStartRun(c);
+    } else {
+      if (pf.last0 != null && pf.last0.v < m.a && v >= m.a) {    // Schwelle überschritten: Start interpoliert
+        var k = (m.a - pf.last0.v) / (v - pf.last0.v || 1), tx = pf.last0.ts + k * (ts - pf.last0.ts);
+        pf.st = 'run'; pf.t0 = tx; pf.pts = [{ ts: tx, v: m.a }, { ts: ts, v: v }]; pf.last0 = null; pfStartRun(c); return;
+      }
+      pf.last0 = { ts: ts, v: v };
+      pfMsg(v >= m.a ? 'Unter ' + m.a + ' km/h bleiben, dann beschleunigen.' : 'Bereit – bis ' + m.a + ' km/h beschleunigen', false);
+    }
+  }
+  function pfStartRun(c) {
+    $('pfChip').className = 'pfchip run'; $('pfChip').lastChild.textContent = 'MESSUNG LÄUFT'; $('pfModes').classList.add('lock'); pfMsg('', false); vib(60);
+    pf.alts = [{ a: c.altitude, aa: c.altitudeAccuracy }]; pf.accSum = c.accuracy; pf.accN = 1;
+    (function tick() { if (pf.st !== 'run') return; var el0 = (Date.now() - pf.t0) / 1000; $('pfTime').firstChild.nodeValue = pfComma(Math.max(0, el0), 2); pf.raf = requestAnimationFrame(tick); })();
+    pfRun(pf.pts[pf.pts.length - 1].v, pf.pts[pf.pts.length - 1].ts, c, true);
+  }
+  function pfCurPts(t0) { return pf.pts.map(function (p) { return { t: (p.ts - t0) / 1000, v: p.v / 3.6 }; }); }
+  function pfRun(v, ts, c, again) {
+    var m = pfModeCfg();
+    if (!again) { pf.pts.push({ ts: ts, v: v }); pf.accSum += c.accuracy; pf.accN++; pf.alts.push({ a: c.altitude, aa: c.altitudeAccuracy }); }
+    var pts = pfCurPts(pf.t0), an = pfAnalyze(pts), L = pts.length - 1, dd = an.d[L];
+    pfRenderLive(pts[L].t, v, dd);
+    // Zwischenzeiten live
+    var sp = pfSplits(an), box = $('pfSplits'); box.textContent = '';
+    [['0–50 km/h', sp.s50, m.a === 0 || m.k === 'd'], ['0–100 km/h', sp.s100, m.a === 0 || m.k === 'd'], ['60 ft', sp.ft60 && sp.ft60.t, m.k === 'd' || m.a === 0], ['⅛ Meile', sp.e && sp.e.t, m.k === 'd' || m.a === 0]].forEach(function (x) {
+      if (!x[2]) return; var e = el('div', 'pfsc' + (x[1] != null ? '' : ' off')); e.appendChild(el('span', '', x[0])); e.appendChild(el('b', '', x[1] != null ? pfComma(x[1], x[0] === '0–50 km/h' ? 1 : 2) + ' s' : '–')); box.appendChild(e);
+    });
+    var done = m.k === 'd' ? dd >= m.d : v >= m.b;
+    if (done) { pfFinish(m, pts, an); return; }
+    if ((m.k === 'd' || m.a === 0) && v < 4 && pts[L].t > 2.5) { pfMsg('Abgebrochen – Fahrzeug stand wieder. Neuer Versuch möglich.', true); pfResetArm(); }
+    else if (m.a > 0 && v < m.a - 8) { pfMsg('Tempo gefallen – neuer Versuch möglich.', true); pfResetArm(); }
+  }
+  function pfFinish(m, pts, an) {
+    pf.st = 'done'; if (pf.raf) { cancelAnimationFrame(pf.raf); pf.raf = 0; }
+    // Startzeit verfeinern (nur Start aus dem Stand): Gerade durch die ersten Geschwindigkeitswerte rückwärts bis v = 0
+    if (m.k === 'd' || m.a === 0) {
+      var xs = pts.filter(function (p) { return p.v * 3.6 >= 4 && p.v * 3.6 <= 45; });
+      if (xs.length >= 3) {
+        var n = xs.length, sx = 0, sy = 0, sxx = 0, sxy = 0; xs.forEach(function (p) { sx += p.t; sy += p.v; sxx += p.t * p.t; sxy += p.t * p.v; });
+        var den = n * sxx - sx * sx, sl = den ? (n * sxy - sx * sy) / den : 0;
+        if (sl > 0.3) { var ic = (sy - sl * sx) / n, tz = -ic / sl; if (tz > 0 && tz < xs[0].t) { pts = pts.map(function (p) { return { t: p.t - tz, v: p.v }; }); pts.unshift({ t: 0, v: 0 }); pts = pts.filter(function (p, i) { return i === 0 || p.t > 0; }); an = pfAnalyze(pts); } }
+      }
+    }
+    var sp = pfSplits(an), main, endV, endD;
+    if (m.k === 'd') { var x = an.atDist(m.d); main = x.t; endV = x.v; endD = m.d; }
+    else { var a0 = m.a === 0 ? { t: 0, d: 0 } : an.atSpeed(m.a / 3.6), b0 = an.atSpeed(m.b / 3.6); main = b0.t - a0.t; endV = m.b; endD = b0.d - a0.d; }
+    // Gefälle und Messgüte
+    var alts = pf.alts.filter(function (x) { return x.a != null && x.aa != null && x.aa <= 8; }), slope = null;
+    if (alts.length >= 6 && endD >= 100) {
+      var h = Math.max(2, Math.floor(alts.length / 4)), s0 = 0, s1 = 0; for (var i = 0; i < h; i++) { s0 += alts[i].a; s1 += alts[alts.length - 1 - i].a; }
+      slope = (s1 - s0) / h / endD * 100;
+    }
+    var macc = pf.accN ? pf.accSum / pf.accN : 99, why = null, valid = true;
+    if (slope != null && slope > 2) { valid = false; why = 'Bergauf · ungültig'; } else if (slope != null && slope < -2) { valid = false; why = 'Bergab · ungültig'; }
+    if (macc > 20) { valid = false; why = 'GPS ungenau'; }
+    var series = []; var step = Math.max(1, Math.floor(pts.length / 40)); pts.forEach(function (p, i) { if (i % step === 0 || i === pts.length - 1) series.push([+p.t.toFixed(2), +(p.v * 3.6).toFixed(1)]); });
+    var lab = m.k === 'd' ? m.l : (m.l + ' km/h');
+    var run = { id: 'p' + Date.now(), vid: pf.veh.id, vn: vehicleTitle(pf.veh), mode: pf.mode, label: pf.mode === 'mown' ? (m.a + ' – ' + m.b + ' km/h') : (pf.mode === 'm0100' ? '0 – 100 km/h' : pf.mode === 'm100200' ? '100 – 200 km/h' : m.l), ts: Date.now(), main: main, endV: endV, dist: endD, sp: sp, series: series, slope: slope, acc: macc, valid: valid, why: why, place: '' };
+    pf.watch != null && pfStop(); vib([80, 60, 160]); pf.res = run;
+    pfShowRes(run, true);
+    if (pos0()) reverseGeocode(pos0()).then(function (n) { if (n) { run.place = n.split(',').slice(0, 2).join(',').trim(); var rr = $('pfResSub'); if (pf.res === run) rr.textContent = rr.textContent; } });
+  }
+  function pos0() { return myPos ? { lat: myPos.lat, lng: myPos.lng } : null; }
+
+  // ----- Ergebnis -----
+  function pfShowRes(run, fresh) {
+    pf.res = run; pf.resFresh = fresh; pfView('pfRes');
+    $('pfResSub').textContent = run.label + ' · ' + (run.vn || '');
+    var runs = pfVehRuns().filter(function (r) { return r.id !== run.id; });
+    var key = function (r) { return r.mode === run.mode ? r.main : null; };
+    var prevBest = null; runs.forEach(function (r) { if (r.valid && r.mode === run.mode && (prevBest == null || r.main < prevBest)) prevBest = r.main; });
+    var bd = $('pfBadge'); bd.className = 'pfbadge'; bd.textContent = '';
+    if (!run.valid) { bd.classList.add('bad'); bd.textContent = run.why || 'Ungültig'; }
+    else if (prevBest == null || run.main < prevBest) { bd.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'; bd.appendChild(document.createTextNode('Neue Bestzeit')); }
+    else bd.classList.add('hidden');
+    $('pfResT').textContent = pfComma(run.main, 2);
+    var s2 = $('pfResS'); s2.textContent = '';
+    s2.appendChild(document.createTextNode(run.mode === 'mq' || run.mode === 'me' ? 'bei ' : 'bei ')); s2.appendChild(el('b', '', Math.round(run.endV) + ' km/h')); s2.appendChild(document.createTextNode(' über ' + Math.round(run.dist) + ' m'));
+    var ch = $('pfResChips'); ch.textContent = '';
+    function chip(txt, cls, ok) { var e = el('span', 'pfck' + (cls ? ' ' + cls : '')); e.innerHTML = ok ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 17h.01"/></svg>'; e.appendChild(document.createTextNode(txt)); ch.appendChild(e); }
+    if (run.slope == null) chip('Gefälle nicht messbar', 'w', false);
+    else if (Math.abs(run.slope) <= 2) chip((Math.abs(run.slope) < 0.5 ? 'Eben' : (run.slope < 0 ? 'Gefälle' : 'Steigung')) + ' · ' + pfComma(Math.abs(run.slope), 1) + ' %', '', true);
+    else chip((run.slope < 0 ? 'Bergab' : 'Bergauf') + ' · ' + pfComma(Math.abs(run.slope), 1) + ' %', 'b', false);
+    chip(run.acc <= 6 ? 'GPS gut' : run.acc <= 15 ? 'GPS ok' : 'GPS ungenau', run.acc <= 6 ? '' : run.acc <= 15 ? 'w' : 'b', run.acc <= 6);
+    pfChart(run);
+    var zl = $('pfResList'); zl.textContent = ''; var sp = run.sp || {};
+    var bestFor = function (get) { var b = pfBest(runs.concat(run.valid ? [run] : []), get); return b && b.r.id === run.id; };
+    [['0 – 50 km/h', sp.s50, null, 1, function (r) { return r.sp && r.sp.s50; }], ['0 – 100 km/h', sp.s100, null, 2, function (r) { return r.sp && r.sp.s100; }], ['60 ft', sp.ft60 && sp.ft60.t, '18 m', 2, function (r) { return r.sp && r.sp.ft60 && r.sp.ft60.t; }], ['⅛ Meile', sp.e && sp.e.t, sp.e && Math.round(sp.e.v) + ' km/h', 2, function (r) { return r.sp && r.sp.e && r.sp.e.t; }], ['1000 ft', sp.ft1000 && sp.ft1000.t, sp.ft1000 && Math.round(sp.ft1000.v) + ' km/h', 2, null], ['¼ Meile', sp.q && sp.q.t, sp.q && Math.round(sp.q.v) + ' km/h', 2, function (r) { return r.sp && r.sp.q && r.sp.q.t; }]].forEach(function (x) {
+      if (x[1] == null) return;
+      var r = el('div', 'pfzr'); r.appendChild(el('span', '', x[0])); if (x[4] && bestFor(x[4])) r.appendChild(el('span', 'pfbest', 'BEST'));
+      r.appendChild(el('span', 'sv', x[2] || '')); r.appendChild(el('b', '', pfComma(x[1], x[3]) + ' s')); zl.appendChild(r);
+    });
+    if (!zl.childNodes.length) { var r0 = el('div', 'pfzr'); r0.appendChild(el('span', '', run.label)); r0.appendChild(el('span', 'sv', '')); r0.appendChild(el('b', '', pfComma(run.main, 2) + ' s')); zl.appendChild(r0); }
+    $('pfDiscard').textContent = fresh ? 'Verwerfen' : 'Löschen'; $('pfSave').textContent = fresh ? 'Speichern & teilen' : 'Teilen';
+  }
+  function pfChart(run) {
+    var se = run.series || [], box = $('pfChart'); box.textContent = '';
+    if (se.length < 2) return;
+    var W = 326, H = 120, tm = se[se.length - 1][0] || 1, vm = Math.max.apply(null, se.map(function (p) { return p[1]; })) * 1.05 || 1;
+    var X = function (t) { return (t / tm * W).toFixed(1); }, Y = function (v) { return (H - v / vm * (H - 8)).toFixed(1); };
+    var pl = se.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ');
+    var svg = '<svg viewBox="0 -14 326 152" role="img" aria-label="Geschwindigkeit über Zeit"><defs><linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8601" stop-opacity="0.35"/><stop offset="1" stop-color="#FF8601" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="120" x2="326" y2="120" stroke="var(--h-line)"/><polygon points="0,120 ' + pl + ' ' + W + ',120" fill="url(#pfg)"/><polyline points="' + pl + '" fill="none" stroke="#FF8601" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    var sp = run.sp || {}, mk = [];
+    if (sp.s100 != null && run.mode !== 'm0100') mk.push([sp.s100, 100, '100']);
+    if (sp.e && run.mode !== 'me') mk.push([sp.e.t, sp.e.v, '⅛']);
+    if (sp.q) mk.push([sp.q.t, sp.q.v, '¼']);
+    mk.forEach(function (x) { svg += '<circle cx="' + X(Math.min(x[0], tm)) + '" cy="' + Y(x[1]) + '" r="4" fill="var(--h-card)" stroke="#FF8601" stroke-width="2.5"/><text x="' + Math.min(318, X(Math.min(x[0], tm))) + '" y="' + (Y(x[1]) - 10) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="var(--h-mut)">' + x[2] + '</text>'; });
+    svg += '<text x="0" y="134" font-family="Inter, sans-serif" font-size="10" fill="var(--h-mut)">0 s</text><text x="326" y="134" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="var(--h-mut)">' + pfComma(tm, 1) + ' s</text></svg>';
+    box.innerHTML = svg;
+  }
+  function pfShareText(run) { return (run.vn ? run.vn + ': ' : '') + run.label + ' in ' + pfComma(run.main, 2) + ' s (bei ' + Math.round(run.endV) + ' km/h) – gemessen mit RaceNewRoads'; }
+  $('pfStart').addEventListener('click', pfLiveOpen);
+  $('pfBack').addEventListener('click', pfClose);
+  $('pfAbort').addEventListener('click', function () { pfStop(); pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
+  $('pfResBack').addEventListener('click', function () { pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
+  $('pfDiscard').addEventListener('click', function () {
+    if (!pf.resFresh) { pfSaveRuns(pfRuns().filter(function (r) { return r.id !== pf.res.id; })); setStatus('Messung gelöscht.', 'ok'); }
+    pf.st = 'home'; pfView('pfHome'); pfRenderHome();
+  });
+  $('pfSave').addEventListener('click', function () {
+    var run = pf.res, txt = pfShareText(run);
+    if (pf.resFresh) { var all = pfRuns(); all.push(run); pfSaveRuns(all); pf.resFresh = false; setStatus('Messung gespeichert.', 'ok'); }
+    if (navigator.share) navigator.share({ text: txt }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { setStatus('Ergebnis kopiert.', 'ok'); });
+    pf.st = 'home'; pfView('pfHome'); pfRenderHome();
+  });
 
   function setActiveVehicle(id) {
     db.rpc('set_active_vehicle', { p_id: id }).then(function (res) {
@@ -9690,7 +10073,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-06-5';
+  var APP_VERSION = '2026-12-24-1';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
