@@ -4249,6 +4249,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     return db.from('races').select('*').eq('id', id).single().then(function (res) {
       if (res.error || !res.data) { setStatus('Rennen nicht gefunden.', 'err'); return; }
       unfollowRace();
+      if (!quiet) delete finRedirected[id];   // beendetes Rennen immer wieder in der Rennhistorie öffnen
       raceCur = res.data; raceMembers = [];
       seenOutside = false; lastFix = null; goFired = false; raceFinishing = false; finishTries = 0; raceDist = 0; nearFired = false; tickSec = -1;
       routePts = loadStoredRoute(id); routeLast = routePts.length ? routePts[routePts.length - 1] : null; routeStored = routePts.length;
@@ -10105,7 +10106,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-24-3';
+  var APP_VERSION = '2026-12-25-1';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
