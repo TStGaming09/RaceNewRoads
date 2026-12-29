@@ -494,8 +494,8 @@
   /* ===== Design: Einstellungen, Nachrichten, Freunde, Zielsuche ===== */
   :root { --h-bg: #f4f4f5; --h-ink: #111111; --h-seg: #ffffff; --h-sw-off: #c4c4cc; }
   :root[data-theme="dark"] { --h-bg: #0b0c10; --h-ink: #f3f4f6; --h-seg: #2e323a; --h-sw-off: #3a3e47; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #raceCreate):not(.hidden)) { background: var(--h-bg); color: var(--h-ink); border-radius: 28px 28px 0 0; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #raceCreate):not(.hidden)) .screenhead { background: var(--h-bg); }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabGarage, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #raceCreate):not(.hidden)) { background: var(--h-bg); color: var(--h-ink); border-radius: 28px 28px 0 0; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabGarage, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #raceCreate):not(.hidden)) .screenhead { background: var(--h-bg); }
   /* Kopfzeile: Zurück-Pfeil + Titel im Design-Stil */
   #screenHead #backBtn { width: 44px; height: 44px; padding: 0; margin: 0; font-size: 0; border-radius: 14px; background: transparent; color: var(--h-ink); box-shadow: none; display: flex; align-items: center; justify-content: center; flex: none; }
   #screenHead #backBtn::before { content: ''; width: 22px; height: 22px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -590,17 +590,17 @@
   #tabFriends h3, #tabNavi h4.nvsec, #tabNavi .nvfriends { border: 0; }
   #tabNavi .nvfriends li:has(.empty) .empty { color: var(--h-mut); font-size: .85rem; }
   /* ===== Vollbild wie im Designplan ===== */
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) {
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabGarage, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) {
     position: fixed; inset: 0; left: 0; right: 0; bottom: 0; max-width: none; max-height: none; margin: 0; width: auto;
     border-radius: 0; box-shadow: none; z-index: 1250; overflow-y: auto; -webkit-overflow-scrolling: touch;
     background: var(--h-bg); color: var(--h-ink);
     padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
   }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) > .status { margin-bottom: 4px; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) .screenhead { top: calc(-14px - env(safe-area-inset-top, 0px)); padding-top: calc(14px + env(safe-area-inset-top, 0px)); margin-top: 0; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabGarage, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) > .status { margin-bottom: 4px; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabGarage, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) .screenhead { top: calc(-14px - env(safe-area-inset-top, 0px)); padding-top: calc(14px + env(safe-area-inset-top, 0px)); margin-top: 0; }
   #tabChats #chThread:not(.hidden) { display: flex; flex-direction: column; }
   #tabChats .hidden { display: none !important; }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) > .status #collapseBtn { display: none !important; }
+  body:not(.hudon) .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabGarage, #tabChats, #tabFriends, #tabNotifications, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #tabNavi.searchview):not(.hidden)) > .status #collapseBtn { display: none !important; }
   body:not(.hudon) .panel:has(#mainView:not(.hidden) #tabNotifications:not(.hidden)) .screenhead { background: var(--h-bg); }
   /* Benachrichtigungen im Nachrichten-Stil */
   #tabNotifications { color: var(--h-ink); }
@@ -688,69 +688,65 @@
     background: var(--h-bg); color: var(--h-ink);
   }
   body:not(.hudon) .panel:has(#mainView:not(.hidden) #tabProfile:not(.hidden)) > .status, body:not(.hudon) .panel:has(#mainView:not(.hidden) #tabProfile:not(.hidden)) .screenhead { display: none; }
-  /* Fahrzeug-Formular: normale Kopfzeile mit Zurück */
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) #tabProfile:not(.hidden) #garForm:not(.hidden)) { padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) #tabProfile:not(.hidden) #garForm:not(.hidden)) .screenhead { display: flex; background: var(--h-bg); }
-  body:not(.hudon) .panel:has(#mainView:not(.hidden) #tabProfile:not(.hidden) #garForm:not(.hidden)) > .status { display: flex; }
   .panel:has(#tabProfile:not(.hidden)), #tabProfile .garscroll, #tabProfile .garcards, #statsModal .modal-body { scrollbar-width: none; -ms-overflow-style: none; }
   .panel:has(#tabProfile:not(.hidden))::-webkit-scrollbar, #tabProfile .garscroll::-webkit-scrollbar, #tabProfile .garcards::-webkit-scrollbar { display: none; width: 0; height: 0; }
-  :is(#tabProfile, #userModal) { color: var(--h-ink); }
-  :is(#tabProfile, #userModal) .pfbanner { position: relative; height: calc(150px + env(safe-area-inset-top, 0px)); background: linear-gradient(135deg, var(--pf, #2563eb), color-mix(in srgb, var(--pf, #2563eb) 55%, #000)); }
-  :is(#tabProfile, #userModal) .pfbtn { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); left: 12px; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 14px; background: rgba(0, 0, 0, .25); color: #ffffff; box-shadow: none; display: flex; align-items: center; justify-content: center; }
-  :is(#tabProfile, #userModal) .pfbody { padding: 0 16px; }
-  :is(#tabProfile, #userModal) .pfhero { margin-top: -56px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  :is(#tabProfile, #userModal) .pfav { position: relative; }
-  :is(#tabProfile, #userModal) .pfav .avatar { border: 5px solid var(--pf, #2563eb); box-sizing: border-box; box-shadow: 0 0 0 4px var(--h-bg); background-color: var(--h-card); }
-  :is(#tabProfile, #userModal) .pfav .avatar img { border-radius: 50%; }
-  :is(#tabProfile, #userModal) .pfcam { position: absolute; right: -2px; bottom: 2px; width: 40px; height: 40px; margin: 0; padding: 0; border-radius: 50%; border: 3px solid var(--h-bg); background: #ff8601; color: #111111; box-shadow: none; display: flex; align-items: center; justify-content: center; }
-  :is(#tabProfile, #userModal) .pfname { margin: 4px 0 0; font-family: 'Exo 2', 'Segoe UI', system-ui, -apple-system, sans-serif; font-style: italic; font-weight: 800; font-size: 1.75rem; line-height: 1.1; }
-  :is(#tabProfile, #userModal) .pfsub { font-size: 14px; color: var(--h-mut); }
-  :is(#tabProfile, #userModal) .pfedit { width: auto; height: 40px; margin: 0; padding: 0 18px; border-radius: 20px; background: var(--h-card); color: var(--h-ink); border: 1px solid var(--h-line); font-size: 14px; font-weight: 600; box-shadow: none; }
-  :is(#tabProfile, #userModal) .pfstats { display: flex; margin-top: 22px; background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; }
-  :is(#tabProfile, #userModal) .pfstats > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 0; }
-  :is(#tabProfile, #userModal) .pfstats > div + div { border-left: 1px solid var(--h-line); }
-  :is(#tabProfile, #userModal) .pfnum { font-family: 'Exo 2', 'Segoe UI', system-ui, -apple-system, sans-serif; font-style: italic; font-weight: 800; font-size: 1.5rem; }
-  :is(#tabProfile, #userModal) .pfl { font-size: 12px; color: var(--h-mut); }
-  :is(#tabProfile, #userModal) .pfsec { margin-top: 22px; }
-  :is(#tabProfile, #userModal) h3, :is(#tabProfile, #userModal) .pfh { margin: 0 0 10px 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
-  :is(#tabProfile, #userModal) .pfcard { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; padding: 14px; margin-top: 14px; }
-  :is(#tabProfile, #userModal) .pfsec .pfcard { margin-top: 0; }
-  :is(#tabProfile, #userModal) .pfcard input:not([type=file]):not([type=color]) { border-radius: 14px; background: var(--h-bg); color: var(--h-ink); border: 1px solid var(--h-line); }
-  :is(#tabProfile, #userModal) .pfcard label { color: var(--h-mut); }
-  :is(#tabProfile, #userModal) .pfrow2 { display: flex; gap: 8px; }
-  :is(#tabProfile, #userModal) .pfrow2 button { flex: 1; margin: 0; border-radius: 14px; background: var(--h-bg); color: var(--h-ink); }
-  :is(#tabProfile, #userModal) .pfcard button:not(.ghost):not(.pfsw1) { border-radius: 14px; background: #ff8601; color: #111111; font-weight: 700; }
-  :is(#tabProfile, #userModal) .pfsw { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; justify-items: center; }
-  :is(#tabProfile, #userModal) .pfsw1 { width: 100%; max-width: 44px; height: auto; aspect-ratio: 1 / 1; box-sizing: border-box; flex: none; margin: 0; padding: 0; border-radius: 50%; background: transparent; border: 3px solid transparent; box-shadow: none; display: flex; align-items: center; justify-content: center; }
-  :is(#tabProfile, #userModal) .pfsw1 span { width: 72%; aspect-ratio: 1 / 1; height: auto; border-radius: 50%; display: block; }
-  :is(#tabProfile, #userModal) .pfsw1.on { border-color: var(--h-ink); }
-  :is(#tabProfile, #userModal) .pfnote { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--h-line); font-size: 13px; line-height: 1.4; color: var(--h-mut); }
-  :is(#tabProfile, #userModal) .pfsechead { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; }
-  :is(#tabProfile, #userModal) .pfsechead h3 { margin: 0 0 0 6px; }
-  :is(#tabProfile, #userModal) .pfsechead a { font-size: 14px; font-weight: 600; text-decoration: none; color: #ff8601; }
-  :is(#tabProfile, #userModal) .pflist { padding: 0; overflow: hidden; }
-  :is(#tabProfile, #userModal) .pflist li { min-height: 60px; padding: 0 14px; gap: 12px; border-bottom: 1px solid var(--h-line); }
-  :is(#tabProfile, #userModal) .pflist li:last-child { border-bottom: 0; }
-  :is(#tabProfile, #userModal) .pfrank { width: 40px; font-family: 'Exo 2', 'Segoe UI', system-ui, -apple-system, sans-serif; font-style: italic; font-weight: 800; font-size: 1.25rem; }
-  :is(#tabProfile, #userModal) .pfrank.gold { color: #ff8601; }
-  :is(#tabProfile, #userModal) .pfrx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  :is(#tabProfile, #userModal) .pfrn { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  :is(#tabProfile, #userModal) .pfrd { font-size: 13px; color: var(--h-mut); }
+  :is(#tabProfile, #tabGarage, #userModal) { color: var(--h-ink); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfbanner { position: relative; height: calc(150px + env(safe-area-inset-top, 0px)); background: linear-gradient(135deg, var(--pf, #2563eb), color-mix(in srgb, var(--pf, #2563eb) 55%, #000)); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfbtn { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); left: 12px; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 14px; background: rgba(0, 0, 0, .25); color: #ffffff; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfbody { padding: 0 16px; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfhero { margin-top: -56px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfav { position: relative; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfav .avatar { border: 5px solid var(--pf, #2563eb); box-sizing: border-box; box-shadow: 0 0 0 4px var(--h-bg); background-color: var(--h-card); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfav .avatar img { border-radius: 50%; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfcam { position: absolute; right: -2px; bottom: 2px; width: 40px; height: 40px; margin: 0; padding: 0; border-radius: 50%; border: 3px solid var(--h-bg); background: #ff8601; color: #111111; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfname { margin: 4px 0 0; font-family: 'Exo 2', 'Segoe UI', system-ui, -apple-system, sans-serif; font-style: italic; font-weight: 800; font-size: 1.75rem; line-height: 1.1; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsub { font-size: 14px; color: var(--h-mut); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfedit { width: auto; height: 40px; margin: 0; padding: 0 18px; border-radius: 20px; background: var(--h-card); color: var(--h-ink); border: 1px solid var(--h-line); font-size: 14px; font-weight: 600; box-shadow: none; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfstats { display: flex; margin-top: 22px; background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfstats > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 0; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfstats > div + div { border-left: 1px solid var(--h-line); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfnum { font-family: 'Exo 2', 'Segoe UI', system-ui, -apple-system, sans-serif; font-style: italic; font-weight: 800; font-size: 1.5rem; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfl { font-size: 12px; color: var(--h-mut); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsec { margin-top: 22px; }
+  :is(#tabProfile, #tabGarage, #userModal) h3, :is(#tabProfile, #tabGarage, #userModal) .pfh { margin: 0 0 10px 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfcard { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; padding: 14px; margin-top: 14px; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsec .pfcard { margin-top: 0; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfcard input:not([type=file]):not([type=color]) { border-radius: 14px; background: var(--h-bg); color: var(--h-ink); border: 1px solid var(--h-line); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfcard label { color: var(--h-mut); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfrow2 { display: flex; gap: 8px; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfrow2 button { flex: 1; margin: 0; border-radius: 14px; background: var(--h-bg); color: var(--h-ink); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfcard button:not(.ghost):not(.pfsw1) { border-radius: 14px; background: #ff8601; color: #111111; font-weight: 700; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsw { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; justify-items: center; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsw1 { width: 100%; max-width: 44px; height: auto; aspect-ratio: 1 / 1; box-sizing: border-box; flex: none; margin: 0; padding: 0; border-radius: 50%; background: transparent; border: 3px solid transparent; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsw1 span { width: 72%; aspect-ratio: 1 / 1; height: auto; border-radius: 50%; display: block; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsw1.on { border-color: var(--h-ink); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfnote { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--h-line); font-size: 13px; line-height: 1.4; color: var(--h-mut); }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsechead { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsechead h3 { margin: 0 0 0 6px; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfsechead a { font-size: 14px; font-weight: 600; text-decoration: none; color: #ff8601; }
+  :is(#tabProfile, #tabGarage, #userModal) .pflist { padding: 0; overflow: hidden; }
+  :is(#tabProfile, #tabGarage, #userModal) .pflist li { min-height: 60px; padding: 0 14px; gap: 12px; border-bottom: 1px solid var(--h-line); }
+  :is(#tabProfile, #tabGarage, #userModal) .pflist li:last-child { border-bottom: 0; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfrank { width: 40px; font-family: 'Exo 2', 'Segoe UI', system-ui, -apple-system, sans-serif; font-style: italic; font-weight: 800; font-size: 1.25rem; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfrank.gold { color: #ff8601; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfrx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfrn { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :is(#tabProfile, #tabGarage, #userModal) .pfrd { font-size: 13px; color: var(--h-mut); }
   /* Garage als waagerechte Karten */
-  :is(#tabProfile, #userModal) #garListBox, :is(#tabProfile, #userModal) #profBottom { padding: 22px 0 0; }
-  :is(#tabProfile, #userModal) #garListBox > .pfh, :is(#tabProfile, #userModal) #garListBox > .hint { margin-left: 22px; margin-right: 22px; }
-  :is(#tabProfile, #userModal) .garscroll { display: flex; gap: 10px; overflow-x: auto; padding: 0 16px 4px; }
-  :is(#tabProfile, #userModal) .garcards { display: flex; gap: 10px; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; flex: none; }
-  :is(#tabProfile, #userModal) .garcards li.vcard { flex: none; width: 170px; flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; border: 1px solid var(--h-line); border-radius: 20px; background: var(--h-card); }
-  :is(#tabProfile, #userModal) .garcards li.vcard .thumb, :is(#tabProfile, #userModal) .garcards li.vcard > :first-child { width: 52px; height: 52px; border-radius: 16px; flex: none; }
-  :is(#tabProfile, #userModal) .garcards .vinfo { min-width: 0; }
-  :is(#tabProfile, #userModal) .garcards .vinfo strong { font-size: 15px; }
-  :is(#tabProfile, #userModal) .garcards .sub { font-size: 12px; color: var(--h-mut); }
-  :is(#tabProfile, #userModal) .garcards .vbtns { display: flex; gap: 6px; }
-  :is(#tabProfile, #userModal) .garcards .vbtns { margin-top: auto; }
-  :is(#tabProfile, #userModal) .garcards .vbtns button:not(.ghost) { background: #ff8601; color: #111111; }
-  :is(#tabProfile, #userModal) .garcards .vbtns button { flex: 1; padding: 6px 8px; border-radius: 12px; font-size: 13px; }
-  :is(#tabProfile, #userModal) .garaddcard:not(.hidden) { flex: none; width: 120px; margin: 0; padding: 0 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 2px dashed var(--h-line); border-radius: 20px; background: transparent; color: var(--h-mut); font-size: 14px; font-weight: 600; box-shadow: none; }
+  :is(#tabProfile, #tabGarage, #userModal) #garListBox, :is(#tabProfile, #tabGarage, #userModal) #profBottom { padding: 22px 0 0; }
+  :is(#tabProfile, #tabGarage, #userModal) #garListBox > .pfh, :is(#tabProfile, #tabGarage, #userModal) #garListBox > .hint { margin-left: 22px; margin-right: 22px; }
+  :is(#tabProfile, #tabGarage, #userModal) .garscroll { display: flex; gap: 10px; overflow-x: auto; padding: 0 16px 4px; }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards { display: flex; gap: 10px; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; flex: none; }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards li.vcard { flex: none; width: 170px; flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; border: 1px solid var(--h-line); border-radius: 20px; background: var(--h-card); }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards li.vcard .thumb, :is(#tabProfile, #tabGarage, #userModal) .garcards li.vcard > :first-child { width: 52px; height: 52px; border-radius: 16px; flex: none; }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards .vinfo { min-width: 0; }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards .vinfo strong { font-size: 15px; }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards .sub { font-size: 12px; color: var(--h-mut); }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards .vbtns { display: flex; gap: 6px; }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards .vbtns { margin-top: auto; }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards .vbtns button:not(.ghost) { background: #ff8601; color: #111111; }
+  :is(#tabProfile, #tabGarage, #userModal) .garcards .vbtns button { flex: 1; padding: 6px 8px; border-radius: 12px; font-size: 13px; }
+  :is(#tabProfile, #tabGarage, #userModal) .garaddcard:not(.hidden) { flex: none; width: 120px; margin: 0; padding: 0 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 2px dashed var(--h-line); border-radius: 20px; background: transparent; color: var(--h-mut); font-size: 14px; font-weight: 600; box-shadow: none; }
   /* Freunde-Profil: Vollbild im selben Design */
   #userModal:not(.hidden) { background: var(--h-bg); }
   #userModal .modal-card { left: 0; right: 0; top: 0; bottom: 0; max-width: none; border-radius: 0; box-shadow: none; background: var(--h-bg); color: var(--h-ink); }
@@ -940,9 +936,9 @@
   #tabAdmin #adForm :is(input, select, textarea) { border-radius: 14px; background: var(--h-card); color: var(--h-ink); border: 1px solid var(--h-line); }
   #tabAdmin #adForm #afSave { background: #ff8601; color: #111111; border-radius: 16px; height: 52px; font-weight: 700; }
   /* ===== Garage (Designplan): Hauptkarte, Filter, Zusammenfassung ===== */
-  :is(#tabProfile, #userModal, #tabFriendGarage) .garscroll { display: block; overflow: visible; padding: 0 16px; }
-  :is(#tabProfile, #userModal, #tabFriendGarage) .garcards, #fgList { display: block; margin: 0; padding: 0; border: 0; background: transparent; }
-  :is(#tabProfile, #userModal, #tabFriendGarage) li.gxli { display: block; padding: 0; border: 0; background: transparent; min-height: 0; width: 100%; }
+  :is(#tabProfile, #tabGarage, #userModal, #tabFriendGarage) .garscroll { display: block; overflow: visible; padding: 0 16px; }
+  :is(#tabProfile, #tabGarage, #userModal, #tabFriendGarage) .garcards, #fgList { display: block; margin: 0; padding: 0; border: 0; background: transparent; }
+  :is(#tabProfile, #tabGarage, #userModal, #tabFriendGarage) li.gxli { display: block; padding: 0; border: 0; background: transparent; min-height: 0; width: 100%; }
   .gx { display: flex; flex-direction: column; gap: 12px; color: var(--h-ink); }
   .gxhead { display: flex; justify-content: flex-end; padding: 0 4px; }
   .gxcnt { font-size: 13px; color: var(--h-mut); }
@@ -995,7 +991,12 @@
   .gxrp { display: flex; flex-direction: column; align-items: flex-end; }
   .gxrp b { font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; }
   .gxrp span { font-size: 11px; color: var(--h-mut); }
-  :is(#tabProfile, #userModal) .garaddcard:not(.hidden) { width: calc(100% - 0px); height: 52px; margin: 12px 0 0; flex-direction: row; border-radius: 16px; }
+  :is(#tabProfile, #tabGarage, #userModal) .garaddcard:not(.hidden) { width: calc(100% - 0px); height: 52px; margin: 12px 0 0; flex-direction: row; border-radius: 16px; }
+  /* Garage als eigene Seite: der Rand kommt vom Vollbild-Panel */
+  #tabGarage #garListBox { padding: 4px 0 0; }
+  #tabGarage .garscroll { padding: 0; }
+  #tabGarage #garListBox > .hint { margin: 16px 6px 0; }
+  .panel:has(#mainView:not(.hidden) #tabGarage:not(.hidden) #garForm:not(.hidden)) > .status { display: flex; }   /* Meldungen beim Speichern */
   /* ===== Navigation (Designplan): Abbiegehinweis, Tempo, Leiste unten; Querformat ===== */
   body.hudon #navHud { background: transparent; box-shadow: none; padding: 0; border-radius: 0; display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
   body.hudon #navHud.hidden { display: none; }
@@ -1314,7 +1315,7 @@
   #qrOv p { position: relative; margin: 0; color: #fff; font-size: 15px; font-weight: 600; text-align: center; padding: 0 24px; }
   #qrOv button { position: relative; width: auto; margin: 0; height: 48px; padding: 0 22px; border: 0; border-radius: 16px; background: #fff; color: #111; font-size: 15px; font-weight: 700; }
   /* Vollbild-Bildschirme: keine eigene Statuszeile oben */
-  .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #raceCreate):not(.hidden)) > .status { display: none; }
+  .panel:has(#mainView:not(.hidden) :is(#tabSettings, #tabGarage, #tabChats, #tabFriends, #tabNavi, #tabAdmin, #tabRace.listview, #tabRace.lobbyview, #raceCreate):not(.hidden)) > .status { display: none; }
   /* ===== Neues Rennen (Design RennenNeu) ===== */
   #raceCreate { display: flex; flex-direction: column; gap: 20px; padding: 4px 0 8px; }
   #raceCreate.hidden { display: none; }
@@ -1752,76 +1753,76 @@
   #perfUI { position: fixed; inset: 0; z-index: 1500; background: var(--h-bg); color: var(--h-ink); font-family: Inter, system-ui, sans-serif; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   #perfUI.hidden, #perfUI .hidden { display: none !important; }
   #perfUI button { font-family: inherit; margin: 0; width: auto; box-shadow: none; cursor: pointer; }
-  .pfv { max-width: 560px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; min-height: 100%; }
-  .pfbar { display: flex; align-items: center; gap: 8px; }
-  .pfback { width: 44px; height: 44px; flex: none; border: 0; border-radius: 14px; background: var(--h-seg); color: var(--h-ink); display: flex; align-items: center; justify-content: center; }
-  .pfht { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .pfht h1 { margin: 0; font: italic 800 26px/1.05 'Exo 2', 'Segoe UI', system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pfht span { font-size: 13px; color: var(--h-mut); }
-  .pfgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .pfcard { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px; background: var(--h-card); border: 1px solid var(--h-line); }
-  .pfcard.hero { grid-column: span 2; background: linear-gradient(145deg, #ffa033, #ff8601 55%, #f25c05); border: 0; color: #111; }
-  .pfcard > span:first-child { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
-  .pfcard.hero > span:first-child { color: #3f1d00; }
-  .pfval { font: italic 800 30px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-  .pfcard.hero .pfval { font-size: 52px; color: #111; }
-  .pfval small { font-size: 14px; margin-left: 3px; } .pfcard.hero .pfval small { font-size: 23px; }
-  .pfval.none { font-size: 22px; color: var(--h-mut); }
-  .pfdel { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: var(--h-mut); }
-  .pfcard.hero .pfdel { color: #3f1d00; } .pfdel .up { color: #4ade80; } .pfcard.hero .pfdel .up { color: #14532d; }
+  :where(#perfUI) .pfv { max-width: 560px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; min-height: 100%; }
+  :where(#perfUI) .pfbar { display: flex; align-items: center; gap: 8px; }
+  :where(#perfUI) .pfback { width: 44px; height: 44px; flex: none; border: 0; border-radius: 14px; background: var(--h-seg); color: var(--h-ink); display: flex; align-items: center; justify-content: center; }
+  :where(#perfUI) .pfht { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  :where(#perfUI) .pfht h1 { margin: 0; font: italic 800 26px/1.05 'Exo 2', 'Segoe UI', system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :where(#perfUI) .pfht span { font-size: 13px; color: var(--h-mut); }
+  :where(#perfUI) .pfgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  :where(#perfUI) .pfcard { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px; background: var(--h-card); border: 1px solid var(--h-line); }
+  :where(#perfUI) .pfcard.hero { grid-column: span 2; background: linear-gradient(145deg, #ffa033, #ff8601 55%, #f25c05); border: 0; color: #111; }
+  :where(#perfUI) .pfcard > span:first-child { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  :where(#perfUI) .pfcard.hero > span:first-child { color: #3f1d00; }
+  :where(#perfUI) .pfval { font: italic 800 30px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  :where(#perfUI) .pfcard.hero .pfval { font-size: 52px; color: #111; }
+  :where(#perfUI) .pfval small { font-size: 14px; margin-left: 3px; } :where(#perfUI) .pfcard.hero .pfval small { font-size: 23px; }
+  :where(#perfUI) .pfval.none { font-size: 22px; color: var(--h-mut); }
+  :where(#perfUI) .pfdel { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: var(--h-mut); }
+  :where(#perfUI) .pfcard.hero .pfdel { color: #3f1d00; } :where(#perfUI) .pfdel .up { color: #4ade80; } :where(#perfUI) .pfcard.hero .pfdel .up { color: #14532d; }
   :root:not([data-theme="dark"]) .pfdel .up { color: #15803d; }
-  .pfsec { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-  .pfsh { display: flex; justify-content: space-between; align-items: baseline; } .pfsh h2 { margin: 0; font-size: 16px; font-weight: 700; } .pfsh span { font-size: 12px; color: var(--h-mut); }
-  .pfhist { height: 120px; display: flex; gap: 10px; align-items: flex-end; justify-content: center; }
-  .pfhb { flex: 1; max-width: 72px; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-  .pfhb span { font-size: 11px; font-weight: 700; color: var(--h-mut); } .pfhb i { display: block; width: 100%; min-height: 8px; border-radius: 8px 8px 4px 4px; background: var(--h-seg); } .pfhb.last i { background: #ff8601; }
-  .pfsec2 { display: flex; flex-direction: column; gap: 10px; } .pfcap { margin: 0 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
-  .pflist { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; overflow: hidden; }
-  .pflist:empty { display: none; }
-  .pfrow { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0 14px; border: 0; border-bottom: 1px solid var(--h-line); background: transparent; color: var(--h-ink); text-align: left; }
-  .pflist > :last-child { border-bottom: 0; }
-  .pfrx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; } .pfrx b { font-size: 15px; } .pfrx span { font-size: 12px; color: var(--h-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pfbd { height: 24px; padding: 0 8px; border-radius: 12px; font-size: 11px; font-weight: 800; display: flex; align-items: center; white-space: nowrap; background: #052e16; color: #4ade80; }
-  .pfbd.bad { background: #2a0f12; color: #f87171; }
+  :where(#perfUI) .pfsec { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  :where(#perfUI) .pfsh { display: flex; justify-content: space-between; align-items: baseline; } :where(#perfUI) .pfsh h2 { margin: 0; font-size: 16px; font-weight: 700; } :where(#perfUI) .pfsh span { font-size: 12px; color: var(--h-mut); }
+  :where(#perfUI) .pfhist { height: 120px; display: flex; gap: 10px; align-items: flex-end; justify-content: center; }
+  :where(#perfUI) .pfhb { flex: 1; max-width: 72px; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  :where(#perfUI) .pfhb span { font-size: 11px; font-weight: 700; color: var(--h-mut); } :where(#perfUI) .pfhb i { display: block; width: 100%; min-height: 8px; border-radius: 8px 8px 4px 4px; background: var(--h-seg); } :where(#perfUI) .pfhb.last i { background: #ff8601; }
+  :where(#perfUI) .pfsec2 { display: flex; flex-direction: column; gap: 10px; } :where(#perfUI) .pfcap { margin: 0 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--h-mut); }
+  :where(#perfUI) .pflist { background: var(--h-card); border: 1px solid var(--h-line); border-radius: 20px; overflow: hidden; }
+  :where(#perfUI) .pflist:empty { display: none; }
+  :where(#perfUI) .pfrow { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0 14px; border: 0; border-bottom: 1px solid var(--h-line); background: transparent; color: var(--h-ink); text-align: left; }
+  :where(#perfUI) .pflist > :last-child { border-bottom: 0; }
+  :where(#perfUI) .pfrx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; } :where(#perfUI) .pfrx b { font-size: 15px; } :where(#perfUI) .pfrx span { font-size: 12px; color: var(--h-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :where(#perfUI) .pfbd { height: 24px; padding: 0 8px; border-radius: 12px; font-size: 11px; font-weight: 800; display: flex; align-items: center; white-space: nowrap; background: #052e16; color: #4ade80; }
+  :where(#perfUI) .pfbd.bad { background: #2a0f12; color: #f87171; }
   :root:not([data-theme="dark"]) .pfbd { background: #dcfce7; color: #15803d; } :root:not([data-theme="dark"]) .pfbd.bad { background: #fef2f2; color: #b91c1c; }
-  .pft { font: italic 800 20px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-  .pfnote { font-size: 12px; color: var(--h-mut); text-align: center; line-height: 1.4; } .pfnote.c { margin-top: -6px; }
-  .pfbig { height: 56px; border: 0; border-radius: 18px; background: #ff8601; color: #111; font-size: 17px; font-weight: 800; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 8px 24px rgba(0, 0, 0, .35) !important; }
-  .pfghost { height: 52px; border: 1px solid var(--h-line); border-radius: 16px; background: var(--h-card); color: var(--h-ink); font-size: 15px; font-weight: 700; }
-  .pfgo { flex: 1.5; height: 54px; border: 0; border-radius: 16px; background: #ff8601; color: #111; font-size: 15px; font-weight: 700; }
-  .pfrow2 { display: flex; gap: 8px; } .pfrow2 .pfghost { flex: 1; height: 54px; }
-  .pflt { display: flex; align-items: center; justify-content: space-between; }
-  .pfchip { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 16px; background: #ff8601; color: #111; font-size: 12px; font-weight: 800; }
-  .pfchip i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; } .pfchip.run { background: #ef4444; color: #fff; } .pfchip.run i { animation: lvblink 1s ease-in-out infinite; }
-  .pfgps { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--h-mut); }
-  .pfbars { display: flex; gap: 2px; align-items: flex-end; } .pfbars i { width: 4px; border-radius: 2px; background: var(--h-line); } .pfbars i:nth-child(1) { height: 6px; } .pfbars i:nth-child(2) { height: 9px; } .pfbars i:nth-child(3) { height: 12px; } .pfbars i:nth-child(4) { height: 15px; } .pfbars i.on { background: #4ade80; }
-  .pfseg { display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: var(--h-seg-in, rgba(128, 128, 140, .16)); }
-  .pfseg button { flex: 1; min-width: 0; height: 40px; padding: 0 2px; border: 0; border-radius: 10px; background: transparent; color: var(--h-ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
-  .pfseg button[aria-checked="true"] { background: var(--h-card); box-shadow: 0 1px 4px rgba(0, 0, 0, .5) !important; font-weight: 800; }
-  .pfseg.lock button:not([aria-checked="true"]) { opacity: .45; pointer-events: none; }
-  .pfown { display: flex; gap: 10px; } .pfown label { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--h-mut); } .pfown input { flex: 1; min-width: 0; height: 40px; border-radius: 12px; border: 1px solid var(--h-line); background: var(--h-card); color: var(--h-ink); font-size: 16px; font-weight: 700; padding: 0 10px; text-align: center; }
-  .pfspd { display: flex; flex-direction: column; align-items: center; padding-top: 6px; } .pfspd span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--h-mut); }
-  .pfspd b { font: italic 800 150px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .pfspd em { font-style: normal; font-size: 18px; font-weight: 700; color: var(--h-mut); margin-top: -4px; }
-  .pftime { display: flex; justify-content: center; align-items: baseline; gap: 10px; padding: 12px 0; border-radius: 22px; background: var(--h-card); border: 1px solid var(--h-line); } .pftime span { font-size: 13px; font-weight: 700; color: var(--h-mut); }
-  .pftime b { font: italic 800 46px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #ff8601; font-variant-numeric: tabular-nums; } .pftime small { font-size: 21px; margin-left: 3px; }
-  .pfprog { padding: 0 4px 18px; display: flex; flex-direction: column; gap: 6px; } .pfpl { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--h-mut); font-variant-numeric: tabular-nums; }
-  .pftrack { position: relative; height: 10px; border-radius: 5px; background: var(--h-seg); } #pfFill { height: 10px; border-radius: 5px; background: #ff8601; width: 0; transition: width .15s linear; }
-  .pfmk { position: absolute; top: -6px; width: 2px; height: 22px; background: var(--h-line); transform: translateX(-1px); } .pfmk.on { background: var(--h-ink); }
-  .pfmk span { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--h-mut); white-space: nowrap; } .pfmk.on span { color: var(--h-ink); }
-  .pfspl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-  .pfsc { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--h-seg-in, rgba(128, 128, 140, .16)); border: 1px solid var(--h-line); } .pfsc.off { background: transparent; opacity: .55; }
-  .pfsc span { font-size: 13px; font-weight: 700; } .pfsc b { font: italic 800 18px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #ff8601; font-variant-numeric: tabular-nums; } .pfsc.off b { color: inherit; }
-  .pfsp { flex: 1; } .pfmsg { text-align: center; font-size: 14px; font-weight: 700; color: #ff8601; min-height: 20px; } .pfmsg.bad { color: #f87171; }
-  .pfsafe { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 12px; font-weight: 600; color: var(--h-mut); }
-  .pfhero { position: relative; border-radius: 28px; padding: 20px; background: var(--h-card); border: 1px solid var(--h-line); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-  .pfbadge { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: #eab308; color: #111; font-size: 13px; font-weight: 800; } .pfbadge.bad { background: #ef4444; color: #fff; }
-  .pfbigt { font: italic 800 72px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #ff8601; font-variant-numeric: tabular-nums; } .pfbigt small { font-size: 32px; margin-left: 3px; }
-  .pfsub { font-size: 15px; font-weight: 600; color: var(--h-mut); } .pfsub b { color: var(--h-ink); }
-  .pfchips { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px; } .pfck { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #4ade80; } .pfck.w { color: #eab308; } .pfck.b { color: #f87171; }
+  :where(#perfUI) .pft { font: italic 800 20px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  :where(#perfUI) .pfnote { font-size: 12px; color: var(--h-mut); text-align: center; line-height: 1.4; } :where(#perfUI) .pfnote.c { margin-top: -6px; }
+  :where(#perfUI) .pfbig { height: 56px; border: 0; border-radius: 18px; background: #ff8601; color: #111; font-size: 17px; font-weight: 800; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 8px 24px rgba(0, 0, 0, .35) !important; }
+  :where(#perfUI) .pfghost { height: 52px; border: 1px solid var(--h-line); border-radius: 16px; background: var(--h-card); color: var(--h-ink); font-size: 15px; font-weight: 700; }
+  :where(#perfUI) .pfgo { flex: 1.5; height: 54px; border: 0; border-radius: 16px; background: #ff8601; color: #111; font-size: 15px; font-weight: 700; }
+  :where(#perfUI) .pfrow2 { display: flex; gap: 8px; } :where(#perfUI) .pfrow2 .pfghost { flex: 1; height: 54px; }
+  :where(#perfUI) .pflt { display: flex; align-items: center; justify-content: space-between; }
+  :where(#perfUI) .pfchip { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 16px; background: #ff8601; color: #111; font-size: 12px; font-weight: 800; }
+  :where(#perfUI) .pfchip i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; } :where(#perfUI) .pfchip.run { background: #ef4444; color: #fff; } :where(#perfUI) .pfchip.run i { animation: lvblink 1s ease-in-out infinite; }
+  :where(#perfUI) .pfgps { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--h-mut); }
+  :where(#perfUI) .pfbars { display: flex; gap: 2px; align-items: flex-end; } :where(#perfUI) .pfbars i { width: 4px; border-radius: 2px; background: var(--h-line); } :where(#perfUI) .pfbars i:nth-child(1) { height: 6px; } :where(#perfUI) .pfbars i:nth-child(2) { height: 9px; } :where(#perfUI) .pfbars i:nth-child(3) { height: 12px; } :where(#perfUI) .pfbars i:nth-child(4) { height: 15px; } :where(#perfUI) .pfbars i.on { background: #4ade80; }
+  :where(#perfUI) .pfseg { display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: var(--h-seg-in, rgba(128, 128, 140, .16)); }
+  :where(#perfUI) .pfseg button { flex: 1; min-width: 0; height: 40px; padding: 0 2px; border: 0; border-radius: 10px; background: transparent; color: var(--h-ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  :where(#perfUI) .pfseg button[aria-checked="true"] { background: var(--h-card); box-shadow: 0 1px 4px rgba(0, 0, 0, .5) !important; font-weight: 800; }
+  :where(#perfUI) .pfseg.lock button:not([aria-checked="true"]) { opacity: .45; pointer-events: none; }
+  :where(#perfUI) .pfown { display: flex; gap: 10px; } :where(#perfUI) .pfown label { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--h-mut); } :where(#perfUI) .pfown input { flex: 1; min-width: 0; height: 40px; border-radius: 12px; border: 1px solid var(--h-line); background: var(--h-card); color: var(--h-ink); font-size: 16px; font-weight: 700; padding: 0 10px; text-align: center; }
+  :where(#perfUI) .pfspd { display: flex; flex-direction: column; align-items: center; padding-top: 6px; } :where(#perfUI) .pfspd span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--h-mut); }
+  :where(#perfUI) .pfspd b { font: italic 800 150px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; } :where(#perfUI) .pfspd em { font-style: normal; font-size: 18px; font-weight: 700; color: var(--h-mut); margin-top: -4px; }
+  :where(#perfUI) .pftime { display: flex; justify-content: center; align-items: baseline; gap: 10px; padding: 12px 0; border-radius: 22px; background: var(--h-card); border: 1px solid var(--h-line); } :where(#perfUI) .pftime span { font-size: 13px; font-weight: 700; color: var(--h-mut); }
+  :where(#perfUI) .pftime b { font: italic 800 46px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #ff8601; font-variant-numeric: tabular-nums; } :where(#perfUI) .pftime small { font-size: 21px; margin-left: 3px; }
+  :where(#perfUI) .pfprog { padding: 0 4px 18px; display: flex; flex-direction: column; gap: 6px; } :where(#perfUI) .pfpl { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--h-mut); font-variant-numeric: tabular-nums; }
+  :where(#perfUI) .pftrack { position: relative; height: 10px; border-radius: 5px; background: var(--h-seg); } #pfFill { height: 10px; border-radius: 5px; background: #ff8601; width: 0; transition: width .15s linear; }
+  :where(#perfUI) .pfmk { position: absolute; top: -6px; width: 2px; height: 22px; background: var(--h-line); transform: translateX(-1px); } :where(#perfUI) .pfmk.on { background: var(--h-ink); }
+  :where(#perfUI) .pfmk span { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--h-mut); white-space: nowrap; } :where(#perfUI) .pfmk.on span { color: var(--h-ink); }
+  :where(#perfUI) .pfspl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  :where(#perfUI) .pfsc { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--h-seg-in, rgba(128, 128, 140, .16)); border: 1px solid var(--h-line); } :where(#perfUI) .pfsc.off { background: transparent; opacity: .55; }
+  :where(#perfUI) .pfsc span { font-size: 13px; font-weight: 700; } :where(#perfUI) .pfsc b { font: italic 800 18px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #ff8601; font-variant-numeric: tabular-nums; } :where(#perfUI) .pfsc.off b { color: inherit; }
+  :where(#perfUI) .pfsp { flex: 1; } :where(#perfUI) .pfmsg { text-align: center; font-size: 14px; font-weight: 700; color: #ff8601; min-height: 20px; } :where(#perfUI) .pfmsg.bad { color: #f87171; }
+  :where(#perfUI) .pfsafe { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 12px; font-weight: 600; color: var(--h-mut); }
+  :where(#perfUI) .pfhero { position: relative; border-radius: 28px; padding: 20px; background: var(--h-card); border: 1px solid var(--h-line); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  :where(#perfUI) .pfbadge { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: #eab308; color: #111; font-size: 13px; font-weight: 800; } :where(#perfUI) .pfbadge.bad { background: #ef4444; color: #fff; }
+  :where(#perfUI) .pfbigt { font: italic 800 72px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; color: #ff8601; font-variant-numeric: tabular-nums; } :where(#perfUI) .pfbigt small { font-size: 32px; margin-left: 3px; }
+  :where(#perfUI) .pfsub { font-size: 15px; font-weight: 600; color: var(--h-mut); } :where(#perfUI) .pfsub b { color: var(--h-ink); }
+  :where(#perfUI) .pfchips { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px; } :where(#perfUI) .pfck { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #4ade80; } :where(#perfUI) .pfck.w { color: #eab308; } :where(#perfUI) .pfck.b { color: #f87171; }
   :root:not([data-theme="dark"]) .pfck { color: #15803d; } :root:not([data-theme="dark"]) .pfck.w { color: #a16207; } :root:not([data-theme="dark"]) .pfck.b { color: #b91c1c; }
   #pfChart svg { display: block; width: 100%; height: auto; }
-  .pfzr { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; border-bottom: 1px solid var(--h-line); } .pfzr:last-child { border-bottom: 0; }
-  .pfzr > span:first-child { flex: 1; font-size: 14px; font-weight: 600; } .pfzr .sv { width: 70px; text-align: right; font-size: 13px; color: var(--h-mut); font-variant-numeric: tabular-nums; } .pfzr b { font: italic 800 18px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .pfzr .pfbest { height: 22px; padding: 0 7px; border-radius: 11px; background: #eab308; color: #111; font-size: 10px; font-weight: 800; display: flex; align-items: center; }
+  :where(#perfUI) .pfzr { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; border-bottom: 1px solid var(--h-line); } :where(#perfUI) .pfzr:last-child { border-bottom: 0; }
+  :where(#perfUI) .pfzr > span:first-child { flex: 1; font-size: 14px; font-weight: 600; } :where(#perfUI) .pfzr .sv { width: 70px; text-align: right; font-size: 13px; color: var(--h-mut); font-variant-numeric: tabular-nums; } :where(#perfUI) .pfzr b { font: italic 800 18px/1 'Exo 2', 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; } :where(#perfUI) .pfzr .pfbest { height: 22px; padding: 0 7px; border-radius: 11px; background: #eab308; color: #111; font-size: 10px; font-weight: 800; display: flex; align-items: center; }
   body.perfon { overflow: hidden; }
 </style>
 </head>
@@ -2268,43 +2269,6 @@
       </section>
       </div>
       </div>
-      <div id="profGarage">
-      <div id="garListBox">
-        <h3 class="pfh">Garage</h3>
-        <div class="garscroll"><ul id="garList" class="list garcards"></ul><button id="garAdd" class="garaddcard" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Fahrzeug hinzufügen</span></button></div>
-        <p class="hint">Dein aktives Fahrzeug wird bei jedem Rennen mit dem Ergebnis gespeichert. Ohne Fahrzeug in der Garage wird keines gespeichert. Bilder sind über ihren Link öffentlich lesbar. Verdecke deshalb Kennzeichen.</p>
-      </div>
-      <div id="garForm" class="hidden">
-        <div class="avatar-edit">
-          <span id="gfPreview"></span>
-          <div class="btns">
-            <button id="gfPick" class="ghost" type="button">Foto wählen</button>
-            <button id="gfRemovePic" class="ghost" type="button">Foto entfernen</button>
-          </div>
-          <input id="gfFile" type="file" accept="image/*" class="hidden">
-        </div>
-        <label for="gfNick">Bezeichnung (optional)</label>
-        <input id="gfNick" type="text" maxlength="40" placeholder="z. B. Der Blaue">
-        <label for="gfKind">Fahrzeugart</label>
-        <select id="gfKind"></select>
-        <div id="gfCarRow" class="hidden"><label for="gfCar">Autokategorie</label><select id="gfCar"></select></div>
-        <div class="grid2">
-          <div><label for="gfMake">Marke</label><input id="gfMake" type="text" maxlength="40"></div>
-          <div><label for="gfModel">Modell</label><input id="gfModel" type="text" maxlength="60"></div>
-          <div><label for="gfYear">Baujahr</label><input id="gfYear" type="number" inputmode="numeric" min="1900" max="2100"></div>
-          <div><label for="gfFuel">Antrieb</label><select id="gfFuel"><option value="">–</option></select></div>
-          <div><label for="gfPs">Leistung (PS)</label><input id="gfPs" type="number" inputmode="numeric" min="0" max="5000"></div>
-          <div><label for="gfKw">Leistung (kW)</label><input id="gfKw" type="text" disabled></div>
-          <div><label for="gfCc">Hubraum (cm³)</label><input id="gfCc" type="number" inputmode="numeric" min="0" max="20000"></div>
-          <div><label for="gfKg">Gewicht (kg)</label><input id="gfKg" type="number" inputmode="numeric" min="0" max="20000"></div>
-        </div>
-        <label for="gfNotes">Notizen, Tuning, Besonderheiten</label>
-        <textarea id="gfNotes" maxlength="500"></textarea>
-        <button id="gfSave" type="button">Speichern</button>
-        <button id="gfCancel" class="ghost wide" type="button">Abbrechen</button>
-        <button id="gfDelete" class="danger hidden" type="button">Fahrzeug löschen</button>
-      </div>
-      </div>
       <div id="profBottom">
       <div class="pfbody">
       <section class="pfsec">
@@ -2424,6 +2388,44 @@
       <ul id="ntList" class="list cvlist"></ul>
     </div>
 
+    <!-- Eigene Garage -->
+    <div id="tabGarage" class="hidden">
+      <div id="garListBox">
+        <div class="garscroll"><ul id="garList" class="list garcards"></ul><button id="garAdd" class="garaddcard" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Fahrzeug hinzufügen</span></button></div>
+        <p class="hint">Dein aktives Fahrzeug wird bei jedem Rennen mit dem Ergebnis gespeichert. Ohne Fahrzeug in der Garage wird keines gespeichert. Bilder sind über ihren Link öffentlich lesbar. Verdecke deshalb Kennzeichen.</p>
+      </div>
+      <div id="garForm" class="hidden">
+        <div class="avatar-edit">
+          <span id="gfPreview"></span>
+          <div class="btns">
+            <button id="gfPick" class="ghost" type="button">Foto wählen</button>
+            <button id="gfRemovePic" class="ghost" type="button">Foto entfernen</button>
+          </div>
+          <input id="gfFile" type="file" accept="image/*" class="hidden">
+        </div>
+        <label for="gfNick">Bezeichnung (optional)</label>
+        <input id="gfNick" type="text" maxlength="40" placeholder="z. B. Der Blaue">
+        <label for="gfKind">Fahrzeugart</label>
+        <select id="gfKind"></select>
+        <div id="gfCarRow" class="hidden"><label for="gfCar">Autokategorie</label><select id="gfCar"></select></div>
+        <div class="grid2">
+          <div><label for="gfMake">Marke</label><input id="gfMake" type="text" maxlength="40"></div>
+          <div><label for="gfModel">Modell</label><input id="gfModel" type="text" maxlength="60"></div>
+          <div><label for="gfYear">Baujahr</label><input id="gfYear" type="number" inputmode="numeric" min="1900" max="2100"></div>
+          <div><label for="gfFuel">Antrieb</label><select id="gfFuel"><option value="">–</option></select></div>
+          <div><label for="gfPs">Leistung (PS)</label><input id="gfPs" type="number" inputmode="numeric" min="0" max="5000"></div>
+          <div><label for="gfKw">Leistung (kW)</label><input id="gfKw" type="text" disabled></div>
+          <div><label for="gfCc">Hubraum (cm³)</label><input id="gfCc" type="number" inputmode="numeric" min="0" max="20000"></div>
+          <div><label for="gfKg">Gewicht (kg)</label><input id="gfKg" type="number" inputmode="numeric" min="0" max="20000"></div>
+        </div>
+        <label for="gfNotes">Notizen, Tuning, Besonderheiten</label>
+        <textarea id="gfNotes" maxlength="500"></textarea>
+        <button id="gfSave" type="button">Speichern</button>
+        <button id="gfCancel" class="ghost wide" type="button">Abbrechen</button>
+        <button id="gfDelete" class="danger hidden" type="button">Fahrzeug löschen</button>
+      </div>
+    </div>
+
     <!-- Garage eines Freundes (nur ansehen) -->
     <div id="tabFriendGarage" class="hidden">
       <ul id="fgList" class="list" style="margin-top:12px"></ul>
@@ -2517,7 +2519,7 @@
     <div id="tabMoments" class="hidden"></div>
 
     <div id="tabSettings" class="hidden">
-      <div id="setProfile" class="setprof" role="button" tabindex="0"><span id="setProfAv"></span><div class="setprofx"><b id="setProfName">Profil</b><span class="hint">Konto, Garage &amp; Orte</span></div><span class="chev">›</span></div>
+      <div id="setProfile" class="setprof" role="button" tabindex="0"><span id="setProfAv"></span><div class="setprofx"><b id="setProfName">Profil</b><span class="hint">Konto &amp; Orte</span></div><span class="chev">›</span></div>
       <div class="setsearch"><input id="setSearch" type="search" placeholder="Einstellungen durchsuchen" autocomplete="off" aria-label="Einstellungen durchsuchen"></div>
       <section class="setgrp" data-s="darstellung hell dunkel automatisch gerät theme">
         <div class="setcard"><div class="setrow col"><span class="stitle">Darstellung</span>
@@ -2623,7 +2625,7 @@
 
 <div id="perfUI" class="hidden" role="dialog" aria-label="Performance">
   <div id="pfHome" class="pfv">
-    <div class="pfbar"><button class="pfback" type="button" id="pfBack" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="pfht"><h1 id="pfVeh">Fahrzeug</h1><span id="pfVehSub">Garage · Performance</span></div></div>
+    <div class="pfbar"><button class="pfback" type="button" id="pfHomeBack" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="pfht"><h1 id="pfVeh">Fahrzeug</h1><span id="pfVehSub">Garage · Performance</span></div></div>
     <div class="pfgrid" id="pfBests"></div>
     <section class="pfsec" id="pfHistSec"><div class="pfsh"><h2 id="pfHistT">0 – 100 km/h · Verlauf</h2><span>letzte 5 gültige</span></div><div id="pfHist" class="pfhist" role="img"></div></section>
     <section class="pfsec2"><h2 class="pfcap">Letzte Messungen</h2><div id="pfList" class="pflist"></div></section>
@@ -5578,7 +5580,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   var currentScreen = 'Home', raceView = 'List';
   var incomingCount = 0, inviteCount = 0, raceDist = 0;
-  var SCREENS = ['Home', 'Race', 'Navi', 'Friends', 'Profile', 'FriendGarage', 'Stats', 'Boards', 'History', 'Notifications', 'Chats', 'Admin', 'Settings', 'Moments'];
+  var SCREENS = ['Home', 'Race', 'Navi', 'Friends', 'Profile', 'Garage', 'FriendGarage', 'Stats', 'Boards', 'History', 'Notifications', 'Chats', 'Admin', 'Settings', 'Moments'];
   // ---- Einstellungen: Profilkarte, Segment-Schalter für die Darstellung, Suche ----
   function syncThemeSeg() {
     var v = $('sTheme').value;
@@ -5618,7 +5620,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       if (secMatch) Array.prototype.forEach.call(g.querySelectorAll('.hint'), function (h) { h.hidden = false; });
     });
   });
-  var TITLES = { Home: '', Race: 'Rennen', Navi: 'Navigation', Friends: 'Freunde', Profile: 'Profil', FriendGarage: 'Garage', Stats: 'Statistiken', Boards: 'Ranglisten', History: 'Rennhistorie', Notifications: 'Benachrichtigungen', Chats: 'Nachrichten', Admin: 'Administration', Settings: 'Einstellungen', Moments: 'Momente' };
+  var TITLES = { Home: '', Race: 'Rennen', Navi: 'Navigation', Friends: 'Freunde', Profile: 'Profil', Garage: 'Garage', FriendGarage: 'Garage', Stats: 'Statistiken', Boards: 'Ranglisten', History: 'Rennhistorie', Notifications: 'Benachrichtigungen', Chats: 'Nachrichten', Admin: 'Administration', Settings: 'Einstellungen', Moments: 'Momente' };
 
   function showScreen(t) {
     currentScreen = t;
@@ -5637,7 +5639,8 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     $('panel').classList.remove('collapsed'); $('collapseBtn').innerHTML = '&#9662;';
     if (t === 'Home') renderHome();
     if (t === 'Friends') loadFriends();
-    if (t === 'Profile') { fillProfile(); openOwnGarage(); loadStats(); $('pfEdit').classList.add('hidden'); }
+    if (t === 'Profile') { fillProfile(); loadStats(); $('pfEdit').classList.add('hidden'); }
+    if (t === 'Garage') openOwnGarage();
     if (t === 'Stats') loadStats();
     if (t === 'Race') loadMyRaces(true);
     if (t === 'Navi') refreshNaviSetup();
@@ -5657,7 +5660,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (currentScreen === 'Race' && raceView !== 'List') raceBack();
     else if (currentScreen === 'Boards' && boardView === 'Track') showBoardTab('Tracks');
     else if (currentScreen === 'History' && histView === 'Detail') histOpen();
-    else if (currentScreen === 'Profile' && garView === 'Form') garBack();
+    else if (currentScreen === 'Garage' && garView === 'Form') garBack();
     else if (currentScreen === 'Chats' && chView !== 'List') chBack();
     else if (currentScreen === 'Admin' && adView === 'Form') adBack();
     else showScreen('Home');
@@ -5693,7 +5696,6 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     if (!btn) return;
     closeMenu();
     var go = btn.getAttribute('data-go');
-    if (go === 'Garage') { showScreen('Profile'); setTimeout(function () { var g = $('profGarage'); if (g && g.scrollIntoView) g.scrollIntoView({ block: 'start' }); }, 120); return; }
     if (go) showScreen(go);
   });
   document.addEventListener('click', function (e) { if (!$('menu').contains(e.target)) closeMenu(); });
@@ -6909,18 +6911,14 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
       if (res.error) { setStatus('Garage laden fehlgeschlagen: ' + res.error.message, 'err'); return; }
       myVehicles = res.data || [];
       applyNavDefault();
-      if (currentScreen === 'Profile' && garView === 'List') renderGarage(myVehicles, true);
+      if (currentScreen === 'Garage' && garView === 'List') renderGarage(myVehicles, true);
     });
   }
-  function showProfileParts(show) {
-    $('profTop').classList.toggle('hidden', !show);
-    $('profBottom').classList.toggle('hidden', !show);
-  }
-  // eigene Garage im Profil
+  // eigene Garage (eigene Seite)
   function openOwnGarage() {
     garView = 'List';
     $('garForm').classList.add('hidden'); $('garListBox').classList.remove('hidden');
-    showProfileParts(true);
+    $('screenTitle').textContent = TITLES.Garage; $('panel').scrollTop = 0;
     renderGarage(myVehicles, true); loadMyGarage();
   }
   // Garage eines Freunden (nur ansehen)
@@ -6938,7 +6936,8 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   }
   function garBack() {
     garView = 'List'; $('garForm').classList.add('hidden'); $('garListBox').classList.remove('hidden');
-    showProfileParts(true); renderGarage(myVehicles, true);
+    if (currentScreen === 'Garage') { $('screenTitle').textContent = TITLES.Garage; $('panel').scrollTop = 0; }
+    renderGarage(myVehicles, true);
   }
 
 
@@ -7224,7 +7223,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   }
   function pfShareText(run) { return (run.vn ? run.vn + ': ' : '') + run.label + ' in ' + pfComma(run.main, 2) + ' s (bei ' + Math.round(run.endV) + ' km/h) – gemessen mit RaceNewRoads'; }
   $('pfStart').addEventListener('click', pfLiveOpen);
-  $('pfBack').addEventListener('click', pfClose);
+  $('pfHomeBack').addEventListener('click', pfClose);
   $('pfAbort').addEventListener('click', function () { pfStop(); pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
   $('pfResBack').addEventListener('click', function () { pf.st = 'home'; pfView('pfHome'); pfRenderHome(); });
   $('pfDiscard').addEventListener('click', function () {
@@ -7278,7 +7277,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
     $('gfDelete').classList.toggle('hidden', !v);
     toggleGarCar(); updateKw(); renderGarPreview(v ? safeGarage(v.photo_url) : null);
     garView = 'Form'; $('garForm').classList.remove('hidden'); $('garListBox').classList.add('hidden');
-    showProfileParts(false); $('panel').scrollTop = 0;
+    $('screenTitle').textContent = v ? 'Fahrzeug bearbeiten' : 'Neues Fahrzeug'; $('panel').scrollTop = 0;
   }
   $('garAdd').addEventListener('click', function () { garEdit(null); });
   $('gfCancel').addEventListener('click', garBack);
@@ -10106,7 +10105,7 @@ var FR_ICON = { flag: '<svg width="20" height="20" viewBox="0 0 24 24" fill="non
   // =====================================================
   //  VERSION und „Neueste Version laden“
   // =====================================================
-  var APP_VERSION = '2026-12-25-1';
+  var APP_VERSION = '2026-12-29-1';
   $('appVersion').textContent = APP_VERSION;
   $('loginVersion').textContent = 'Version ' + APP_VERSION;
   function reloadLatest() {
